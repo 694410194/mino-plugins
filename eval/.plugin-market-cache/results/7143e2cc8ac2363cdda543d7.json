@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-scholar-suite","version":{"version":"0.1.0","publishTimestamp":1795094689,"source":{"type":"git","url":"https://mino.baby/git/scholar-suite","commit":"62af1304ab849197c3ebb84ad85c4120643e2ebf"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

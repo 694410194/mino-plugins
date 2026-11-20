@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-old-disk","version":{"version":"0.1.0","publishTimestamp":1795094682,"source":{"type":"git","url":"https://mino.baby/git/old-disk","commit":"c7c10b568576df60d8123b51bddf21d46966f75c"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

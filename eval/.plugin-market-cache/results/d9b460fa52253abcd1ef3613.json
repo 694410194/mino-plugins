@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-scrcpy","version":{"version":"0.1.0","publishTimestamp":1795094689,"source":{"type":"git","url":"https://mino.baby/git/scrcpy","commit":"c95dd146f4e6cda00156555025332a368ab31776"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

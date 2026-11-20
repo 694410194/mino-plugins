@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-backup","version":{"version":"0.1.0","publishTimestamp":1795094667,"source":{"type":"git","url":"https://mino.baby/git/backup","commit":"35877a9f77d401e80c47216094441692abc2d17b"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

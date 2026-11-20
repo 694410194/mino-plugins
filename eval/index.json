@@ -17,16 +17,25 @@
           "dsh-plugin",
           "qq",
           "onebot"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified",
+          "mutual-qq",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 55
+        }
       },
       "versions": [
         {
           "version": "1.1.24",
-          "publishTimestamp": 1794580192,
+          "publishTimestamp": 1795094667,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/aurabot",
-            "commit": "8d25c4b26496ac5097f3e9b75d4ed7abfb0f24df"
+            "commit": "3b4101528d125b30a8a2ebb1b12c1e7dcdef602e"
           }
         }
       ]
@@ -48,16 +57,23 @@
           "deepseek-harness",
           "balance",
           "widget"
-        ]
+        ],
+        "category": "utility",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 58
+        }
       },
       "versions": [
         {
           "version": "0.4.2",
-          "publishTimestamp": 1794580192,
+          "publishTimestamp": 1795094668,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/balance",
-            "commit": "793b04ba4737e4befd748af6d1a0dedbbec935ce"
+            "commit": "5c4e3e364e43d1bb1ab55b60621acfd8542b4043"
           }
         }
       ]
@@ -80,17 +96,26 @@
       "versions": [
         {
           "version": "0.28.2",
-          "publishTimestamp": 1794580193,
+          "publishTimestamp": 1795094669,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/better-sidebar",
-            "commit": "772b09111a555b5e99246c2ab816756095c68e28"
+            "commit": "626fa87858642dc81bcc43a0e79dff6cd4e167bc"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.1 <0.3.0-0"
           }
         }
-      ]
+      ],
+      "metadata": {
+        "category": "utility",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 82
+        }
+      }
     },
     {
       "name": "dsh-bili-humanism",
@@ -106,16 +131,23 @@
           "bilibili",
           "humanism",
           "local-first"
-        ]
+        ],
+        "category": "bilibili",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 58
+        }
       },
       "versions": [
         {
           "version": "1.11.3",
-          "publishTimestamp": 1794580193,
+          "publishTimestamp": 1795094669,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/bili-humanism",
-            "commit": "38551b62b4ef39860f0dcaac9395c509b3afa1b2"
+            "commit": "d4b3115e264572a14d4dadefedbdb2db80c63ac7"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.2 <0.3.0"
@@ -144,16 +176,24 @@
           "live-chat",
           "lite",
           "lightweight"
-        ]
+        ],
+        "category": "bilibili",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 55
+        }
       },
       "versions": [
         {
           "version": "0.4.7",
-          "publishTimestamp": 1794580193,
+          "publishTimestamp": 1795094669,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/bili-live",
-            "commit": "f8aa48dbd2bd280b651188725db0ccace1dbed34"
+            "commit": "7a9479cd34ec324c598e5bdd63de12c19eb1bf29"
           }
         }
       ]
@@ -175,16 +215,23 @@
           "bilibili",
           "mcp",
           "duty"
-        ]
+        ],
+        "category": "bilibili",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 72
+        }
       },
       "versions": [
         {
           "version": "2.4.0",
-          "publishTimestamp": 1794580194,
+          "publishTimestamp": 1795094669,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/bili-scroll",
-            "commit": "8ce3758ee1f9bf4d5f1c75cff43f36396f2e29df"
+            "commit": "ee59c201ed5e49f1b6814e20a655747d3052f934"
           },
           "engines": {
             "dsh": ">=0.1.7-rc.1"
@@ -209,16 +256,24 @@
           "bilibili",
           "agent",
           "diary"
-        ]
+        ],
+        "category": "bilibili",
+        "labels": [
+          "verified",
+          "optional"
+        ],
+        "sortKeys": {
+          "score": 55
+        }
       },
       "versions": [
         {
           "version": "0.4.6",
-          "publishTimestamp": 1794580194,
+          "publishTimestamp": 1795094669,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/bili-whale",
-            "commit": "f89ec0af4d909900f4b12d48216686a005b608cf"
+            "commit": "4e776e6a0f591993e003b2a915521d20a96fa849"
           }
         }
       ]
@@ -281,16 +336,25 @@
           "移动端",
           "dsh移动端",
           "手机远程"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified",
+          "mutual-qq",
+          "upstream-risk"
+        ],
+        "sortKeys": {
+          "score": 52
+        }
       },
       "versions": [
         {
           "version": "2.17.6",
-          "publishTimestamp": 1794580194,
+          "publishTimestamp": 1795094670,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/bridge",
-            "commit": "8e20e674b0cf6e37cbfcb60884832aa01d588422"
+            "commit": "5098e1f0afc4a3e1e35131da8c665f724549c010"
           }
         }
       ]
@@ -307,14 +371,23 @@
       "versions": [
         {
           "version": "0.0.8",
-          "publishTimestamp": 1794580194,
+          "publishTimestamp": 1795094670,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/browser",
-            "commit": "bd4199ce2b506d3ddc94df336b25ae18cc1a8d7e"
+            "commit": "4ceea9ae5b9b431bb884ce862050e08c3ab6c142"
           }
         }
-      ]
+      ],
+      "metadata": {
+        "category": "utility",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 68
+        }
+      }
     },
     {
       "name": "dsh-chat-import",
@@ -356,16 +429,23 @@
           "jsonl",
           "migration",
           "transcript"
-        ]
+        ],
+        "category": "conn-ai",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 60
+        }
       },
       "versions": [
         {
           "version": "0.26.3",
-          "publishTimestamp": 1794580195,
+          "publishTimestamp": 1795094671,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/chat-import",
-            "commit": "b76cfcb2cb0c1fc5a195a7af222ceb649f9a0f8d"
+            "commit": "3a6561b2b328cfcce2133c02bbad51c2ddeb6c3d"
           },
           "engines": {
             "dsh": ">=0.1.5-rc.1 >=0.1.0-rc.6 <0.3.0"
@@ -390,7 +470,18 @@
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
           }
         }
-      ]
+      ],
+      "metadata": {
+        "category": "agent",
+        "labels": [
+          "verified",
+          "needs-config",
+          "official"
+        ],
+        "sortKeys": {
+          "score": 55
+        }
+      }
     },
     {
       "name": "mino-connector-browser-history",
@@ -409,16 +500,23 @@
           "chrome",
           "edge",
           "firefox"
-        ]
+        ],
+        "category": "conn-browser",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 60
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580194,
+          "publishTimestamp": 1795094671,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/browser-history",
-            "commit": "7f20538cfbcc33969d02323298d478d11fc711c9"
+            "commit": "502f6ec3f6fb6f86e126b48c5dc9683e2b16d687"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -443,16 +541,24 @@
           "alipay",
           "wechat",
           "beancount"
-        ]
+        ],
+        "category": "conn-finance",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 72
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580195,
+          "publishTimestamp": 1795094672,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/connector-bills",
-            "commit": "4412387658f471c7b2ea95f58e445fe99156d65b"
+            "commit": "17eb396bbb9ba5f1c7d39d4b19735fc8959cfe79"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -476,16 +582,23 @@
           "files",
           "search",
           "everything"
-        ]
+        ],
+        "category": "conn-docs",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 55
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580200,
+          "publishTimestamp": 1795094677,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/files-search",
-            "commit": "3f44d5214081988d9cc8975392ba9f4e8003725b"
+            "commit": "96d226208ff7ae86268957922a25cc9ad7452409"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -510,16 +623,23 @@
           "fund",
           "portfolio",
           "finance"
-        ]
+        ],
+        "category": "conn-finance",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 58
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580210,
+          "publishTimestamp": 1795094687,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/portfolio",
-            "commit": "38254d73717d1e335c12040156d2962b740f379e"
+            "commit": "e64480a41f687da94a0426e77ec88297d65f8600"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -551,16 +671,24 @@
           "video-editing",
           "ffmpeg",
           "rembg"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580196,
+          "publishTimestamp": 1795094672,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/creative-studio",
-            "commit": "568cda459278d524c1a87d7a4f8e9928dccf3a0b"
+            "commit": "cc56ac5c86665bc80df813643a8b47f31cde937d"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -585,16 +713,24 @@
           "balance-monitor",
           "damage-animation",
           "cache-aware"
-        ]
+        ],
+        "category": "utility",
+        "labels": [
+          "verified",
+          "optional"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "4.3.2",
-          "publishTimestamp": 1794580197,
+          "publishTimestamp": 1795094674,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/damage-pulse",
-            "commit": "dae3cd2b5423a0e5f05f849e77e11efdbea827ae"
+            "commit": "b238f0fb6f2f71e3fccff71fd720784975d51f37"
           },
           "engines": {
             "dsh": ">=0.1.0-rc.6 <0.3.0"
@@ -619,16 +755,23 @@
           "diagram",
           "mxgraph",
           "diagrams.net"
-        ]
+        ],
+        "category": "media",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 68
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580199,
+          "publishTimestamp": 1795094676,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/drawio",
-            "commit": "0043a90cff6c4141af346b45173ee25fdb7f64ad"
+            "commit": "6513e196ec88f5cdbc9fc14a6fe6e116f9ea8461"
           },
           "engines": {
             "dsh": ">=0.1.0-rc.6 <0.3.0"
@@ -651,16 +794,24 @@
           "memory",
           "long-term-memory",
           "ai-companion"
-        ]
+        ],
+        "category": "memory",
+        "labels": [
+          "verified",
+          "official"
+        ],
+        "sortKeys": {
+          "score": 82
+        }
       },
       "versions": [
         {
           "version": "1.6.1",
-          "publishTimestamp": 1794580200,
+          "publishTimestamp": 1795094677,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/fish-memory",
-            "commit": "fa85ac663fecd7e82c4e35ddb73894fcee0f4fec"
+            "commit": "2c95d6e9d2bc049213940cc9181e7dd8dca692eb"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.2"
@@ -706,16 +857,26 @@
           "imessage",
           "matrix",
           "ai-office"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified",
+          "mutual-qq",
+          "upstream-risk",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 58
+        }
       },
       "versions": [
         {
           "version": "5.9.2",
-          "publishTimestamp": 1794580201,
+          "publishTimestamp": 1795094678,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/im",
-            "commit": "13717fe3654d7662d23cd53cb60aad4f7affab91"
+            "commit": "f72bc25bc0c0fc15adff9cf2ac2b23091d640354"
           }
         }
       ]
@@ -732,14 +893,24 @@
       "versions": [
         {
           "version": "0.1.0-alpha.1",
-          "publishTimestamp": 1794580201,
+          "publishTimestamp": 1795094678,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/image",
-            "commit": "076214745364424809174762d4b3e7a634f08a46"
+            "commit": "d3498b273635a2c6ecb536311cce9dde35e710cc"
           }
         }
-      ]
+      ],
+      "metadata": {
+        "category": "media",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 60
+        }
+      }
     },
     {
       "name": "dsh-knowledge-studio",
@@ -760,16 +931,26 @@
           "studio",
           "knowledge-base",
           "ladybugdb"
-        ]
+        ],
+        "category": "agent",
+        "labels": [
+          "verified",
+          "upstream-risk",
+          "needs-config",
+          "heavy"
+        ],
+        "sortKeys": {
+          "score": 35
+        }
       },
       "versions": [
         {
           "version": "0.6.3",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094679,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/knowledge-studio",
-            "commit": "8d2f2aafb73ddf83027e66f625def03be28582a7"
+            "commit": "27f48efbb196a74d29b6eebc7eaeaa8ec6424937"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.2 <0.3.0-0"
@@ -795,16 +976,25 @@
           "mcp",
           "brave",
           "search"
-        ]
+        ],
+        "category": "mcp",
+        "labels": [
+          "verified",
+          "needs-config",
+          "upstream-risk"
+        ],
+        "sortKeys": {
+          "score": 58
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094679,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/mcp-brave-search",
-            "commit": "bc1809047770e8d8732c75f0e922fef85487c12a"
+            "commit": "1bc1179060ab434942e200b1b787b7183120be89"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -831,16 +1021,26 @@
           "chrome",
           "devtools",
           "browser"
-        ]
+        ],
+        "category": "mcp",
+        "labels": [
+          "verified",
+          "needs-config",
+          "high-risk",
+          "heavy"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094679,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/mcp-chrome-devtools",
-            "commit": "235635bd0aae4f149344dd04fdf9fc4b403acabc"
+            "commit": "28c6dc1d4933122e8762acd15ea4c4bc5922bcd5"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -866,16 +1066,24 @@
           "mcp",
           "github",
           "streamable-http"
-        ]
+        ],
+        "category": "mcp",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 60
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094679,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/mcp-github",
-            "commit": "4c4559796768888b870caf365b2bcf590eab115b"
+            "commit": "c90a7015c1c4e40cfaaf4108daa43cd2f6982ebe"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -901,16 +1109,23 @@
           "mcp",
           "memory",
           "knowledge-graph"
-        ]
+        ],
+        "category": "mcp",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 72
+        }
       },
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094680,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/mcp-memory",
-            "commit": "b4620b051c09a9c0b40943f5ceff1f25b4122e3e"
+            "commit": "ca5baf250072999d894a1480550c336f5d0dbfec"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -941,16 +1156,24 @@
           "pubmed",
           "semantic-scholar",
           "openalex"
-        ]
+        ],
+        "category": "mcp",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 70
+        }
       },
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094680,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/mcp-paper-search",
-            "commit": "3cdf950da1f7c2a132ee5b1a41768a31b4fcd375"
+            "commit": "58b28efa6881d368142866d4b3d08c19336aaac7"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -976,16 +1199,23 @@
           "mcp",
           "sequential-thinking",
           "reasoning"
-        ]
+        ],
+        "category": "mcp",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 70
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094680,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/mcp-thinking",
-            "commit": "e5653c577718aea2882c7bc6a64a145daf657eff"
+            "commit": "91a012f266d5cbedcacdab5f29f5d257e5288bff"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1017,16 +1247,23 @@
           "meme",
           "emoticon",
           "sticker"
-        ]
+        ],
+        "category": "media",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 74
+        }
       },
       "versions": [
         {
           "version": "0.1.76",
-          "publishTimestamp": 1794580203,
+          "publishTimestamp": 1795094681,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/meme",
-            "commit": "5d82295b49e390dc02c7fd4f7345b01ccc4cfb3b"
+            "commit": "f79e3a34b8d7001831c2f75c09c8871497a010c7"
           }
         }
       ]
@@ -1046,16 +1283,24 @@
           "dsh-plugin",
           "mood",
           "ai-companion"
-        ]
+        ],
+        "category": "persona",
+        "labels": [
+          "verified",
+          "official"
+        ],
+        "sortKeys": {
+          "score": 76
+        }
       },
       "versions": [
         {
           "version": "0.8.5",
-          "publishTimestamp": 1794580204,
+          "publishTimestamp": 1795094681,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/mood",
-            "commit": "ebaf8d3db9d1ded345c9944b879ced36107d6ef1"
+            "commit": "1cce19daa1e58b2d4976df3504a528323e6af0e6"
           }
         }
       ]
@@ -1080,16 +1325,23 @@
           "notes",
           "markdown",
           "ai-agent"
-        ]
+        ],
+        "category": "utility",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.2",
-          "publishTimestamp": 1794580204,
+          "publishTimestamp": 1795094681,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/notes",
-            "commit": "e94db346f23198890d0584446c4738aaef4f75e7"
+            "commit": "db44e7fe7c371428a7f01321dd3f63b5495b2564"
           },
           "engines": {
             "dsh": ">=0.1.0-rc.6 <0.3.0"
@@ -1123,16 +1375,23 @@
           "video-recap",
           "video-production",
           "ai-agents"
-        ]
+        ],
+        "category": "media",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 58
+        }
       },
       "versions": [
         {
           "version": "0.1.21",
-          "publishTimestamp": 1794580205,
+          "publishTimestamp": 1795094682,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/oh-story",
-            "commit": "d2a71bda464a7b8e48e0246a73456fad7328186c"
+            "commit": "81355e4a6837a3cdf6837b22795a8d37c0e53597"
           },
           "engines": {
             "dsh": ">=0.2.0-rc.2 <0.3.0"
@@ -1157,16 +1416,23 @@
           "skin",
           "webgpu",
           "ocean"
-        ]
+        ],
+        "category": "desktop",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "1.2.7",
-          "publishTimestamp": 1794580206,
+          "publishTimestamp": 1795094684,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/open-sea",
-            "commit": "a29b0941c28f0618a254e8ee77512af6676f2b8d"
+            "commit": "7a8e67b41adeb221efee6e70241bbcdda5cf4113"
           }
         }
       ]
@@ -1193,16 +1459,23 @@
           "dsh-plugin",
           "deepseek-harness",
           "repository-tools"
-        ]
+        ],
+        "category": "utility",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 74
+        }
       },
       "versions": [
         {
           "version": "0.4.4",
-          "publishTimestamp": 1794580207,
+          "publishTimestamp": 1795094685,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/ops",
-            "commit": "592d2ad0fa1cc5492e7c1130c70a52e35fb6811c"
+            "commit": "18b8de7005d742026c4912ac44260a51429f000f"
           },
           "engines": {
             "dsh": ">=0.2.0-rc.2 <0.3.0"
@@ -1235,16 +1508,24 @@
           "memory",
           "roleplay",
           "system-prompt"
-        ]
+        ],
+        "category": "persona",
+        "labels": [
+          "verified",
+          "official"
+        ],
+        "sortKeys": {
+          "score": 88
+        }
       },
       "versions": [
         {
           "version": "0.1.0-alpha.3",
-          "publishTimestamp": 1794580207,
+          "publishTimestamp": 1795094685,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/persona",
-            "commit": "71fa3e130d239d3e3274f8279467f170e21ca266"
+            "commit": "7f7b78ec84e86e97c08e46ab85950d91f509dcc6"
           }
         }
       ]
@@ -1264,16 +1545,24 @@
           "dsh-plugin",
           "desktop-pet",
           "agent-companion"
-        ]
+        ],
+        "category": "desktop",
+        "labels": [
+          "verified",
+          "optional"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.23",
-          "publishTimestamp": 1794580209,
+          "publishTimestamp": 1795094687,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/pet",
-            "commit": "dc783693f623c982bbc0dda67f38cd288066c321"
+            "commit": "63d20affd889e520b034de4a222f63c47488170f"
           }
         }
       ]
@@ -1297,16 +1586,24 @@
           "screenshot",
           "vision",
           "windows"
-        ]
+        ],
+        "category": "agent",
+        "labels": [
+          "verified",
+          "high-risk"
+        ],
+        "sortKeys": {
+          "score": 55
+        }
       },
       "versions": [
         {
           "version": "0.7.1",
-          "publishTimestamp": 1794580210,
+          "publishTimestamp": 1795094687,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/pilot",
-            "commit": "c8085cc0156f8c0bc06497c783c79a1ec87e6efa"
+            "commit": "adb0245e18cf6067e521d7aafb9ac11787ce4988"
           }
         }
       ]
@@ -1327,16 +1624,25 @@
           "qq",
           "qqbot",
           "remote-control"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified",
+          "mutual-qq",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 55
+        }
       },
       "versions": [
         {
           "version": "2.2.26",
-          "publishTimestamp": 1794580210,
+          "publishTimestamp": 1795094688,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/qq-console",
-            "commit": "74bcf6427f2a310cee17451627db073d4acf9b19"
+            "commit": "b63b6a4ed5708f3a9af6c621b58b9ac43a247a24"
           }
         }
       ]
@@ -1354,16 +1660,25 @@
         "keywords": [
           "deepseek-harness",
           "dsh-plugin"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified",
+          "mutual-qq",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 72
+        }
       },
       "versions": [
         {
           "version": "1.5.0",
-          "publishTimestamp": 1794580210,
+          "publishTimestamp": 1795094688,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/qq-link",
-            "commit": "3297b4f5eb4ccf613ff8e3f0eb673b22b8e683e6"
+            "commit": "0d57a5bd7b2412e663f27f840b95e0dc3dc433f4"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.2"
@@ -1398,16 +1713,26 @@
           "plugin",
           "chatbot",
           "im"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified",
+          "mutual-qq",
+          "upstream-risk",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 55
+        }
       },
       "versions": [
         {
           "version": "0.5.6",
-          "publishTimestamp": 1794580210,
+          "publishTimestamp": 1795094688,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/qqbot",
-            "commit": "fa008af268639a4dc041455e259c9661b2a9a464"
+            "commit": "d635e20b388f9406d2e42d0f4b6a51504638f734"
           }
         }
       ]
@@ -1439,16 +1764,23 @@
           "rewind",
           "session",
           "ui"
-        ]
+        ],
+        "category": "utility",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 58
+        }
       },
       "versions": [
         {
           "version": "0.19.1",
-          "publishTimestamp": 1794580210,
+          "publishTimestamp": 1795094688,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/rewind",
-            "commit": "b14e7c8e1e3ce6d7e4de86fddba65a57c257ce0b"
+            "commit": "06b8e45ea786e90d02650ff8320f25701e00b235"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.1 <0.3.0-0"
@@ -1482,16 +1814,24 @@
           "plugin",
           "safety",
           "security"
-        ]
+        ],
+        "category": "utility",
+        "labels": [
+          "verified",
+          "high-risk"
+        ],
+        "sortKeys": {
+          "score": 68
+        }
       },
       "versions": [
         {
           "version": "2.7.2",
-          "publishTimestamp": 1794580211,
+          "publishTimestamp": 1795094689,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/safety-net",
-            "commit": "0a30611512bc4c3643075ce776cd8cf69d7043ea"
+            "commit": "51b44314124ced46d5df4228660e3fd9af976875"
           }
         }
       ]
@@ -1517,16 +1857,23 @@
           "skillhub",
           "学术",
           "论文"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 70
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580211,
+          "publishTimestamp": 1795094689,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/scholar-suite",
-            "commit": "784e4540d775f6cfb92adef3cbccdd63091e321c"
+            "commit": "62af1304ab849197c3ebb84ad85c4120643e2ebf"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1555,16 +1902,23 @@
           "paper",
           "literature-review",
           "peer-review"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 74
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580211,
+          "publishTimestamp": 1795094689,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-academic",
-            "commit": "e00dcebbd2c21b9c0a49ab39df10ca40736d82ab"
+            "commit": "1d26a80877169e40ab2e1e66170d17a1a3a298a4"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1593,16 +1947,24 @@
           "paper-search",
           "zotero",
           "chrome"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580211,
+          "publishTimestamp": 1795094689,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-cnki",
-            "commit": "7ad715f78406eac09d3a62f4e32fb273d850fdec"
+            "commit": "727ce3a6144c87c07ebc05644f2113652074b88a"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1628,16 +1990,23 @@
           "dsh-skill",
           "skills",
           "git-commit"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 60
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580211,
+          "publishTimestamp": 1795094690,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-commit",
-            "commit": "25b877e9a83480ee7e25ca642bdd61303ba425f9"
+            "commit": "1416a5b035e7fcdca46c3633333364acf8c74ce4"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1665,16 +2034,23 @@
           "screenwriting",
           "storyboard",
           "production"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 74
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580212,
+          "publishTimestamp": 1795094690,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-drama",
-            "commit": "71a979d412c5a859d552e6158f68467614bab023"
+            "commit": "06edc386c46ccf84b7f09f5fb367039f9a7a9e2e"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1702,16 +2078,23 @@
           "short-drama",
           "web-drama",
           "paywall"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 68
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580212,
+          "publishTimestamp": 1795094690,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-duanju",
-            "commit": "dbe5dd65a54822ad1b596e1db78b75e793d112b5"
+            "commit": "b24d753b82a13a0ca3370de97428e654c0eccc0d"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1737,17 +2120,26 @@
       "versions": [
         {
           "version": "0.4.13",
-          "publishTimestamp": 1794580212,
+          "publishTimestamp": 1795094690,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-explorer",
-            "commit": "59aac864fb26775b43ced92c4a108653cda94621"
+            "commit": "b1e2c2d122a519e0157751fc6bcbffe259dec9a9"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.3"
           }
         }
-      ]
+      ],
+      "metadata": {
+        "category": "utility",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 58
+        }
+      }
     },
     {
       "name": "academic-humanizer",
@@ -1769,16 +2161,23 @@
           "humanize",
           "writing",
           "ai-detection"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 60
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580212,
+          "publishTimestamp": 1795094690,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-humanizer",
-            "commit": "2247a99c6d9b003c9cbcbd1fc72e629ddea74ead"
+            "commit": "a33f6b15ce6eb0daa93544cffac412e53924d5c5"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1805,16 +2204,23 @@
           "skills",
           "deploy",
           "release"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 60
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580212,
+          "publishTimestamp": 1795094691,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-mino-release",
-            "commit": "6891cfd1ef91802d289bb17b64e33e77f080f065"
+            "commit": "e8c61927ef3cc7a4ca85d4f741a4e7e3d2eee0d9"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1844,16 +2250,23 @@
           "figure",
           "translation",
           "review"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 72
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580213,
+          "publishTimestamp": 1795094692,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-nature",
-            "commit": "466740ed683a66edd7ba86a2e9e570d7e162115f"
+            "commit": "60b6cccd8478f916f9c1bba08e82598f05deba45"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1881,16 +2294,23 @@
           "grant",
           "academic",
           "fund"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 70
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580214,
+          "publishTimestamp": 1795094692,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-nsfc",
-            "commit": "1740629c4998a9e30dd5db9d90e62d86beafdd3d"
+            "commit": "eaf6add53fd8b52d293e119bab84f99428c7183a"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.2.3"
@@ -1918,16 +2338,23 @@
           "peer-review",
           "paper",
           "review"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580214,
+          "publishTimestamp": 1795094692,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-paperjury",
-            "commit": "68e88c7a66637960b59fe5fe24e77c2c46453e2c"
+            "commit": "fbedda1ba6439dff78224618b1268ee15bac9e5f"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1955,16 +2382,23 @@
           "dramaturgy",
           "series",
           "craft"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 70
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580214,
+          "publishTimestamp": 1795094692,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-screenwriting",
-            "commit": "f7c4db17c45ca8b32f1edbeeaecaee6f345f5ef8"
+            "commit": "474103a53d9fd3772faca5eda8aabdd6f1540311"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -1991,16 +2425,23 @@
           "script-review",
           "drama-review",
           "screenwriting"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 60
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580214,
+          "publishTimestamp": 1795094692,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skill-script-review",
-            "commit": "1a9001c4f7c84db087c9f5a2062b494b0d31a378"
+            "commit": "3c7f7bc69546c835db01f6fff9782be2896ec9c5"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2021,17 +2462,26 @@
       "versions": [
         {
           "version": "0.6.1",
-          "publishTimestamp": 1794580212,
+          "publishTimestamp": 1795094690,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skillhub",
-            "commit": "e6ca3179871d8d02e7172619afae742fccd5c16a"
+            "commit": "063e16635ebf51d1f6c3f022d4f12822e1d22f87"
           },
           "engines": {
             "dsh": ">=0.1.0-rc.6 <0.3.0"
           }
         }
-      ]
+      ],
+      "metadata": {
+        "category": "utility",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 76
+        }
+      }
     },
     {
       "name": "dsh-skin-market",
@@ -2045,14 +2495,24 @@
       "versions": [
         {
           "version": "0.1.72",
-          "publishTimestamp": 1794580214,
+          "publishTimestamp": 1795094693,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/skin-market",
-            "commit": "e2ba394f1470d6d7598a462a892516c42b5cb0c3"
+            "commit": "e1847477ea6cdbf3733aa14318c0873db59d32f4"
           }
         }
-      ]
+      ],
+      "metadata": {
+        "category": "desktop",
+        "labels": [
+          "verified",
+          "optional"
+        ],
+        "sortKeys": {
+          "score": 58
+        }
+      }
     },
     {
       "name": "dsh-speak-up",
@@ -2069,16 +2529,24 @@
           "initiative",
           "proactive",
           "ai-companion"
-        ]
+        ],
+        "category": "persona",
+        "labels": [
+          "verified",
+          "official"
+        ],
+        "sortKeys": {
+          "score": 74
+        }
       },
       "versions": [
         {
           "version": "0.2.9",
-          "publishTimestamp": 1794580214,
+          "publishTimestamp": 1795094693,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/speak-up",
-            "commit": "ac5f3154be7cd32ee87ed0771eaf2714634a5f6f"
+            "commit": "8ca73d1804a5e27973be00b889718bc7846647b4"
           }
         }
       ]
@@ -2110,16 +2578,23 @@
           "bilibili",
           "bullet-comment",
           "meme"
-        ]
+        ],
+        "category": "utility",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 58
+        }
       },
       "versions": [
         {
           "version": "0.38.0",
-          "publishTimestamp": 1794580215,
+          "publishTimestamp": 1795094693,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/status",
-            "commit": "2706a1e1ee33ce5e063b9831d6c34d170ce5cf70"
+            "commit": "062bb58d83a6952b4bee56397fd4fff0e9b1fca2"
           }
         }
       ]
@@ -2142,17 +2617,26 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1794580215,
+          "publishTimestamp": 1795094693,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/superagent",
-            "commit": "1a650921bf426993b4ebb606abe9d9914531e535"
+            "commit": "91ae7dd9c9574e85f6012ebe69c4e15245a9e352"
           },
           "engines": {
             "dsh": "^0.2.1-alpha.2"
           }
         }
-      ]
+      ],
+      "metadata": {
+        "category": "agent",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 76
+        }
+      }
     },
     {
       "name": "@linxin666/dsh-client-ui-task-board",
@@ -2172,17 +2656,26 @@
       "versions": [
         {
           "version": "0.4.13",
-          "publishTimestamp": 1794580215,
+          "publishTimestamp": 1795094694,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/task-board",
-            "commit": "d64677fb2618807377fe495815b913d16c8283fd"
+            "commit": "3e10485207bf0d4f25a18947ebc64b2d24b37949"
           },
           "engines": {
             "dsh": ">=0.2.1-rc.3"
           }
         }
-      ]
+      ],
+      "metadata": {
+        "category": "agent",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 70
+        }
+      }
     },
     {
       "name": "dsh-sillytavern",
@@ -2201,16 +2694,24 @@
           "tavern",
           "roleplay",
           "trpg"
-        ]
+        ],
+        "category": "roleplay",
+        "labels": [
+          "verified",
+          "heavy"
+        ],
+        "sortKeys": {
+          "score": 70
+        }
       },
       "versions": [
         {
           "version": "1.1.1",
-          "publishTimestamp": 1794580215,
+          "publishTimestamp": 1795094694,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/tavern",
-            "commit": "b452372c04697d3413b1f43ab236f184b47210b2"
+            "commit": "53d5a28c8a1cfc78223e04065d5954ae6bc90838"
           }
         }
       ]
@@ -2228,17 +2729,26 @@
       "versions": [
         {
           "version": "0.1.7",
-          "publishTimestamp": 1794580216,
+          "publishTimestamp": 1795094694,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/visualize",
-            "commit": "8bb3ef1d451ab6069a2fa6c9b63f349366bcd94f"
+            "commit": "afaacaa5517dc05cf9216c80f9397fd84c39b445"
           },
           "engines": {
             "dsh": "^0.1.0-rc.6 || ^0.2.0-rc.1 || ^0.2.1-0"
           }
         }
-      ]
+      ],
+      "metadata": {
+        "category": "media",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
+      }
     },
     {
       "name": "dsh-voice",
@@ -2260,16 +2770,24 @@
           "whisper",
           "voice",
           "dsh-plugin"
-        ]
+        ],
+        "category": "media",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 70
+        }
       },
       "versions": [
         {
           "version": "0.5.4",
-          "publishTimestamp": 1794580216,
+          "publishTimestamp": 1795094695,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/voice",
-            "commit": "32205901e124ec74c4bf5ede594aa3590ab8cdce"
+            "commit": "3bb11ed4749684b48005739f0f702d7d76cf18e6"
           }
         }
       ]
@@ -2292,16 +2810,24 @@
           "desktop-pet",
           "whale-girl",
           "cute"
-        ]
+        ],
+        "category": "desktop",
+        "labels": [
+          "verified",
+          "optional"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "2.5.1",
-          "publishTimestamp": 1794580217,
+          "publishTimestamp": 1795094696,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/whale-musume",
-            "commit": "081da94784c6a0b8a36eb5408dcba76a66a8285d"
+            "commit": "404ca21a9f58ea2f1827799f88fa1f15dbd22ad0"
           },
           "engines": {
             "dsh": ">=0.1.0-rc.6 <0.3.0"
@@ -2323,16 +2849,25 @@
           "dsh-plugin",
           "mino-connector",
           "chat-export"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified",
+          "manual-import",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 68
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580195,
+          "publishTimestamp": 1795094671,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/chat-export",
-            "commit": "1e7670c7caafae45981427a2c85154ca06348df2"
+            "commit": "e8446f9ac63a6d038895a420fc2c78850dd94124"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2354,16 +2889,24 @@
           "dsh-plugin",
           "mino-connector",
           "cloud"
-        ]
+        ],
+        "category": "conn-docs",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580195,
+          "publishTimestamp": 1795094671,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/cloud",
-            "commit": "579371402dce24a18d365b48fa8dd1e1d1f3224b"
+            "commit": "13e049a4230e3d9d1059b8bc5825d1ee09936d40"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2385,16 +2928,24 @@
           "dsh-plugin",
           "mino-connector",
           "collections"
-        ]
+        ],
+        "category": "conn-social",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580195,
+          "publishTimestamp": 1795094671,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/collections",
-            "commit": "48e8db41ecbf481783944c73a8c99748022b047e"
+            "commit": "344da53e568b0d897274cf8f328f757c65d24ab9"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2416,16 +2967,23 @@
           "dsh-plugin",
           "mino-connector",
           "dev-activity"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.1",
-          "publishTimestamp": 1794580197,
+          "publishTimestamp": 1795094674,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/dev-activity",
-            "commit": "e40f62cb40f3453bba7ce9e245c3532f7a35ccaf"
+            "commit": "ae288ca722b73b491687dfcb38a6d095c388d7de"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2447,16 +3005,25 @@
           "dsh-plugin",
           "mino-connector",
           "game"
-        ]
+        ],
+        "category": "conn-media",
+        "labels": [
+          "verified",
+          "needs-config",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580200,
+          "publishTimestamp": 1795094677,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/game",
-            "commit": "22105891ba8ccd7bae3da3f4cf71cb6c9be796f6"
+            "commit": "a780a1543a1dac34247b9095dfd89a75b035f556"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2478,16 +3045,23 @@
           "dsh-plugin",
           "mino-connector",
           "gzh"
-        ]
+        ],
+        "category": "conn-reading",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580200,
+          "publishTimestamp": 1795094677,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/gzh",
-            "commit": "97dec1433ad902f4ba19fe055184dbca40fb1157"
+            "commit": "706a66febffaf033c94a0dffa95247dc1114d967"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2509,16 +3083,24 @@
           "dsh-plugin",
           "mino-connector",
           "health"
-        ]
+        ],
+        "category": "conn-health",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580200,
+          "publishTimestamp": 1795094677,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/health",
-            "commit": "5fa5d1a2a745f382da98c0a3a5e714da9a3b8993"
+            "commit": "f1c2c78d87eeebc89e75cb393244aa5e26810e45"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2540,16 +3122,24 @@
           "dsh-plugin",
           "mino-connector",
           "invoice"
-        ]
+        ],
+        "category": "conn-finance",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580201,
+          "publishTimestamp": 1795094679,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/invoice",
-            "commit": "47ac950d62d4ab8e838b70edd3b95d8d7ff3edae"
+            "commit": "a280a93d5789083d6879d7dfc1f54ecebbb07bc2"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2571,16 +3161,23 @@
           "dsh-plugin",
           "mino-connector",
           "legacy"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 60
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094679,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/legacy",
-            "commit": "bd67e4c265d040529bcc8924a6acda6f9140ce20"
+            "commit": "d38b7f28928a8e185c2b4ed42b1352c8cea6b5f6"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2602,16 +3199,23 @@
           "dsh-plugin",
           "mino-connector",
           "local-inventory"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094679,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/local-inventory",
-            "commit": "8fb97452b8bf683f7feb2ff94ac7d95add40e594"
+            "commit": "e6208c12e6a6899bfeb983fb6a9124939f737b6f"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2633,16 +3237,24 @@
           "dsh-plugin",
           "mino-connector",
           "mail"
-        ]
+        ],
+        "category": "conn-mail",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094679,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/mail",
-            "commit": "4cce8a08a4bfeb2e8a04f5e0c86a69b6c9658789"
+            "commit": "81bc379353fdcdfcbaceda609505b7fe29554b38"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2664,16 +3276,24 @@
           "dsh-plugin",
           "mino-connector",
           "music"
-        ]
+        ],
+        "category": "conn-media",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580204,
+          "publishTimestamp": 1795094681,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/music",
-            "commit": "3a04002059ab736d05479378cd4cbf2f770454e4"
+            "commit": "4c0ece21c08aa275816bbaced6f9929d795690ac"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2695,16 +3315,24 @@
           "dsh-plugin",
           "mino-connector",
           "travel"
-        ]
+        ],
+        "category": "conn-travel",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580215,
+          "publishTimestamp": 1795094694,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/travel",
-            "commit": "82c5ffb395c19941648f244e12175df9bc1c3111"
+            "commit": "4b0ef31d6a35626ae38ea67d2995cc020de0fa92"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2726,16 +3354,24 @@
           "dsh-plugin",
           "mino-connector",
           "footprints"
-        ]
+        ],
+        "category": "conn-travel",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580200,
+          "publishTimestamp": 1795094677,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/footprints",
-            "commit": "5190f3695bd50dfc58cdc0a685dedfd5f8fe330e"
+            "commit": "9d80ab66951e955f8a0aaaa5759191d8d704c3fd"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2757,16 +3393,24 @@
           "dsh-plugin",
           "mino-connector",
           "kids-album"
-        ]
+        ],
+        "category": "conn-media",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094679,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/kids-album",
-            "commit": "99c298a382ea5fe4321f2dc14219ca8122f0295c"
+            "commit": "eea752d98485c32b94aabb91c12fe6ceeb85d4da"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2788,16 +3432,23 @@
           "dsh-plugin",
           "mino-connector",
           "old-disk"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580205,
+          "publishTimestamp": 1795094682,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/old-disk",
-            "commit": "de0582acd40b152329638713a217b096cd8c42b7"
+            "commit": "c7c10b568576df60d8123b51bddf21d46966f75c"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2819,16 +3470,24 @@
           "dsh-plugin",
           "mino-connector",
           "photos"
-        ]
+        ],
+        "category": "conn-media",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580209,
+          "publishTimestamp": 1795094687,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/photos",
-            "commit": "6f43462221dd8de211a3c4cc085f436bf77d1ec6"
+            "commit": "50378cd0bf11b01f6b32678113bae858c236d292"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2850,16 +3509,24 @@
           "dsh-plugin",
           "mino-connector",
           "qzone"
-        ]
+        ],
+        "category": "conn-social",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580210,
+          "publishTimestamp": 1795094688,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/qzone",
-            "commit": "d9d5251d924614af12ff8229bd86409d0a1153ef"
+            "commit": "c2590f7d5013af4d4a00aef71ddd81d078c32726"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2881,16 +3548,24 @@
           "dsh-plugin",
           "mino-connector",
           "records"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580210,
+          "publishTimestamp": 1795094688,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/records",
-            "commit": "6dae68a4d3dec86ce4db0feafd1fa69f1ee67370"
+            "commit": "c637c389595884a425830b7d5c0c70fb1a68eda7"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2912,16 +3587,24 @@
           "dsh-plugin",
           "mino-connector",
           "orders"
-        ]
+        ],
+        "category": "conn-finance",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580207,
+          "publishTimestamp": 1795094685,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/orders",
-            "commit": "40876059238de35003beef6662c690c01ddf0aef"
+            "commit": "536185b554087b1774878243c61a20cc8bcfb11d"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2943,16 +3626,24 @@
           "dsh-plugin",
           "mino-connector",
           "contacts"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580196,
+          "publishTimestamp": 1795094672,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/contacts",
-            "commit": "93628d91398e712b592aeb309d4efc9ded680170"
+            "commit": "a51948ab648c514cafda578119273617693dc16c"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -2974,16 +3665,24 @@
           "dsh-plugin",
           "mino-connector",
           "calendar"
-        ]
+        ],
+        "category": "conn-mail",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580194,
+          "publishTimestamp": 1795094671,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/calendar",
-            "commit": "666cfb30550db2663174cbae1a2971ff8ae394df"
+            "commit": "ae09755a5fd3c730076785674bd53f5602aba417"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3005,16 +3704,23 @@
           "dsh-plugin",
           "mino-connector",
           "docs"
-        ]
+        ],
+        "category": "conn-docs",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580197,
+          "publishTimestamp": 1795094674,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/docs",
-            "commit": "07e33192f9858d75afee0cd3b4ed4b12f04b6338"
+            "commit": "84950c34e904653704460dd05313368c07cde3f3"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3036,16 +3742,25 @@
           "dsh-plugin",
           "mino-connector",
           "asr"
-        ]
+        ],
+        "category": "conn-media",
+        "labels": [
+          "needs-config",
+          "optional",
+          "heavy"
+        ],
+        "sortKeys": {
+          "score": 60
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580192,
+          "publishTimestamp": 1795094667,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/asr",
-            "commit": "b298a562a274c6201549503ca66f738b0bfe6ee4"
+            "commit": "371b29be1dc3f9cd59000f11452a84d8a689f89f"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3067,16 +3782,25 @@
           "dsh-plugin",
           "mino-connector",
           "vault"
-        ]
+        ],
+        "category": "conn-browser",
+        "labels": [
+          "verified",
+          "manual-import",
+          "high-risk"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580216,
+          "publishTimestamp": 1795094694,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/vault",
-            "commit": "f1ddcbe37e21b68d861002bd094171a06ce6928b"
+            "commit": "c709f859ae5709895b48aff663d6342a5b133a01"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3098,16 +3822,24 @@
           "dsh-plugin",
           "mino-connector",
           "ime"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580201,
+          "publishTimestamp": 1795094678,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/ime",
-            "commit": "8d03deb7d2caa269e1eccb5d0d7e926d33746044"
+            "commit": "76676d3dcf4f7a024ca467758f0d31bfce5e1f43"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3129,16 +3861,23 @@
           "dsh-plugin",
           "mino-connector",
           "ocr"
-        ]
+        ],
+        "category": "conn-media",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580204,
+          "publishTimestamp": 1795094681,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/ocr",
-            "commit": "abb794a4c78fc8980a0b28acdf2c1785c74cb8ec"
+            "commit": "ac4fc9a9b0df66f9c0e446dea6712d0d2aa1f2f5"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3160,16 +3899,23 @@
           "dsh-plugin",
           "mino-connector",
           "backup"
-        ]
+        ],
+        "category": "conn-device",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580192,
+          "publishTimestamp": 1795094667,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/backup",
-            "commit": "614fd5de48befdcd27d3ee48d4425558c3cd5c0c"
+            "commit": "35877a9f77d401e80c47216094441692abc2d17b"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3191,16 +3937,24 @@
           "dsh-plugin",
           "mino-connector",
           "gov"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580200,
+          "publishTimestamp": 1795094677,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/gov",
-            "commit": "6fec7a134c714851b8465df12695054eecf639cd"
+            "commit": "1eefb86a4e8eb384d53882665da55b0af0a13874"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3222,16 +3976,24 @@
           "dsh-plugin",
           "mino-connector",
           "edu"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 60
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580199,
+          "publishTimestamp": 1795094676,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/edu",
-            "commit": "6818734a3aaf6931a2ce0a82f8717a90d0923017"
+            "commit": "75396189353687ff82c130e258e9dd81cc10cbaf"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3253,16 +4015,24 @@
           "dsh-plugin",
           "mino-connector",
           "jobs"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580201,
+          "publishTimestamp": 1795094679,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/jobs",
-            "commit": "1c2a74536aa2bd6c2fbab42f8ca61a7f6aee9f98"
+            "commit": "fa15e0b191a421311dea02e41b1e679b67b46d65"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3284,16 +4054,24 @@
           "dsh-plugin",
           "mino-connector",
           "company"
-        ]
+        ],
+        "category": "conn-docs",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580195,
+          "publishTimestamp": 1795094672,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/company",
-            "commit": "e5c40dd684c9d08bf5f529978698cde5bec899b4"
+            "commit": "188ddabc3ad650ba44132928b4e1efcd392a7e9d"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3315,16 +4093,24 @@
           "dsh-plugin",
           "mino-connector",
           "car"
-        ]
+        ],
+        "category": "conn-device",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580195,
+          "publishTimestamp": 1795094671,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/car",
-            "commit": "b6ee6a5700159c6aec9d4690214659bbafc37c0a"
+            "commit": "8747eb6c4267f1196124a130b58c74a0d164f6f6"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3346,16 +4132,24 @@
           "dsh-plugin",
           "mino-connector",
           "meeting"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580203,
+          "publishTimestamp": 1795094680,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/meeting",
-            "commit": "f297087d63dd111f1855928fc6d4a6df9838dd37"
+            "commit": "af7d56fc1da2f16d50f57d73319d752f080eef66"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3377,16 +4171,24 @@
           "dsh-plugin",
           "mino-connector",
           "note-import"
-        ]
+        ],
+        "category": "conn-reading",
+        "labels": [
+          "verified",
+          "manual-import"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580204,
+          "publishTimestamp": 1795094681,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/note-import",
-            "commit": "71eb64d07692f17abc5d9572a8a6bd1b2f93e2f1"
+            "commit": "9c3baac84b7b4484b19391008cbf0321419a412b"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3408,16 +4210,23 @@
           "dsh-plugin",
           "mino-connector",
           "ytdlp"
-        ]
+        ],
+        "category": "conn-media",
+        "labels": [
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580217,
+          "publishTimestamp": 1795094696,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/ytdlp",
-            "commit": "370728a24a7fcc8b715cf909a1309e1b207fad30"
+            "commit": "b351ce853b188c13a2f8aa40b1e551951e731541"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3439,16 +4248,23 @@
           "dsh-plugin",
           "mino-connector",
           "localsend"
-        ]
+        ],
+        "category": "conn-device",
+        "labels": [
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580202,
+          "publishTimestamp": 1795094679,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/localsend",
-            "commit": "2058be561240c169c4b14e08a68e28a5c4e79fbc"
+            "commit": "0faaa6fa83b1dffa86c3efe64bf9649628bc1be8"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3470,16 +4286,23 @@
           "dsh-plugin",
           "mino-connector",
           "scrcpy"
-        ]
+        ],
+        "category": "conn-device",
+        "labels": [
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580211,
+          "publishTimestamp": 1795094689,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/scrcpy",
-            "commit": "b6564022e95785084ebe2e9eab91311fecddb3e8"
+            "commit": "c95dd146f4e6cda00156555025332a368ab31776"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3501,16 +4324,23 @@
           "dsh-plugin",
           "mino-connector",
           "translate"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580215,
+          "publishTimestamp": 1795094694,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/translate",
-            "commit": "1e93dfd8dcafce32e5822e68af6bb9c667eb5869"
+            "commit": "9ae64566897328c03ca8ca94d09dd44caca8cac6"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3532,16 +4362,23 @@
           "dsh-plugin",
           "mino-connector",
           "corpus"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580196,
+          "publishTimestamp": 1795094672,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/corpus",
-            "commit": "e55bfa815a659354aad7394890379e250ad72060"
+            "commit": "82491b261dd0601f5dee36e016bc57a47e69760a"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3563,16 +4400,23 @@
           "dsh-plugin",
           "mino-connector",
           "memorial"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580203,
+          "publishTimestamp": 1795094681,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/memorial",
-            "commit": "c1ce9090be9d180520e7c3c0464d309288d7738b"
+            "commit": "ba35f905238683b0d830a9151770b3c97e17031b"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3594,16 +4438,24 @@
           "dsh-plugin",
           "mino-connector",
           "wechat"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified",
+          "high-risk"
+        ],
+        "sortKeys": {
+          "score": 70
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580216,
+          "publishTimestamp": 1795094695,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/wechat",
-            "commit": "aa41399d6d6248e8697deb57e3d3e187ffd04c11"
+            "commit": "ffc41922ec24503df843fed8997ea70e230f6383"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3625,16 +4477,25 @@
           "dsh-plugin",
           "mino-connector",
           "qq"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified",
+          "high-risk",
+          "mutual-qq"
+        ],
+        "sortKeys": {
+          "score": 68
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580210,
+          "publishTimestamp": 1795094688,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/qq",
-            "commit": "2322239422d6f3df8a5b3f250f84ade31b900aa5"
+            "commit": "753e435213622a5399baa9cdc0b60e2f644537e0"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3656,16 +4517,23 @@
           "dsh-plugin",
           "mino-connector",
           "collab"
-        ]
+        ],
+        "category": "conn-im",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 62
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580195,
+          "publishTimestamp": 1795094671,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/collab",
-            "commit": "fee14fc84ce904af089d0c22362a38f9f72d53f1"
+            "commit": "0f0848390bff98629cd0783bbaa658cf1e60df4a"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3685,16 +4553,23 @@
           "engine",
           "setup",
           "installer"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580199,
+          "publishTimestamp": 1795094677,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/engine-assist",
-            "commit": "fc94d5dc1eee4a67313477c457ece49d975ffe0e"
+            "commit": "01cc968edf72ea47ff1e68ffc75e1b70e266f614"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3715,16 +4590,24 @@
           "embedding",
           "vector",
           "memory"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified",
+          "needs-config"
+        ],
+        "sortKeys": {
+          "score": 68
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580211,
+          "publishTimestamp": 1795094689,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/semsearch",
-            "commit": "3de57093ed9de5f4b797373ae4fd03513799f59d"
+            "commit": "aea8be457b4e01e99f23d03a4f76ee216219e040"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3744,16 +4627,23 @@
           "poster",
           "report",
           "image"
-        ]
+        ],
+        "category": "conn-media",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 66
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580210,
+          "publishTimestamp": 1795094687,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/poster",
-            "commit": "79fa8354c266448d79bd12765ee87838401a0d25"
+            "commit": "59898ce2567e5dfd618bada49245269221701123"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3773,16 +4663,23 @@
           "credential",
           "check",
           "imap"
-        ]
+        ],
+        "category": "conn-system",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580196,
+          "publishTimestamp": 1795094672,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/credcheck",
-            "commit": "4fd071c899584da6359704bbffbf903b04400e2b"
+            "commit": "fa375e957fa96ced218740febe26666d1805e378"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3802,16 +4699,23 @@
           "watch",
           "orders",
           "browser"
-        ]
+        ],
+        "category": "conn-browser",
+        "labels": [
+          "verified"
+        ],
+        "sortKeys": {
+          "score": 64
+        }
       },
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1794580216,
+          "publishTimestamp": 1795094695,
           "source": {
             "type": "git",
             "url": "https://mino.baby/git/webwatch",
-            "commit": "ad0803a5a6ccf055d2f69ab0cb49993dd4f3b69c"
+            "commit": "dd31b97e4f275efe71d4cc470ec7061742763bf0"
           },
           "engines": {
             "dsh": ">=0.2.2-alpha.1 <0.3.0"
@@ -3844,7 +4748,13 @@
           "ppt",
           "design-system",
           "typography"
-        ]
+        ],
+        "category": "skills",
+        "labels": [
+          "third-party",
+          "needs-config"
+        ],
+        "sortKeys": {}
       },
       "versions": [
         {
@@ -3917,9 +4827,25 @@
           "dsh",
           "deepseek-harness",
           "dsh-plugin"
-        ]
+        ],
+        "category": "media",
+        "labels": [
+          "third-party"
+        ],
+        "sortKeys": {}
       },
       "versions": [
+        {
+          "version": "2.7.2",
+          "publishTimestamp": 1794762732,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmmirror.com/"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
         {
           "version": "2.7.1",
           "publishTimestamp": 1794501659,
@@ -4036,9 +4962,47 @@
           "context",
           "token",
           "ui"
-        ]
+        ],
+        "category": "agent",
+        "labels": [
+          "third-party"
+        ],
+        "sortKeys": {}
       },
       "versions": [
+        {
+          "version": "0.86.0",
+          "publishTimestamp": 1795022418,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmmirror.com/"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1"
+          }
+        },
+        {
+          "version": "0.85.1",
+          "publishTimestamp": 1794768513,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmmirror.com/"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1"
+          }
+        },
+        {
+          "version": "0.85.0",
+          "publishTimestamp": 1794766273,
+          "source": {
+            "type": "npm",
+            "registry": "https://registry.npmmirror.com/"
+          },
+          "engines": {
+            "dsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1"
+          }
+        },
         {
           "version": "0.84.1",
           "publishTimestamp": 1794540314,
@@ -5799,7 +6763,228 @@
             "dsh": ">=0.2.1-rc.5 <0.3.0"
           }
         }
-      ]
+      ],
+      "metadata": {
+        "category": "conn-reading",
+        "labels": [
+          "third-party",
+          "needs-config"
+        ],
+        "sortKeys": {}
+      }
     }
-  ]
+  ],
+  "metadata": {
+    "categories": {
+      "conn-im": {
+        "title": {
+          "en": "Chat & messaging",
+          "zh-cn": "聊天与消息"
+        }
+      },
+      "conn-social": {
+        "title": {
+          "en": "Social & collections",
+          "zh-cn": "社交与收藏"
+        }
+      },
+      "conn-finance": {
+        "title": {
+          "en": "Bills & finance",
+          "zh-cn": "账单与理财"
+        }
+      },
+      "conn-travel": {
+        "title": {
+          "en": "Travel & places",
+          "zh-cn": "出行足迹"
+        }
+      },
+      "conn-media": {
+        "title": {
+          "en": "Photos & media",
+          "zh-cn": "影音相册"
+        }
+      },
+      "conn-reading": {
+        "title": {
+          "en": "Reading & notes",
+          "zh-cn": "阅读笔记"
+        }
+      },
+      "conn-health": {
+        "title": {
+          "en": "Health records",
+          "zh-cn": "健康档案"
+        }
+      },
+      "conn-mail": {
+        "title": {
+          "en": "Mail & calendar",
+          "zh-cn": "邮件日历"
+        }
+      },
+      "conn-docs": {
+        "title": {
+          "en": "Files & drives",
+          "zh-cn": "文件与网盘"
+        }
+      },
+      "conn-browser": {
+        "title": {
+          "en": "Browser & passwords",
+          "zh-cn": "浏览器与密码"
+        }
+      },
+      "conn-device": {
+        "title": {
+          "en": "Devices & home",
+          "zh-cn": "设备与家居"
+        }
+      },
+      "conn-system": {
+        "title": {
+          "en": "System & legacy",
+          "zh-cn": "系统与数字遗产"
+        }
+      },
+      "conn-ai": {
+        "title": {
+          "en": "AI chat history",
+          "zh-cn": "AI 会话历史"
+        }
+      },
+      "persona": {
+        "title": {
+          "en": "Persona",
+          "zh-cn": "人格"
+        }
+      },
+      "memory": {
+        "title": {
+          "en": "Memory",
+          "zh-cn": "记忆"
+        }
+      },
+      "media": {
+        "title": {
+          "en": "Media",
+          "zh-cn": "媒体"
+        }
+      },
+      "roleplay": {
+        "title": {
+          "en": "Roleplay",
+          "zh-cn": "角色扮演"
+        }
+      },
+      "agent": {
+        "title": {
+          "en": "Agents",
+          "zh-cn": "智能体"
+        }
+      },
+      "bilibili": {
+        "title": {
+          "en": "Bilibili",
+          "zh-cn": "B 站"
+        }
+      },
+      "utility": {
+        "title": {
+          "en": "Utility",
+          "zh-cn": "工具"
+        }
+      },
+      "desktop": {
+        "title": {
+          "en": "Desktop",
+          "zh-cn": "桌面"
+        }
+      },
+      "mcp": {
+        "title": {
+          "en": "MCP servers",
+          "zh-cn": "MCP 服务器"
+        }
+      },
+      "skills": {
+        "title": {
+          "en": "Skills",
+          "zh-cn": "技能"
+        }
+      }
+    },
+    "labels": {
+      "verified": {
+        "title": {
+          "en": "Mino-verified",
+          "zh-cn": "Mino 实测"
+        }
+      },
+      "official": {
+        "title": {
+          "en": "Official",
+          "zh-cn": "官方本体"
+        }
+      },
+      "heavy": {
+        "title": {
+          "en": "Heavy toolset",
+          "zh-cn": "重型工具面"
+        }
+      },
+      "high-risk": {
+        "title": {
+          "en": "High risk",
+          "zh-cn": "高危能力"
+        }
+      },
+      "mutual-qq": {
+        "title": {
+          "en": "QQ channel — pick one",
+          "zh-cn": "QQ 通道互斥"
+        }
+      },
+      "upstream-risk": {
+        "title": {
+          "en": "Upstream issues",
+          "zh-cn": "上游有隐患"
+        }
+      },
+      "needs-config": {
+        "title": {
+          "en": "Needs setup",
+          "zh-cn": "需配置"
+        }
+      },
+      "optional": {
+        "title": {
+          "en": "Optional",
+          "zh-cn": "锦上添花"
+        }
+      },
+      "manual-import": {
+        "title": {
+          "en": "Manual import",
+          "zh-cn": "手动导入"
+        }
+      },
+      "third-party": {
+        "title": {
+          "en": "Third-party",
+          "zh-cn": "第三方"
+        }
+      }
+    },
+    "sortKeys": {
+      "score": {
+        "title": {
+          "en": "Mino score",
+          "zh-cn": "Mino 评分"
+        },
+        "order": "desc"
+      }
+    }
+  }
 }

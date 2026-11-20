@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-photos","version":{"version":"0.1.0","publishTimestamp":1795094687,"source":{"type":"git","url":"https://mino.baby/git/photos","commit":"50378cd0bf11b01f6b32678113bae858c236d292"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

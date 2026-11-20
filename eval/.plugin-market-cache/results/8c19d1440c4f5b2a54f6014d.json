@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-qq","version":{"version":"0.1.0","publishTimestamp":1795094688,"source":{"type":"git","url":"https://mino.baby/git/qq","commit":"753e435213622a5399baa9cdc0b60e2f644537e0"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

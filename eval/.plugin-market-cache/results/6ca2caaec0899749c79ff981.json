@@ -1,0 +1,1 @@
+{"release":{"name":"cnki-skills","version":{"version":"0.1.0","publishTimestamp":1795094689,"source":{"type":"git","url":"https://mino.baby/git/skill-cnki","commit":"727ce3a6144c87c07ebc05644f2113652074b88a"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

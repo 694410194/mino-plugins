@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-qzone","version":{"version":"0.1.0","publishTimestamp":1795094688,"source":{"type":"git","url":"https://mino.baby/git/qzone","commit":"c2590f7d5013af4d4a00aef71ddd81d078c32726"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

@@ -1,0 +1,1 @@
+{"release":{"name":"double-entry-generator","version":{"version":"0.1.0","publishTimestamp":1795094672,"source":{"type":"git","url":"https://mino.baby/git/connector-bills","commit":"17eb396bbb9ba5f1c7d39d4b19735fc8959cfe79"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-vault","version":{"version":"0.1.0","publishTimestamp":1795094694,"source":{"type":"git","url":"https://mino.baby/git/vault","commit":"c709f859ae5709895b48aff663d6342a5b133a01"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

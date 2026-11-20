@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-health","version":{"version":"0.1.0","publishTimestamp":1795094677,"source":{"type":"git","url":"https://mino.baby/git/health","commit":"f1c2c78d87eeebc89e75cb393244aa5e26810e45"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

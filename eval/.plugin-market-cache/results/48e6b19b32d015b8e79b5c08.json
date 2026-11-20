@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-whale-musume","version":{"version":"2.5.1","publishTimestamp":1795094696,"source":{"type":"git","url":"https://mino.baby/git/whale-musume","commit":"404ca21a9f58ea2f1827799f88fa1f15dbd22ad0"},"engines":{"dsh":">=0.1.0-rc.6 <0.3.0"}}}}

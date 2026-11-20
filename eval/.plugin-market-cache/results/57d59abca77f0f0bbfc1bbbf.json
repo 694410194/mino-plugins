@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-ocr","version":{"version":"0.1.0","publishTimestamp":1795094681,"source":{"type":"git","url":"https://mino.baby/git/ocr","commit":"ac4fc9a9b0df66f9c0e446dea6712d0d2aa1f2f5"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

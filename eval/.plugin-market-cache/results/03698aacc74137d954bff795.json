@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-creative-studio","version":{"version":"0.1.0","publishTimestamp":1795094672,"source":{"type":"git","url":"https://mino.baby/git/creative-studio","commit":"cc56ac5c86665bc80df813643a8b47f31cde937d"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

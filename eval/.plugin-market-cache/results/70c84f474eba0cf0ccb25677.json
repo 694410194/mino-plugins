@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-qq-link","version":{"version":"1.5.0","publishTimestamp":1795094688,"source":{"type":"git","url":"https://mino.baby/git/qq-link","commit":"0d57a5bd7b2412e663f27f840b95e0dc3dc433f4"},"engines":{"dsh":">=0.2.1-rc.2"}}}}

@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-better-sidebar","version":{"version":"0.28.2","publishTimestamp":1795094669,"source":{"type":"git","url":"https://mino.baby/git/better-sidebar","commit":"626fa87858642dc81bcc43a0e79dff6cd4e167bc"},"engines":{"dsh":">=0.2.1-rc.1 <0.3.0-0"}}}}

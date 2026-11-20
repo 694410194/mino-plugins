@@ -1,0 +1,1 @@
+{"release":{"name":"@astron-team/skillhub-dsh","version":{"version":"0.6.1","publishTimestamp":1795094690,"source":{"type":"git","url":"https://mino.baby/git/skillhub","commit":"063e16635ebf51d1f6c3f022d4f12822e1d22f87"},"engines":{"dsh":">=0.1.0-rc.6 <0.3.0"}}}}

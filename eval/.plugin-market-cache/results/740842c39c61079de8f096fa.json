@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-semsearch","version":{"version":"0.1.0","publishTimestamp":1795094689,"source":{"type":"git","url":"https://mino.baby/git/semsearch","commit":"aea8be457b4e01e99f23d03a4f76ee216219e040"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

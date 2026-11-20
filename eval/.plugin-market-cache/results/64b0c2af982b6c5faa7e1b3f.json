@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-damage-pulse","version":{"version":"4.3.2","publishTimestamp":1795094674,"source":{"type":"git","url":"https://mino.baby/git/damage-pulse","commit":"b238f0fb6f2f71e3fccff71fd720784975d51f37"},"engines":{"dsh":">=0.1.0-rc.6 <0.3.0"}}}}

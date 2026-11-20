@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-orders","version":{"version":"0.1.0","publishTimestamp":1795094685,"source":{"type":"git","url":"https://mino.baby/git/orders","commit":"536185b554087b1774878243c61a20cc8bcfb11d"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-ytdlp","version":{"version":"0.1.0","publishTimestamp":1795094696,"source":{"type":"git","url":"https://mino.baby/git/ytdlp","commit":"b351ce853b188c13a2f8aa40b1e551951e731541"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

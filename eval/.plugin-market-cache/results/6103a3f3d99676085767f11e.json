@@ -1,0 +1,1 @@
+{"release":{"name":"oh-story-dsh","version":{"version":"0.1.21","publishTimestamp":1795094682,"source":{"type":"git","url":"https://mino.baby/git/oh-story","commit":"81355e4a6837a3cdf6837b22795a8d37c0e53597"},"engines":{"dsh":">=0.2.0-rc.2 <0.3.0"}}}}

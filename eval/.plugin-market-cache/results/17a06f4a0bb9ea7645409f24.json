@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-gov","version":{"version":"0.1.0","publishTimestamp":1795094677,"source":{"type":"git","url":"https://mino.baby/git/gov","commit":"1eefb86a4e8eb384d53882665da55b0af0a13874"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

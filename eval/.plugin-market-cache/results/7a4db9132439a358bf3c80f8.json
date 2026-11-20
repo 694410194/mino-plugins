@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-chat-export","version":{"version":"0.1.0","publishTimestamp":1795094671,"source":{"type":"git","url":"https://mino.baby/git/chat-export","commit":"e8446f9ac63a6d038895a420fc2c78850dd94124"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

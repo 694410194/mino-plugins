@@ -1,0 +1,1 @@
+{"release":{"name":"@modelcontextprotocol/server-memory","version":{"version":"0.1.1","publishTimestamp":1795094680,"source":{"type":"git","url":"https://mino.baby/git/mcp-memory","commit":"ca5baf250072999d894a1480550c336f5d0dbfec"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

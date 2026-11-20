@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-fish-memory","version":{"version":"1.6.1","publishTimestamp":1795094677,"source":{"type":"git","url":"https://mino.baby/git/fish-memory","commit":"2c95d6e9d2bc049213940cc9181e7dd8dca692eb"},"engines":{"dsh":">=0.2.1-rc.2"}}}}

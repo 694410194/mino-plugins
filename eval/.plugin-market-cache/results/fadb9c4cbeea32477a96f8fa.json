@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-gzh","version":{"version":"0.1.0","publishTimestamp":1795094677,"source":{"type":"git","url":"https://mino.baby/git/gzh","commit":"706a66febffaf033c94a0dffa95247dc1114d967"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

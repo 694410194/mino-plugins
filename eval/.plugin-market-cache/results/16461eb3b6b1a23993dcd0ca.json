@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-calendar","version":{"version":"0.1.0","publishTimestamp":1795094671,"source":{"type":"git","url":"https://mino.baby/git/calendar","commit":"ae09755a5fd3c730076785674bd53f5602aba417"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

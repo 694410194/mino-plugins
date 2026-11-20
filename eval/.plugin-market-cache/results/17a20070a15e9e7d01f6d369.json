@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-wechat","version":{"version":"0.1.0","publishTimestamp":1795094695,"source":{"type":"git","url":"https://mino.baby/git/wechat","commit":"ffc41922ec24503df843fed8997ea70e230f6383"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

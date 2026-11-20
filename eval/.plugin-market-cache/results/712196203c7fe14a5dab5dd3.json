@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-corpus","version":{"version":"0.1.0","publishTimestamp":1795094672,"source":{"type":"git","url":"https://mino.baby/git/corpus","commit":"82491b261dd0601f5dee36e016bc57a47e69760a"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

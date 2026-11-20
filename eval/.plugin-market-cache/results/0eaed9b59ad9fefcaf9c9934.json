@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-rewind-plugin","version":{"version":"0.19.1","publishTimestamp":1795094688,"source":{"type":"git","url":"https://mino.baby/git/rewind","commit":"06b8e45ea786e90d02650ff8320f25701e00b235"},"engines":{"dsh":">=0.2.1-rc.1 <0.3.0-0"}}}}

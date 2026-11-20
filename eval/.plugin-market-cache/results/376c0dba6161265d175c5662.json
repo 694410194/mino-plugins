@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-localsend","version":{"version":"0.1.0","publishTimestamp":1795094679,"source":{"type":"git","url":"https://mino.baby/git/localsend","commit":"0faaa6fa83b1dffa86c3efe64bf9649628bc1be8"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

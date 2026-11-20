@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-skill-explorer","version":{"version":"0.4.13","publishTimestamp":1795094690,"source":{"type":"git","url":"https://mino.baby/git/skill-explorer","commit":"b1e2c2d122a519e0157751fc6bcbffe259dec9a9"},"engines":{"dsh":">=0.2.1-rc.3"}}}}

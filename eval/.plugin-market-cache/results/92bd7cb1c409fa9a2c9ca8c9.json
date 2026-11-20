@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-collections","version":{"version":"0.1.0","publishTimestamp":1795094671,"source":{"type":"git","url":"https://mino.baby/git/collections","commit":"344da53e568b0d897274cf8f328f757c65d24ab9"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

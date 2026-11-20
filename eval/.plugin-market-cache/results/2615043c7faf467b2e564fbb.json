@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-portfolio","version":{"version":"0.1.0","publishTimestamp":1795094687,"source":{"type":"git","url":"https://mino.baby/git/portfolio","commit":"e64480a41f687da94a0426e77ec88297d65f8600"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

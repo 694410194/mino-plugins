@@ -1,0 +1,1 @@
+{"release":{"name":"mino-skill-commit","version":{"version":"0.1.0","publishTimestamp":1795094690,"source":{"type":"git","url":"https://mino.baby/git/skill-commit","commit":"1416a5b035e7fcdca46c3633333364acf8c74ce4"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

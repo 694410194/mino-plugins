@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-browser-history","version":{"version":"0.1.0","publishTimestamp":1795094671,"source":{"type":"git","url":"https://mino.baby/git/browser-history","commit":"502f6ec3f6fb6f86e126b48c5dc9683e2b16d687"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

@@ -1,0 +1,1 @@
+{"release":{"name":"github-mcp-server","version":{"version":"0.1.0","publishTimestamp":1795094679,"source":{"type":"git","url":"https://mino.baby/git/mcp-github","commit":"c90a7015c1c4e40cfaaf4108daa43cd2f6982ebe"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}

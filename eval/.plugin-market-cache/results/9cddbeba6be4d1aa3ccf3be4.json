@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-notes","version":{"version":"0.1.2","publishTimestamp":1795094681,"source":{"type":"git","url":"https://mino.baby/git/notes","commit":"db44e7fe7c371428a7f01321dd3f63b5495b2564"},"engines":{"dsh":">=0.1.0-rc.6 <0.3.0"}}}}

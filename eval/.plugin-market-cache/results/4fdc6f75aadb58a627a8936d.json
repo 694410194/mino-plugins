@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-ops","version":{"version":"0.4.4","publishTimestamp":1795094685,"source":{"type":"git","url":"https://mino.baby/git/ops","commit":"18b8de7005d742026c4912ac44260a51429f000f"},"engines":{"dsh":">=0.2.0-rc.2 <0.3.0"}}}}

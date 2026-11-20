@@ -1,0 +1,1 @@
+{"release":{"name":"dsh-visualize","version":{"version":"0.1.7","publishTimestamp":1795094694,"source":{"type":"git","url":"https://mino.baby/git/visualize","commit":"afaacaa5517dc05cf9216c80f9397fd84c39b445"},"engines":{"dsh":"^0.1.0-rc.6 || ^0.2.0-rc.1 || ^0.2.1-0"}}}}

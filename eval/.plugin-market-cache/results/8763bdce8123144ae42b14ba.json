@@ -1,0 +1,1 @@
+{"release":{"name":"mino-connector-webwatch","version":{"version":"0.1.0","publishTimestamp":1795094695,"source":{"type":"git","url":"https://mino.baby/git/webwatch","commit":"dd31b97e4f275efe71d4cc470ec7061742763bf0"},"engines":{"dsh":">=0.2.2-alpha.1 <0.3.0"}}}}
