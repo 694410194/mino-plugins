@@ -186,7 +186,7 @@ Mino 插件生态：全部走官方 `dsh.bundle` + `cordis.patch.yml` 组合，�
   import 必须在该包**自己的** package.json 声明——本机能构建可能只是旧
   node_modules 残留顶着，CI 全新安装必炸。交付前跑：`grep -rhoP
   "(?<=from ')(?:[^./]|\.[^/])[^'"]*" packages/<pkg>/*.config.*` 与
-  deps 比对差集为空。**workspace 排除包**（market/today 等，根
+  deps 比对差集为空。**workspace 排除包**（market/lore 等，根
   `pnpm-workspace.yaml` 负向 glob）各持独立 lockfile，根目录 install
   扫不到，要 `cd packages/<pkg>` 单独跑。
 - **启动必须带 `--no-open`**（web-app 官方 flag，`dsh --profile plugweb --no-open`）：
@@ -196,9 +196,9 @@ Mino 插件生态：全部走官方 `dsh.bundle` + `cordis.patch.yml` 组合，�
 
 ### vstest 档部署纪律（2026-11-19 立，stale-tarball 事故后改 link: 直链）
 
-`~/.mino/profiles/vstest` 的本地插件依赖**一律 `link:` 源码直链**（today/brief/
+`~/.mino/profiles/vstest` 的本地插件依赖**一律 `link:` 源码直链**（lore/brief/
 call/voice-notes/calendar/mail/webwatch/content-ops/meeting-detect/cred-vault/
-image/persona/market/fish-memory），**禁止 `file:` tarball 进开发档**。
+image/persona/market），**禁止 `file:` tarball 进开发档**。
 
 - 事故教训：`file:` 依赖下每次 `pnpm install` 都用旧 tgz 重新解压覆盖
   node_modules——手工 `cp lib` 部署会被静默回滚，表现为路由/功能时有时无
@@ -240,12 +240,10 @@ api.github.com 0.02s）。**大文件只走 github→server 方向**：服务器
 
 ## 产品分层事实（全量实测结论）
 
-- **本体默认开**：persona + fish-memory + mood + speak-up（作者体系内建协同）。
+- **本体默认开**：persona + mood + speak-up（作者体系内建协同）。
 - **全开 28 插件 = 130 模型工具**（browser_* 已按 `when` 门控）：tavern 系 ~58、
   bili 三插件 ~43——重场景包应在 Plugins 页标注；pilot 属高危档（真实输入控制
   + 截图上云），QQ 通道三路互斥（qqbot / im-QQ / qq-link+aurabot）。
-- fish-memory `remember` 现为单注册 + when 门控；注入 text 内按请求判
-  isEnabled/归档，开关切换当场生效无需装卸挂载。
 
 ### 索引评测元数据管线（enrich-index）
 

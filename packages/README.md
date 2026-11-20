@@ -24,12 +24,6 @@
 | task-board | @linxin666/dsh-client-ui-task-board | 侧边栏多列任务看板（卡片=真实会话） |
 | pilot | @momasiku/dsh-pilot | Windows 桌面自动化（高危面） |
 
-## 记忆 memory
-
-| 目录 | 包 | 说明 |
-|---|---|---|
-| fish-memory | dsh-fish-memory | 会淡忘的带时间戳长期记忆 |
-
 ## 渠道 channel
 
 | 目录 | 包 | 说明 |

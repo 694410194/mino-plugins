@@ -24,7 +24,7 @@
 - **@wenbin_wb/dsh-bridge(dsh-bridge)**：#82 session-strip 路径不匹配 → /api/session/list 全量传输+~8.5s 重连循环；#77 实时状态 0.2.1-rc.2 坏；#76 adminToken CORS 拒→管理操作静默失败；#75 无密码开隧道静默失败
 - **oh-story-dsh**：#50 snapshot.queue TypeError 崩工作台槽（0.1.10 已修）
 - **dsh-whale-musume**：#3 设置入口死链（文本匹配图标按钮）；bundle 模式缺设置面板；#32 engines.dsh 未覆盖 0.2.1-rc.3（我们已扩到 0.2.2-alpha.2）
-- **fish-memory**：上游 1.3.6 修：session.v4 识别、{{...}} 模板注入崩（interpolate:false）、purgeEpoch 竞态、remember 全局注册（我们已改 agent/created）、子代理排除。【我们的 fork 是否含 1.3.5/1.3.6 修复待核】
+- **fish-memory**（已退役——fork 已删，条目留作上游知识档）：上游 1.3.6 修：session.v4 识别、{{...}} 模板注入崩（interpolate:false）、purgeEpoch 竞态、remember 全局注册（我们已改 agent/created）、子代理排除。
 - **speak-up**：0.2.9 已移植（issue #8：时间行+冷却按真说话）
 - **qq-link**：1.5.0 已移植（issue #29：戳一戳+管理接口只认本人+搭车注入分类）
 - **bili-scroll**：上游活跃（2.3.x），duty minimal profile + 收窄 IO 工具的独立安全模型
@@ -39,7 +39,7 @@
 | 插件 | 分 | 级 | 工具 | 实测结论 |
 |---|---|---|---|---|
 | **persona** | 88 | A | 6 | 全会话一致身份注入；soul_*+memory_* 无撞名；本体，必装 |
-| **fish-memory** | 82 | A- | 1 | remember 真实调用+跨会话召回✓；agent/created 挂载已加固；⚠ 待核 {{..}} interpolate:false（上游 1.3.5 修复） |
+| **fish-memory**（已退役，包已删，记忆位归 dsh-mnemon） | 82 | A- | 1 | remember 真实调用+跨会话召回✓；agent/created 挂载已加固；⚠ 待核 {{..}} interpolate:false（上游 1.3.5 修复） |
 | **superagent** | 76 | B+ | 0 | orchestrator sqlite+API 实测活；worker preset 就绪；自研推荐位 |
 | **mood** | 76 | B+ | 0 | 0.8.5 移植后启动干净；情绪判定为后台件；本体默认开 |
 | **speak-up** | 74 | B+ | 0 | 0.2.9 移植；试运行模式可安全验证；user 角色限制是宿主硬约束 |
@@ -75,11 +75,10 @@
 
 ### 优先修复清单（打分暴露的真问题）
 1. **tavern 会话隔离闸门**（最高优先）：按顶部 agentPreset 过滤，非酒馆会话一个工具都不进 schema——抄上游 resolveAuthoritativePreset 语义
-2. fish-memory 核 1.3.5 interpolate:false 是否已含（{{..}} 记忆致整会话崩的上游修复）
-3. QQ 三路互斥元数据（qqbot/im/qq-link+aurabot 同号互踢）
-4. pilot 高危标注/在场门控；tavern/bili 重场景标注
-5. 全包补 engines.dsh（19/27 缺失，靠 peerDeps 兜底）
-6. voice 对照 edge-tts 7.3.1 DRM v2 核一次（微软已升协议）
+2. QQ 三路互斥元数据（qqbot/im/qq-link+aurabot 同号互踢）
+3. pilot 高危标注/在场门控；tavern/bili 重场景标注
+4. 全包补 engines.dsh（19/27 缺失，靠 peerDeps 兜底）
+5. voice 对照 edge-tts 7.3.1 DRM v2 核一次（微软已升协议）
 
 ## 运行验证证据（eval/ harness，n≥1 + core 部分 n=3）
 

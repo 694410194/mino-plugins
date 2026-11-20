@@ -1,0 +1,8 @@
+# today→lore 改名 + fish-memory 退役 的提交前验证套件。
+# 覆盖：5 工具达 schema、lore_post 真实调用落 feed、迁移后 watch 提示词、连接/日记/关注路由。
+{"id":"lore-schema","text":"打个招呼就行","assert":{"schema.present":["lore_post","diary_write","watch_add","watch_list","watch_remove"],"events.absent":["session/error","turn/error"],"status.final":"idle"}}
+{"id":"lore-post","text":"请调用 lore_post 工具投一条动态，title 写「迁移验证哨兵·lore改名」，kind 用 note，投完告诉我一声","assert":{"tools.called":["lore_post"],"events.absent":["session/error","turn/error"],"status.final":"idle"}}
+{"id":"lore-feed","http":{"path":"/mino-lore/api/summary","auth":true,"expectStatus":200,"expectBody":"迁移验证哨兵"}}
+{"id":"lore-conn","http":{"path":"/mino-lore/api/connections","auth":true,"expectStatus":200,"expectBody":"workspaces"}}
+{"id":"lore-diaries","http":{"path":"/mino-lore/api/diaries","auth":true,"expectStatus":200,"expectBody":"\"ok\":true"}}
+{"id":"lore-watches","http":{"path":"/mino-lore/api/watches","auth":true,"expectStatus":200,"expectBody":"lore_post"}}

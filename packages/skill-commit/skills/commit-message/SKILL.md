@@ -21,7 +21,7 @@ metadata:
 - `type`：`feat` 新功能 / `fix` 修 bug / `refactor` 重构（不改行为）/ `perf` 性能 /
   `docs` 文档 / `test` 测试 / `chore` 杂项（构建、依赖、工具链）/ `style` 格式 /
   `revert` 回滚
-- `scope`：可选，受影响的模块或包名，如 `(plugin-market)`、`(fish-memory)`
+- `scope`：可选，受影响的模块或包名，如 `(plugin-market)`、`(lore)`
 - `subject`：一行祈使句，≤72 字符，结尾不加句号；说清楚"做了什么"即可
 - `body`：与 subject 空一行分隔；写**动机、取舍、坑**，不复述 diff 能看到的东西
 

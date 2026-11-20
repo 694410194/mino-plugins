@@ -5,7 +5,7 @@
  * 用法：
  *   node scripts/vstest.mjs [包短名...]   # 默认构建并重启
  *   node scripts/vstest.mjs --no-build  # 只重启（纯 JS 包改了源码时用这个）
- *   node scripts/vstest.mjs today brief # 只构建指定包再重启
+ *   node scripts/vstest.mjs lore brief # 只构建指定包再重启
  *
  * 部署模型：vstest profile 的全部本地插件走 link: 源码直链——改源码+重建 lib 即部署，
  * 不存在 pack/install/cp 环节，也就不会出现 pnpm install 把部署回滚的事故。
@@ -21,7 +21,7 @@ const PORT = 3081
 
 /** 有构建步骤的包（lib/ 产物）；纯 JS 包（calendar/mail/webwatch）不在此列，源码即产物。 */
 const BUILDABLE = {
-  today: 'today', brief: 'brief', call: 'call', 'voice-notes': 'voice-notes',
+  lore: 'lore', brief: 'brief', call: 'call', 'voice-notes': 'voice-notes',
   'meeting-detect': 'meeting-detect', image: 'image', market: 'market',
 }
 
@@ -47,7 +47,9 @@ const listeners = () => new Set(
 )
 for (const pid of listeners()) {
   console.log(`[kill] pid ${pid} on :${PORT}`)
-  execSync(`taskkill //PID ${pid} //F`, { stdio: 'ignore' })
+  // 走 cmd.exe 的 execSync：参数原样透传，必须用 /PID /F——MSYS 风格的 //PID
+  // 只在 Git Bash 下会被转成 /PID，在 node 里是字面量，taskkill 直接拒绝。
+  execSync(`taskkill /PID ${pid} /F`, { stdio: 'ignore' })
 }
 // taskkill 后 socket 释放有窗口期——轮询到 LISTENING 真消失再起新进程，否则 EADDRINUSE。
 {

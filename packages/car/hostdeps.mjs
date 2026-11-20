@@ -1,6 +1,6 @@
 /**
  * hostdeps.mjs —— 从宿主那棵树里取 `defineTool`（拿不到就退到自己的依赖，再不行用本地等价实现）。
- * 与 fish-memory/lib/hostdeps.mjs 同一策略：桌面版 profile `autoInstallPeers: false`
+ * 桌面版 profile `autoInstallPeers: false`
  * 时裸 import `@deepseek-ai/dsh-tools` 会让整条插件不激活，所以优先从宿主树解析。
  * 本包只需要 defineTool 一个件。
  */

@@ -1,0 +1,370 @@
+{
+  "suite": "eval/suites/lore-rename-verify.jsonl",
+  "profile": "loreverify",
+  "patch": null,
+  "runtag": "zwqjf",
+  "startedAt": "2026-11-20T13:09:07.058Z",
+  "probes": [
+    {
+      "id": "lore-schema",
+      "session": "lore-schema-zwqjf",
+      "repeat": 1,
+      "runs": [
+        {
+          "i": 0,
+          "reply": "嗨，我是 Mino——住在你设备里的数字小助手，干活、聊天都行，还能装插件住进 QQ 和 B 站里陪你。\n\n今天想先让我做点啥？",
+          "tools": 68,
+          "toolNames": [
+            "ask_user_question",
+            "cal_delete",
+            "cal_import",
+            "cal_sync",
+            "cal_upcoming",
+            "cal_write",
+            "cred_set",
+            "cred_status",
+            "cred_unset",
+            "diary_write",
+            "edit_image",
+            "generate_image",
+            "generate_images",
+            "load_workspace_dependencies",
+            "lore_post",
+            "mail_draft",
+            "mail_recent",
+            "mail_search",
+            "mail_send",
+            "mail_unsubscribe",
+            "memory_append",
+            "memory_read",
+            "memory_rewrite",
+            "memory_search",
+            "mnemon_document_create",
+            "mnemon_document_manage",
+            "mnemon_document_search",
+            "mnemon_forget",
+            "mnemon_link",
+            "mnemon_memory_bodies",
+            "mnemon_memory_body_create",
+            "mnemon_memory_body_merge",
+            "mnemon_memory_body_update",
+            "mnemon_recall",
+            "mnemon_related",
+            "mnemon_remember",
+            "mnemon_runtime_memory",
+            "mnemon_status",
+            "mnemon_subagent_result",
+            "mnemon_view_action",
+            "mnemon_view_route",
+            "plugin_manager",
+            "present",
+            "schedule_create",
+            "schedule_edit",
+            "schedule_list",
+            "schedule_view",
+            "soul_read",
+            "soul_update",
+            "task_board_create",
+            "task_board_get",
+            "task_board_list",
+            "task_board_manage",
+            "task_board_run",
+            "task_board_schedule",
+            "task_board_set_parent",
+            "task_board_update",
+            "vnote_get",
+            "vnote_list",
+            "vnote_share",
+            "vnote_start",
+            "vnote_stop",
+            "vnote_update",
+            "watch_add",
+            "watch_list",
+            "watch_remove",
+            "watch_scan",
+            "watch_suggest"
+          ],
+          "toolCalls": [],
+          "toolResults": [],
+          "modelCalls": 1,
+          "systemChars": 8994,
+          "eventTypes": {
+            "permission/preset": 1,
+            "sandbox/mode": 1,
+            "approval/policy": 1,
+            "agent/inbox/spliced": 2,
+            "turn/start": 1,
+            "step/start": 1,
+            "system/message": 1,
+            "user/message": 5,
+            "request/header": 1,
+            "request/context": 1,
+            "session/title": 1,
+            "assistant/message": 1,
+            "step/end": 1,
+            "turn/end": 1
+          },
+          "turns": 1,
+          "elapsedMs": 2864,
+          "statusFinal": "idle",
+          "statuses": [
+            "running",
+            "idle"
+          ],
+          "headerSnapshots": 1,
+          "endReason": "turn/end",
+          "respKind": "prompt",
+          "fails": [],
+          "pass": true
+        }
+      ],
+      "passAll": true,
+      "passRate": 1,
+      "flaky": false,
+      "medianMs": 2864
+    },
+    {
+      "id": "lore-post",
+      "session": "lore-post-zwqjf",
+      "repeat": 1,
+      "runs": [
+        {
+          "i": 0,
+          "reply": "投好啦，动态「迁移验证哨兵·lore改名」已经挂到小本本上了，用 note 的档投的。哨兵站好岗了，随时听后续指令～",
+          "tools": 68,
+          "toolNames": [
+            "ask_user_question",
+            "cal_delete",
+            "cal_import",
+            "cal_sync",
+            "cal_upcoming",
+            "cal_write",
+            "cred_set",
+            "cred_status",
+            "cred_unset",
+            "diary_write",
+            "edit_image",
+            "generate_image",
+            "generate_images",
+            "load_workspace_dependencies",
+            "lore_post",
+            "mail_draft",
+            "mail_recent",
+            "mail_search",
+            "mail_send",
+            "mail_unsubscribe",
+            "memory_append",
+            "memory_read",
+            "memory_rewrite",
+            "memory_search",
+            "mnemon_document_create",
+            "mnemon_document_manage",
+            "mnemon_document_search",
+            "mnemon_forget",
+            "mnemon_link",
+            "mnemon_memory_bodies",
+            "mnemon_memory_body_create",
+            "mnemon_memory_body_merge",
+            "mnemon_memory_body_update",
+            "mnemon_recall",
+            "mnemon_related",
+            "mnemon_remember",
+            "mnemon_runtime_memory",
+            "mnemon_status",
+            "mnemon_subagent_result",
+            "mnemon_view_action",
+            "mnemon_view_route",
+            "plugin_manager",
+            "present",
+            "schedule_create",
+            "schedule_edit",
+            "schedule_list",
+            "schedule_view",
+            "soul_read",
+            "soul_update",
+            "task_board_create",
+            "task_board_get",
+            "task_board_list",
+            "task_board_manage",
+            "task_board_run",
+            "task_board_schedule",
+            "task_board_set_parent",
+            "task_board_update",
+            "vnote_get",
+            "vnote_list",
+            "vnote_share",
+            "vnote_start",
+            "vnote_stop",
+            "vnote_update",
+            "watch_add",
+            "watch_list",
+            "watch_remove",
+            "watch_scan",
+            "watch_suggest"
+          ],
+          "toolCalls": [
+            "lore_post"
+          ],
+          "toolResults": [
+            {
+              "name": "?",
+              "text": "{\"turn\":1,\"step\":1,\"message\":{\"role\":\"tool\",\"source\":{\"kind\":\"tool\",\"callId\":\"call_00_2JGa3oylfU7YFA0O2Fqw0953\"},\"toolCallId\":\"call_00_2JGa3oylfU7YFA0O2Fqw0953\",\"content\":[{\"type\":\"text\",\"text\":\"✓ 已投到小本本页\"}],\"isError\":false,\"id\":\"57aa0d99-9c1c-42ec-806e-1df9e8fbedb2\"}}"
+            }
+          ],
+          "modelCalls": 2,
+          "systemChars": 8994,
+          "eventTypes": {
+            "permission/preset": 1,
+            "sandbox/mode": 1,
+            "approval/policy": 1,
+            "agent/inbox/spliced": 2,
+            "turn/start": 1,
+            "step/start": 2,
+            "system/message": 1,
+            "user/message": 5,
+            "request/header": 1,
+            "request/context": 1,
+            "session/title": 1,
+            "assistant/message": 2,
+            "tool/call": 1,
+            "tool/result": 1,
+            "step/end": 2,
+            "turn/end": 1
+          },
+          "turns": 1,
+          "elapsedMs": 3574,
+          "statusFinal": "idle",
+          "statuses": [
+            "running",
+            "idle"
+          ],
+          "headerSnapshots": 1,
+          "endReason": "turn/end",
+          "respKind": "prompt",
+          "fails": [],
+          "pass": true
+        }
+      ],
+      "passAll": true,
+      "passRate": 1,
+      "flaky": false,
+      "medianMs": 3574
+    },
+    {
+      "id": "lore-feed",
+      "session": "lore-feed-zwqjf",
+      "repeat": 1,
+      "runs": [
+        {
+          "i": 0,
+          "http": {
+            "status": 200,
+            "body": "{\"ok\":true,\"now\":\"2026-11-20T13:09:18.098Z\",\"today\":\"2026-11-20\",\"items\":[{\"id\":\"lrmwozwxkw3s8\",\"at\":\"2026-11-20T13:09:16.160Z\",\"kind\":\"note\",\"title\":\"迁移验证哨兵·lore改名\",\"sessionId\":\"lore-post-zwqjf\"},{\"id\":\"lrmwozwwao62k\",\"at\":\"2026-11-20T13:09:14.496Z\",\"kind\":\"moment\",\"title\":\"「lore-pos」权限档切到「workspace-write」\",\"sessionId\":\"lore-post-zwqjf\",\"source\":\"权限\",\"linkId\":\"perm:lore-post-zwqjf:workspace-write:1795180154496\"},{\"id\":\"lrmwozwu6b5sd\",\"at\":\"2026-11-20T13:09:11.747Z\",\"kind\":\"moment\",\"title\":\"「lore-sch」权限档切到「workspace-write」\",\"sessionId\":\"lore-schema-zwqjf\",\"source\":\"权限\",\"linkId\":\"perm:lore-schema-zwqjf:workspace-write:1795180151746\"},{\"id\":\"tdmwokrjd72u6\",\"at\":\"2026-11-20T06:05:10.219Z\",\"kind\":\"result\",\"title\":\"今天日程要点：15:00 评审会 Review 就在一小时内\",\"body\":\"按你的偏好合成了一张：要点格 + 提醒框，三条以内。\",\"sessionId\":\"mino-brief\",\"source\":\"日程 + 邮件\",\"batchId\":\"今日早报\",\"batchKind\":\"morning_brief\",\"card\":{\"type\":\"blocks\",\"items\":[{\"type\":\"grid\",\"items\":[{\"title\":\"今天\",\"text\":\"15:00 评审会 Review（约 55 分钟后）\"},{\"title\":\"明天\",\"text\":\"09:00 更新覆盖\"},{\"title\":\"待清\",\"text\":\"11-22 10:00 探针评审会——测试残留，可删\"},{\"title\":\"邮箱\",\"text\":\"IMAP 127.0.0.1:1143 仍拒绝连接\"}]},{\"type\":\"callout\",\"text\":\"评审会快到了，材料要是还没备先去备；邮箱没通，今天别指望我帮你翻邮件。\"}]},\"read\":\"2026-11-20T06:09:28.374Z\"},{\"id\":\"tdmwobwo5a7pj\",\"at\":\"2026-11-20T01:57:13.150Z\",\"kind\":\"result\",\"title\":\"主流模型上下文窗口对比：Gemini 1M 领跑，Claude 200K，GPT-4o 与 DeepSeek 均 128K\",\"body\":\"窗口大小为各家公开文档标称值，多数模型的长上下文还有付费档或 beta 档，实际可用长度以控制台为准。\",\"sessionId\":\"mino-brief\",\"source\":\"模型上下文窗口对比\",\"batchId\":\"今日早报\",\"batchKind\":\"morning_brief\",\"card\":{\"type\":\"blocks\",\"items\":[{\"type\":\"bars\",\"items\":[{\"label\":\"Gemini 2.5 Pro\",\"value\":\"1M\",\"ratio\":1},{\"label\":\"Qwen 系列\",\"value\":\"256K\",\"ratio\":0.26},{\"label\":\"Claude Sonnet 4\",\"value\":\"200K\",\"ratio\":0.2},{\"label\":\"GPT-4o\",\"value\":\"128K\",\"ratio\":0.13,\"hot\":true},{\"label\":\"DeepSeek V3\",\"value\":\"128K\",\"ratio\":0.13}],\"title\":\"上下文窗口（输入 token）\"},{\"type\":\"callout\",\"text\":\"窗口大不等于该整本丢进去：长上下文下召回会衰减，而且输入费用按实际 token 计。\"}]},\"refs\":[\"公开文档标称值，未联网核价\"],\"read\":\"2026-11-20T02:00:11.174Z\"},{",
+            "mint": {
+              "status": 303,
+              "hasCookie": true
+            },
+            "pass": true,
+            "expectStatus": 200,
+            "expectBody": "迁移验证哨兵"
+          },
+          "pass": true,
+          "fails": []
+        }
+      ],
+      "passAll": true,
+      "passRate": 1,
+      "flaky": false
+    },
+    {
+      "id": "lore-conn",
+      "session": "lore-conn-zwqjf",
+      "repeat": 1,
+      "runs": [
+        {
+          "i": 0,
+          "http": {
+            "status": 200,
+            "body": "{\"ok\":true,\"mcp\":[],\"workspaces\":[{\"path\":\"D:\\\\Software\\\\mino\\\\resources\\\\runtime\\\\cli\\\\bin\",\"title\":\"bin\"},{\"path\":\"D:\\\\Projects\\\\mino\\\\mino-agent\",\"title\":\"mino-agent\"},{\"path\":\"D:\\\\tmp\\\\mino-sdk\",\"title\":\"mino-sdk\"},{\"path\":\"D:\\\\tmp\",\"title\":\"tmp\"},{\"path\":\"C:\\\\Users\\\\69441\\\\.mino\\\\profiles\\\\vstest\",\"title\":\"vstest\"},{\"path\":\"D:\\\\xiaowangzi-life-os\",\"title\":\"xiaowangzi-life-os\"}],\"skills\":16}",
+            "mint": {
+              "status": 303,
+              "hasCookie": true
+            },
+            "pass": true,
+            "expectStatus": 200,
+            "expectBody": "workspaces"
+          },
+          "pass": true,
+          "fails": []
+        }
+      ],
+      "passAll": true,
+      "passRate": 1,
+      "flaky": false
+    },
+    {
+      "id": "lore-diaries",
+      "session": "lore-diaries-zwqjf",
+      "repeat": 1,
+      "runs": [
+        {
+          "i": 0,
+          "http": {
+            "status": 200,
+            "body": "{\"ok\":true,\"dates\":[{\"date\":\"2026-11-11\",\"updatedAt\":\"2026-11-10T17:59:27.933Z\",\"count\":2,\"preview\":\"今日页验收通过，功能与展示都符合预期，这一块算是顺利交付了。\"},{\"date\":\"2026-11-10\",\"updatedAt\":\"2026-11-10T16:51:14.738Z\",\"count\":1,\"preview\":\"装上了记忆插件，以后她能看见我都记了什么。\"}]}",
+            "mint": {
+              "status": 303,
+              "hasCookie": true
+            },
+            "pass": true,
+            "expectStatus": 200,
+            "expectBody": "\"ok\":true"
+          },
+          "pass": true,
+          "fails": []
+        }
+      ],
+      "passAll": true,
+      "passRate": 1,
+      "flaky": false
+    },
+    {
+      "id": "lore-watches",
+      "session": "lore-watches-zwqjf",
+      "repeat": 1,
+      "runs": [
+        {
+          "i": 0,
+          "http": {
+            "status": 200,
+            "body": "{\"ok\":true,\"watches\":[{\"id\":\"wtmwmfb933oe\",\"topic\":\"跟踪测试主题\",\"prompt\":\"追踪主题「跟踪测试主题」：看看有没有值得告诉她的新进展——有就 lore_post 投一条（batch=关注，source=关注·跟踪测试主题），没有就安静结束。\",\"scheduleId\":\"schedule-51721c18-3412-4c94-bfe4-4ce6b229f13b\",\"enabled\":true,\"at\":\"2026-11-18T17:56:59.967Z\"},{\"id\":\"wtmwmfbtb81cq\",\"topic\":\"占位卡验证A1\",\"prompt\":\"追踪主题「占位卡验证A1」：看看有没有值得告诉她的新进展——有就 lore_post 投一条（batch=关注，source=关注·占位卡验证A1），没有就安静结束。\",\"scheduleId\":\"schedule-d956d6e5-97cf-48c2-b9bf-836569eafdd6\",\"enabled\":true,\"at\":\"2026-11-18T17:57:26.180Z\"}]}",
+            "mint": {
+              "status": 303,
+              "hasCookie": true
+            },
+            "pass": true,
+            "expectStatus": 200,
+            "expectBody": "lore_post"
+          },
+          "pass": true,
+          "fails": []
+        }
+      ],
+      "passAll": true,
+      "passRate": 1,
+      "flaky": false
+    }
+  ],
+  "stats": {
+    "probes": 6,
+    "passAll": 6,
+    "fail": 0,
+    "flaky": 0,
+    "bootMs": 4584
+  },
+  "bootMs": 4584,
+  "serverInfo": {
+    "name": "deepseek-harness-sdk-runtime",
+    "version": "0.0.1"
+  }
+}
