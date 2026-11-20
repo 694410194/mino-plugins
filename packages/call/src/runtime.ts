@@ -40,7 +40,7 @@ interface DshImSend {
   send(botId: string, targetId: string, text: string, options?: Record<string, unknown>): Promise<unknown>
 }
 
-/** The `tools` service execution face used for the optional today_post feed handoff. */
+/** The `tools` service execution face used for the optional lore_post feed handoff. */
 interface ToolsExecFace {
   execute(input: {
     calls: readonly { type: 'tool-call'; id: string; name: string; arguments: string }[]
@@ -48,8 +48,8 @@ interface ToolsExecFace {
   }): Promise<unknown>
 }
 
-/** The `mino-today` preference face: per-source aggregated feed feedback plus adjust texts. */
-interface TodayFace {
+/** The `mino-lore` preference face: per-source aggregated feed feedback plus adjust texts. */
+interface LoreFace {
   feedbackSummary(): { source: string; up: number; down: number; notInterested: number; adjustments?: string[] }[]
 }
 
@@ -60,7 +60,7 @@ export interface RuntimeOptions {
   decideModel?: DecideModel
   decideIntervalMinutes: number
   notify: { botId: string; targetId: string }
-  /** Delivered notifications also land on the mino-today feed (today_post handoff). */
+  /** Delivered notifications also land on the mino-lore feed (lore_post handoff). */
   postToFeed: boolean
   notifyBudgetPerDay: number
   notifyMinIntervalMinutes: number
@@ -110,7 +110,7 @@ export class Runtime implements SourceHost, TaskHost {
     try {
       await tools.execute({
         calls: [{
-          type: 'tool-call', id: `call-task:${task.id}:${Date.now()}`, name: 'today_post',
+          type: 'tool-call', id: `call-task:${task.id}:${Date.now()}`, name: 'lore_post',
           arguments: JSON.stringify({ title: text.slice(0, MATTER_TITLE_MAX), kind: 'moment', batch: 'call-task', source: 'call:task' }),
         }],
         signal: this.controller.signal,
@@ -145,6 +145,7 @@ export class Runtime implements SourceHost, TaskHost {
         router.agent.session.append('session/title', { title: ROUTER_TITLE, messageSeqs: [], source: { kind: 'user' } })
         await this.domain.table('state').put(ROUTER_TITLE_KEY, { key: ROUTER_TITLE_KEY, value: ROUTER_TITLE })
       }
+
     }
     await this.seedLoops(this.options.seedLoops)
     await recoverTasks(this)
@@ -326,17 +327,17 @@ export class Runtime implements SourceHost, TaskHost {
     }
   }
 
-  /** The feed source label a matter's cards carry in mino-today (`call:<sourceKind>`). */
+  /** The feed source label a matter's cards carry in mino-lore (`call:<sourceKind>`). */
   private feedSourceOf(items: SourceItem[]): string {
     return `call:${items[0]?.sourceKind ?? 'unknown'}`
   }
 
   /** Feed feedback surface: muted sources plus the person's free-text card adjustments. */
   private feedFeedback(): { muted: Set<string>; adjustments: { source: string; notes: string[] }[] } {
-    const today = this.ctx.get('mino-today') as TodayFace | undefined
+    const lore = this.ctx.get('mino-lore') as LoreFace | undefined
     const muted = new Set<string>()
     const adjustments: { source: string; notes: string[] }[] = []
-    for (const row of today?.feedbackSummary?.() ?? []) {
+    for (const row of lore?.feedbackSummary?.() ?? []) {
       if (row.notInterested > 0 || row.down > row.up) muted.add(row.source)
       if (row.adjustments?.length) adjustments.push({ source: row.source, notes: row.adjustments })
     }
@@ -351,7 +352,7 @@ export class Runtime implements SourceHost, TaskHost {
     try {
       await tools.execute({
         calls: [{
-          type: 'tool-call', id: `call-feed:${matter.id}:${Date.now()}`, name: 'today_post',
+          type: 'tool-call', id: `call-feed:${matter.id}:${Date.now()}`, name: 'lore_post',
           arguments: JSON.stringify({
             title: matter.title.slice(0, MATTER_TITLE_MAX),
             ...(latest ? { body: latest } : {}),
@@ -361,7 +362,7 @@ export class Runtime implements SourceHost, TaskHost {
         signal: this.controller.signal,
       })
     } catch (error) {
-      this.logger.warn('mino-call: today_post handoff failed: %s', String(error))
+      this.logger.warn('mino-call: lore_post handoff failed: %s', String(error))
     }
   }
 

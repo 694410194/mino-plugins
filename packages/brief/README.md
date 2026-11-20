@@ -1,6 +1,6 @@
 # mino-brief
 
-早晚简报：一个专用「简报员」会话每天定时醒来，把值得她留意的事写进「今日」页。
+早晚简报：一个专用「简报员」会话每天定时醒来，把值得她留意的事写进「小本本」页。
 
 ## 形态
 
@@ -14,15 +14,15 @@ cordis.patch.yml 插入两行
 └── schedule.create(daily) ×2（早报/晚报，target = 该固定会话）
 
 到点
-└── 宿主向简报会话投递 user 消息 → 普通模型轮 → 模型自行调 today_post
+└── 宿主向简报会话投递 user 消息 → 普通模型轮 → 模型自行调 lore_post
 ```
 
 - **不自造调度**：定时条目用宿主官方 `schedule` 服务，自动出现在宿主
-  schedules 面板与 mino-today 的「定时」tab，用户可暂停/删除。
+  schedules 面板与 mino-lore 的「定时」tab，用户可暂停/删除。
 - **不自造生成器**：一次带人格的模型轮就是生成管线；简报员会话固定常驻，
   有自己的历史与记忆。
-- **投递走官方缝**：`today_post` 是 mino-today 注册的全局模型工具；
-  未装 mino-today 时简报退化为会话内文字（用户可直接打开简报会话看）。
+- **投递走官方缝**：`lore_post` 是 mino-lore 注册的全局模型工具；
+  未装 mino-lore 时简报退化为会话内文字（用户可直接打开简报会话看）。
 
 ## 用户删除/暂停语义
 
@@ -50,4 +50,4 @@ mino-brief:
 
 inject: `storageDomain` `sessionController` `workspaceRegistry`；
 可选（`ctx.get`）：`schedule`（缺失则只建会话、不注册定时，warn 记日志）。
-软依赖 mino-today 的 `today_post` 全局工具（未装降级，见上）。
+软依赖 mino-lore 的 `lore_post` 全局工具（未装降级，见上）。

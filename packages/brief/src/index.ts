@@ -3,9 +3,9 @@
  *
  * 形态 = 固定 preset 会话 + 宿主 schedule 定时唤醒：
  *   schedule.create(daily) → 到点向 `mino-brief` 会话投递 user 消息
- *   → 简报员普通模型轮生成 → 自行调 today_post（mino-today 提供）投到「今日」页。
+ *   → 简报员普通模型轮生成 → 自行调 lore_post（mino-lore 提供）投到「小本本」页。
  * 生成管线不自造——一次带人格的模型轮就是生成器；定时条目出现在宿主
- * schedules 面板与 mino-today 定时 tab，用户可暂停/删除。
+ * schedules 面板与 mino-lore 定时 tab，用户可暂停/删除。
  * 删除过的条目记 tombstone，不偷偷复活。
  */
 import type { Context } from '@deepseek-ai/cordis'
@@ -34,7 +34,7 @@ export const Config = z.object({
     time: z.string().regex(TIME_RE).default('08:00'),
     prompt: z.string().default(
       '生成今日早报：面向今天这一天——今天的日程线索、昨晚以来值得留意的变化、未完成事项的跟进提醒。' +
-      '产出用 today_post 投到今日页：batch=今日早报，batchKind=morning_brief。',
+      '产出用 lore_post 投到小本本页：batch=今日早报，batchKind=morning_brief。',
     ),
   }).prefault({}),
   /** Evening brief entry. */
@@ -43,7 +43,7 @@ export const Config = z.object({
     time: z.string().regex(TIME_RE).default('21:00'),
     prompt: z.string().default(
       '生成今日晚报：回顾这一天——今天完成和发生的事、明天要接续的线索。' +
-      '产出用 today_post 投到今日页：batch=今日晚报，batchKind=evening_brief。',
+      '产出用 lore_post 投到小本本页：batch=今日晚报，batchKind=evening_brief。',
     ),
   }).prefault({}),
 }).prefault({})
@@ -64,7 +64,7 @@ interface WebServerFace {
 }
 interface NodeReq { method?: string; [Symbol.asyncIterator]?: () => AsyncIterableIterator<unknown> }
 interface NodeRes { writeHead(status: number, headers?: Record<string, string>): void; end(body?: string): void }
-/** 宿主 schedule 服务（catalog/create/edit 同 mino-today 用的结构面）。 */
+/** 宿主 schedule 服务（catalog/create/edit 同 mino-lore 用的结构面）。 */
 interface ScheduleFace {
   catalog(): Promise<ScheduleEntry[]>
   create(request: { title: string; prompt: string; timing: { kind: 'daily'; daily: { time: string; time_zone: string } }; target?: { kind: 'session'; sessionId?: string } | { kind: 'new'; create?: { agentPreset?: string } } }): Promise<ScheduleEntry>
@@ -81,7 +81,7 @@ interface ScheduleEntry {
 }
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
-const MAX_PREF = 600
+const MAX_PREF = 2000
 
 function sendJson(res: NodeRes, status: number, body: unknown): void {
   res.writeHead(status, JSON_HEADERS)
@@ -134,6 +134,7 @@ export async function apply(ctx: Context, config: BriefConfig): Promise<void> {
     resolved.agent.session.append('session/title', { title: SESSION_TITLE, messageSeqs: [], source: { kind: 'user' } })
     await state.put(TITLE_KEY, { key: TITLE_KEY, value: '1' })
   }
+
 
   const schedule = ctx.get('schedule')
   if (!schedule) {

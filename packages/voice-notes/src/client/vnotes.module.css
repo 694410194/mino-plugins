@@ -1,5 +1,5 @@
-/* mino-voice-notes：内嵌「今日 · 语音」tab，复用 today 解包视觉——
-   玻璃容器 + ink 色阶 + 胶囊按钮，底色透明吃 today 页渐变。 */
+/* mino-voice-notes：内嵌「小本本 · 语音」tab，复用 Today 解包视觉——
+   玻璃容器 + ink 色阶 + 胶囊按钮，底色透明吃小本本页渐变。 */
 .page {
   --vn-ink: #3c3b41;
   --vn-ink-2: rgba(52, 52, 81, 0.75);

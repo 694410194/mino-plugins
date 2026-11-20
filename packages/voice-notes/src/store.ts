@@ -1,6 +1,6 @@
 /** mino-voice-notes 自有存储：notes.json 元数据索引 + audio/<id>/<seq>.wav 分段文件。
  * 位置 `$DSH_HOME/mino-voice-notes/`（无 DSH_HOME 时 `~/.mino/mino-voice-notes/`）——
- * 与 mino-today 同一落点约定，不读其他插件私有目录。
+ * 与 mino-lore 同一落点约定，不读其他插件私有目录。
  */
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'

@@ -79,7 +79,7 @@ export const Config = z.object({
     /** @xmanrui/dsh-im bot + saved delivery target for proactive pushes; both empty disables pushes. */
     botId: z.string().default(''),
     targetId: z.string().default(''),
-    /** Also post each delivered notification to the mino-today feed; feed feedback can then mute that source. */
+    /** Also post each delivered notification to the mino-lore feed; feed feedback can then mute that source. */
     postToFeed: z.boolean().default(true),
   }).prefault({}),
   notebook: z.object({

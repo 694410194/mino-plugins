@@ -1,99 +1,178 @@
-/* mino-brief 早晚报编辑器——玻璃卡 + 发丝分隔，与今日页同语系。 */
+/* mino-brief 早晚报编辑器——Today「编辑早晚报」模态内构：
+   分段 tab + 大文本框计数 + 「+」偏好 chips + 推送设置组卡 + 取消/保存脚栏。 */
 .editor {
-  border: 0.5px solid rgba(255, 255, 255, 0.4);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow: 0 2px 10px rgba(171, 172, 175, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
-  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 .title {
-  margin: 0 0 10px;
-  font-size: 14px;
+  margin: 0 0 4px;
+  font-size: 15px;
   font-weight: 600;
+  text-align: center;
   color: rgba(38, 38, 46, 0.95);
 }
 .hint { margin: 4px 0; font-size: 12.5px; color: rgba(38, 38, 46, 0.55); }
 .retry { border: 0; background: none; color: #a55ee8; font-size: 12.5px; cursor: pointer; padding: 0; }
 
-.slot { padding: 12px 0; border-top: 0.5px solid rgba(38, 38, 46, 0.08); }
-.slot:first-of-type { border-top: 0; padding-top: 2px; }
-.slotHead { display: flex; align-items: center; justify-content: space-between; }
-.slotName { font-size: 13px; font-weight: 600; color: rgba(38, 38, 46, 0.9); }
-.slotDesc { margin: 6px 0 10px; font-size: 12px; line-height: 1.65; color: rgba(38, 38, 46, 0.55); }
+/* iOS 分段（官方 rgba(118,118,128,.12) track + 白丸影） */
+.seg {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(118, 118, 128, 0.12);
+}
+.segItem {
+  flex: 1;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 7px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(38, 38, 46, 0.72);
+  cursor: pointer;
+  transition: background 300ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 300ms cubic-bezier(0.32, 0.72, 0, 1), color 160ms ease;
+}
+.segItem[data-active] {
+  background: #fff;
+  color: rgba(38, 38, 46, 0.95);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
+}
 
-.switch { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+.groupLabel {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(38, 38, 46, 0.9);
+}
+.slotDesc { margin: 0; font-size: 12px; line-height: 1.65; color: rgba(38, 38, 46, 0.5); }
+
+/* 偏好大文本框：官方内置右下 n/2000 计数 */
+.prefBox { position: relative; }
+.prefInput {
+  width: 100%; box-sizing: border-box;
+  border: 0.5px solid rgba(38, 38, 46, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 12px 14px 28px;
+  font: inherit; font-size: 13px; line-height: 1.65;
+  color: rgba(38, 38, 46, 0.9);
+  resize: none;
+  outline: none;
+}
+.prefInput:focus { border-color: rgba(165, 94, 232, 0.5); }
+.prefInput::placeholder { color: rgba(38, 38, 46, 0.38); }
+.prefCount {
+  position: absolute; right: 12px; bottom: 10px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(38, 38, 46, 0.38);
+  pointer-events: none;
+}
+
+/* 「+」快捷偏好 chips（官方 +行业深度解读 同款） */
+.chipRow { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  border: 0.5px solid rgba(38, 38, 46, 0.09);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 6px 12px;
+  font-size: 12px;
+  color: rgba(38, 38, 46, 0.75);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.chip:hover { background: rgba(255, 255, 255, 0.95); }
+
+/* 推送设置组卡：开关行 + 发丝线 + 时间行 */
+.pushGroup {
+  border: 0.5px solid rgba(38, 38, 46, 0.08);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  overflow: hidden;
+}
+.pushRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 14px;
+}
+.pushRow + .pushRow { border-top: 0.5px solid rgba(38, 38, 46, 0.07); }
+.pushRow[data-disabled] { opacity: 0.45; }
+.pushRowLabel { font-size: 13px; color: rgba(38, 38, 46, 0.9); }
+.pushTimeWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: rgba(38, 38, 46, 0.55);
+}
+.timeInput {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: rgba(38, 38, 46, 0.85);
+  padding: 0;
+  width: auto;
+}
+.pushChevron { color: rgba(38, 38, 46, 0.3); font-size: 14px; margin-left: 2px; }
+
+.switch { display: inline-flex; align-items: center; cursor: pointer; }
 .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
 .switchTrack {
-  width: 34px; height: 20px; border-radius: 999px;
+  width: 42px; height: 26px; border-radius: 999px;
   background: rgba(38, 38, 46, 0.14);
   position: relative; transition: background 160ms ease;
 }
 .switchThumb {
-  position: absolute; left: 2px; top: 2px; width: 16px; height: 16px;
+  position: absolute; left: 2px; top: 2px; width: 22px; height: 22px;
   border-radius: 50%; background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
   transition: transform 160ms ease;
 }
 .switch input:checked + .switchTrack { background: #a55ee8; }
-.switch input:checked + .switchTrack .switchThumb { transform: translateX(14px); }
-.switchLabel { font-size: 12px; color: rgba(38, 38, 46, 0.6); }
+.switch input:checked + .switchTrack .switchThumb { transform: translateX(16px); }
 
-.field { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
-.fieldLabel { font-size: 11.5px; font-weight: 600; color: rgba(38, 38, 46, 0.55); }
-.fieldInput {
-  width: 100%; box-sizing: border-box;
-  border: 0.5px solid rgba(38, 38, 46, 0.1);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.65);
-  padding: 9px 11px;
-  font: inherit; font-size: 12.5px; line-height: 1.6;
-  color: rgba(38, 38, 46, 0.9);
-  resize: vertical;
-  outline: none;
-}
-.fieldInput:focus { border-color: rgba(165, 94, 232, 0.5); }
-.timeInput {
-  border: 0.5px solid rgba(38, 38, 46, 0.1);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.65);
-  padding: 6px 9px;
-  font: inherit; font-size: 12.5px;
-  color: rgba(38, 38, 46, 0.9);
-  width: fit-content;
-}
-.fieldHint { font-size: 11.5px; color: rgba(38, 38, 46, 0.45); }
-
-.slotFoot { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+/* 脚栏：取消灰丸 + 保存更改主色丸（官方同款双大按钮） */
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
 .savedHint { font-size: 12px; color: rgba(38, 38, 46, 0.55); }
+.footBtns { display: flex; gap: 10px; flex: 1; justify-content: flex-end; }
+.cancelButton,
 .saveButton {
-  border: 0; border-radius: 12px;
-  background: rgba(38, 38, 46, 0.92); color: #fff;
-  font-size: 12px; font-weight: 600;
-  padding: 7px 16px; cursor: pointer;
+  border: 0; border-radius: 999px;
+  font-size: 14px; font-weight: 600;
+  padding: 11px 22px;
+  cursor: pointer;
+  flex: 1;
+  max-width: 220px;
 }
+.cancelButton { background: rgba(38, 38, 46, 0.12); color: rgba(38, 38, 46, 0.85); }
+.saveButton { background: #a55ee8; color: #fff; }
 .saveButton:disabled { opacity: 0.45; cursor: default; }
+.cancelButton:disabled { opacity: 0.6; }
 
-:global(body[data-ds-dark-theme]) .editor {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.1);
-}
 :global(body[data-ds-dark-theme]) .title,
-:global(body[data-ds-dark-theme]) .slotName,
-:global(body[data-ds-dark-theme]) .fieldInput,
-:global(body[data-ds-dark-theme]) .timeInput { color: rgba(255, 255, 255, 0.92); }
+:global(body[data-ds-dark-theme]) .groupLabel,
+:global(body[data-ds-dark-theme]) .pushRowLabel,
+:global(body[data-ds-dark-theme]) .prefInput { color: rgba(255, 255, 255, 0.92); }
 :global(body[data-ds-dark-theme]) .slotDesc,
 :global(body[data-ds-dark-theme]) .hint,
-:global(body[data-ds-dark-theme]) .switchLabel,
-:global(body[data-ds-dark-theme]) .fieldLabel,
-:global(body[data-ds-dark-theme]) .fieldHint,
-:global(body[data-ds-dark-theme]) .savedHint { color: rgba(255, 255, 255, 0.55); }
-:global(body[data-ds-dark-theme]) .slot { border-top-color: rgba(255, 255, 255, 0.08); }
-:global(body[data-ds-dark-theme]) .fieldInput,
-:global(body[data-ds-dark-theme]) .timeInput {
+:global(body[data-ds-dark-theme]) .savedHint,
+:global(body[data-ds-dark-theme]) .pushTimeWrap { color: rgba(255, 255, 255, 0.55); }
+:global(body[data-ds-dark-theme]) .segItem { color: rgba(255, 255, 255, 0.72); }
+:global(body[data-ds-dark-theme]) .segItem[data-active] { background: rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.95); box-shadow: none; }
+:global(body[data-ds-dark-theme]) .prefInput {
   background: rgba(255, 255, 255, 0.07);
   border-color: rgba(255, 255, 255, 0.12);
 }
+:global(body[data-ds-dark-theme]) .prefInput::placeholder,
+:global(body[data-ds-dark-theme]) .prefCount { color: rgba(255, 255, 255, 0.4); }
+:global(body[data-ds-dark-theme]) .chip { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.75); }
+:global(body[data-ds-dark-theme]) .pushGroup { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.1); }
+:global(body[data-ds-dark-theme]) .pushRow + .pushRow { border-top-color: rgba(255, 255, 255, 0.08); }
 :global(body[data-ds-dark-theme]) .switchTrack { background: rgba(255, 255, 255, 0.18); }
-:global(body[data-ds-dark-theme]) .saveButton { background: rgba(255, 255, 255, 0.88); color: #26262e; }
+:global(body[data-ds-dark-theme]) .timeInput { color: rgba(255, 255, 255, 0.85); }
+:global(body[data-ds-dark-theme]) .cancelButton { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.85); }
