@@ -142,7 +142,11 @@ test('only a successful build and package can advance dist', t => {
   assert.equal(git(['rev-parse', 'refs/heads/dist']), priorDist)
 
   assert.equal(readFileSync(join(pkg, 'client/build.mjs'), 'utf8'), 'tracked input')
-  writeFileSync(join(pkg, 'src/build.js'), build)
+  writeFileSync(join(pkg, 'src/build.js'), `${build};
+    const path = require('node:path');
+    const nested = path.join('node_modules', '.pnpm', ...Array(4).fill('dependency-with-a-long-name-'.repeat(3)));
+    fs.mkdirSync(nested, { recursive: true });
+    fs.symlinkSync(${JSON.stringify(pkg)}, path.join(nested, 'fixture-source'), process.platform === 'win32' ? 'junction' : 'dir');`)
   git(['add', '.'])
   git(['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'fixed source'])
   const source = git(['rev-parse', 'HEAD'])

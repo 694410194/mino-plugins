@@ -1,8 +1,8 @@
 /** Build and verify a dist snapshot without consuming local generated files. */
 import { execFileSync, execSync } from 'node:child_process'
-import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdtempSync, realpathSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { artifactDirectories, readPackages, snapshotSource } from '../scripts/plugin-artifacts.mjs'
 import { rebuildSnapshotPackages } from './rebuild-snapshot-packages.mjs'
@@ -13,21 +13,45 @@ const git = (args, env = process.env, cwd = root) => execFileSync('git', args, {
 const source = git(['rev-parse', 'HEAD'])
 if (git(['status', '--porcelain', '--untracked-files=normal'])) throw new Error('use a clean source checkout to generate dist')
 
-const scratch = mkdtempSync(join(tmpdir(), 'mino-plugin-snapshot-'))
+const temp = realpathSync(tmpdir())
+const scratch = mkdtempSync(join(temp, 'mino-plugin-snapshot-'))
 const build = join(scratch, 'source')
 const candidate = join(scratch, 'snapshot')
 const env = { ...process.env, GIT_INDEX_FILE: join(scratch, 'index') }
 
-function withWorktree(directory, commit, run) {
-  git(['worktree', 'add', '--detach', directory, commit])
-  try {
-    run()
-  } finally {
-    git(['worktree', 'remove', '--force', directory])
+function removeOwnedTree(directory, parent) {
+  const owned = realpathSync(directory)
+  if (owned !== resolve(directory) || dirname(owned) !== parent) {
+    throw new Error(`refusing to remove unexpected temporary path ${owned}`)
   }
+  // Node unlinks reparse points. Git's recursive worktree removal can walk
+  // pnpm junctions on Windows and fail on paths outside the worktree.
+  rmSync(owned, { recursive: true, force: true, maxRetries: 3 })
 }
 
-try {
+function withCleanup(run, cleanup) {
+  try {
+    run()
+  } catch (error) {
+    try {
+      cleanup()
+    } catch (cleanupError) {
+      throw new AggregateError([error, cleanupError], 'snapshot work and cleanup failed')
+    }
+    throw error
+  }
+  cleanup()
+}
+
+function withWorktree(directory, commit, run) {
+  git(['worktree', 'add', '--detach', directory, commit])
+  withCleanup(run, () => {
+    removeOwnedTree(directory, scratch)
+    git(['worktree', 'remove', '--force', directory])
+  })
+}
+
+withCleanup(() => {
   let tree
   withWorktree(build, source, () => {
     execFileSync(process.execPath, [join(build, 'scripts/verify-all.mjs'), '--source-only'], { cwd: build, stdio: 'inherit' })
@@ -61,6 +85,4 @@ try {
   })
   git(['update-ref', 'refs/heads/dist', snapshot, previous || '0'.repeat(source.length)])
   console.log(`Verified dist ${snapshot} for source ${source}`)
-} finally {
-  rmSync(scratch, { recursive: true, force: true })
-}
+}, () => removeOwnedTree(scratch, temp))
