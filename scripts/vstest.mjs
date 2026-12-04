@@ -1,91 +1,217 @@
 #!/usr/bin/env node
-/**
- * vstest 部署重启一条龙（长期方案，替代手工 cp/repack 那套会互相踩的流程）。
- *
- * 用法：
- *   node scripts/vstest.mjs [包短名...]   # 默认构建并重启
- *   node scripts/vstest.mjs --no-build  # 只重启（纯 JS 包改了源码时用这个）
- *   node scripts/vstest.mjs lore brief # 只构建指定包再重启
- *
- * 部署模型：vstest profile 的全部本地插件走 link: 源码直链——改源码+重建 lib 即部署，
- * 不存在 pack/install/cp 环节，也就不会出现 pnpm install 把部署回滚的事故。
- * 注意：发版仍要走 npm pack 出 tgz 测真实产物（那是发布链，不是开发环）。
- */
-import { execSync, spawn } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { execSync, fork } from 'node:child_process'
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
+import { once } from 'node:events'
+import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { createServer, request } from 'node:http'
+import { createServer as createTcpServer } from 'node:net'
+import { homedir, tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { setTimeout as delay } from 'node:timers/promises'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { parseArgs } from 'node:util'
 
-const PLUGINS = 'D:/Projects/mino/mino-plugins/packages'
-const AGENT = 'D:/Projects/mino/mino-agent'
-const LOG = process.env.TEMP ? `${process.env.TEMP}/vstest.log` : '/tmp/vstest.log'
-const PORT = 3081
+const script = fileURLToPath(import.meta.url)
+const root = realpathSync(join(dirname(script), '..'))
+const defaultTargets = ['lore', 'brief', 'call', 'voice-notes', 'meeting-detect', 'image', 'market']
+const host = '127.0.0.1'
+const shutdownMs = 12_000
 
-/** 有构建步骤的包（lib/ 产物）；纯 JS 包（calendar/mail/webwatch）不在此列，源码即产物。 */
-const BUILDABLE = {
-  lore: 'lore', brief: 'brief', call: 'call', 'voice-notes': 'voice-notes',
-  'meeting-detect': 'meeting-detect', image: 'image', market: 'market',
+function readOwnerKey(path) {
+  try {
+    writeFileSync(path, randomBytes(32).toString('hex'), { flag: 'wx', mode: 0o600 })
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error
+  }
+  const key = readFileSync(path, 'utf8')
+  if (!/^[a-f\d]{64}$/.test(key)) throw new Error(`invalid ownership key: ${path}`)
+  return key
 }
 
-const args = process.argv.slice(2)
-const noBuild = args.includes('--no-build')
-const names = args.filter(a => !a.startsWith('--'))
-const targets = names.length ? names : Object.keys(BUILDABLE)
+function context(values) {
+  const agent = realpathSync(values['agent-dir'] ?? process.env.MINO_AGENT_DIR ?? join(root, '..', 'mino-agent'))
+  const home = resolve(process.env.DSH_HOME || join(homedir(), '.mino'))
+  const port = Number(values.port ?? process.env.MINO_VSTEST_PORT ?? 0)
+  const timeout = Number(values['timeout-ms'] ?? 30_000)
+  if (!Number.isInteger(port) || port < 0 || port > 65535) throw new Error('--port must be 0–65535')
+  if (!Number.isInteger(timeout) || timeout < 1 || timeout > 120_000) throw new Error('--timeout-ms must be 1–120000')
+  const id = createHash('sha256').update(JSON.stringify([root, agent, home, port])).digest('hex').slice(0, 24)
+  const state = join(home, 'vstest-managed')
+  mkdirSync(state, { recursive: true, mode: 0o700 })
+  const keyPath = join(state, `${id}.key`)
+  const socket = process.platform === 'win32' ? `\\\\.\\pipe\\mino-vstest-${id}`
+    : process.platform === 'linux' ? `\0mino-vstest-${id}` : join(tmpdir(), `mv-${id}.sock`)
+  return { agent, home, port, timeout, state, keyPath, socket, entry: join(agent, 'apps/cli/lib/bin.js') }
+}
 
-if (!noBuild) {
-  for (const name of targets) {
-    const dir = BUILDABLE[name]
-    if (!dir) { console.error(`unknown buildable package: ${name}`); process.exit(1) }
-    console.log(`[build] ${name}`)
-    execSync('pnpm run build', { cwd: `${PLUGINS}/${dir}`, stdio: 'inherit' })
+function control(cfg, method, { stopping = false } = {}) {
+  return new Promise((resolve, reject) => {
+    const req = request({
+      socketPath: cfg.socket, method, path: '/vstest',
+      headers: { authorization: `Bearer ${readOwnerKey(cfg.keyPath)}`, connection: 'close' },
+    }, res => {
+      res.resume()
+      res.once('end', () => resolve(res.statusCode))
+      res.once('error', reject)
+    })
+    req.setTimeout(1_500, () => req.destroy(new Error('vstest owner control request timed out')))
+    req.once('error', error => {
+      if (['ENOENT', 'ECONNREFUSED'].includes(error.code)) resolve(null)
+      else if (stopping && error.code === 'ECONNRESET') resolve(204)
+      else reject(error)
+    })
+    req.end()
+  })
+}
+
+async function stopManaged(cfg) {
+  const status = await control(cfg, 'POST')
+  if (status === null) return false
+  if (status !== 202) throw new Error('listener did not authenticate as this vstest owner')
+  const deadline = Date.now() + shutdownMs
+  while (Date.now() < deadline) {
+    if (await control(cfg, 'GET', { stopping: true }) === null) return true
+    await delay(100)
+  }
+  throw new Error('managed vstest did not release its control endpoint')
+}
+
+async function assertFree(port) {
+  const probe = createTcpServer()
+  try {
+    probe.listen({ host, port, exclusive: true })
+    await once(probe, 'listening')
+  } catch (error) {
+    if (error.code === 'EADDRINUSE') throw new Error(`${host}:${port} is occupied by an unmanaged listener; use --port for an independent instance`, { cause: error })
+    throw error
+  }
+  await new Promise((resolve, reject) => probe.close(error => error ? reject(error) : resolve()))
+}
+
+async function daemon(cfg) {
+  const expected = Buffer.from(`Bearer ${readOwnerKey(cfg.keyPath)}`)
+  let stopping = false
+  let retained = false
+  const shutdown = () => {
+    if (stopping) return
+    stopping = true
+    delay(shutdownMs - 2_000, undefined, { ref: false }).then(() => process.exit(1))
+    // Node signals are abrupt on Windows. Call DSH's existing shutdown
+    // hook inside the owning process so profile disposal can run first.
+    if (!process.emit('SIGTERM')) process.exit(0)
+  }
+  process.on('message', message => { if (message === 'retain') retained = true })
+  process.once('disconnect', () => { if (!retained) shutdown() })
+  const owner = createServer((req, res) => {
+    const actual = Buffer.from(req.headers.authorization ?? '')
+    if (actual.length !== expected.length || !timingSafeEqual(actual, expected)) {
+      res.writeHead(403).end()
+      return
+    }
+    if (req.url !== '/vstest' || !['GET', 'POST'].includes(req.method)) {
+      res.writeHead(404).end()
+      return
+    }
+    if (req.method === 'GET') { res.writeHead(204).end(); return }
+    req.socket.once('close', shutdown)
+    res.writeHead(202, { connection: 'close' }).end()
+  })
+  owner.listen({ path: cfg.socket, exclusive: true })
+  await once(owner, 'listening')
+  process.argv = [process.execPath, cfg.entry, '--profile', 'vstest', '--host', host, '--port', String(cfg.port), '--no-open']
+  await (await import(pathToFileURL(cfg.entry).href)).runCli()
+  if (!process.listenerCount('SIGTERM')) throw new Error('vstest profile exited without a running web app')
+}
+
+async function startManaged(cfg) {
+  const log = join(mkdtempSync(join(cfg.state, 'run-')), 'vstest.log')
+  const descriptor = openSync(log, 'wx', 0o600)
+  let child
+  try {
+    child = fork(script, ['--daemon', JSON.stringify(cfg)], {
+      cwd: cfg.agent, env: { ...process.env, DSH_HOME: cfg.home },
+      detached: true, windowsHide: true, stdio: ['ignore', descriptor, descriptor, 'ipc'],
+    })
+  } finally {
+    closeSync(descriptor)
+  }
+
+  let ended
+  const exit = new Promise(resolve => {
+    child.once('error', error => { ended = error.message; resolve() })
+    child.once('exit', (code, signal) => { ended = String(signal ?? code); resolve() })
+  })
+  const interrupted = new AbortController()
+  const onInterrupt = () => interrupted.abort(new Error('vstest start interrupted'))
+  process.once('SIGINT', onInterrupt)
+  process.once('SIGTERM', onInterrupt)
+  try {
+    const deadline = Date.now() + cfg.timeout
+    const portPattern = cfg.port === 0 ? '[0-9]+' : String(cfg.port)
+    const pattern = new RegExp(`http://127\\.0\\.0\\.1:${portPattern}/\\?token=[\\w-]+`)
+    while (!ended && Date.now() < deadline) {
+      const url = readFileSync(log, 'utf8').match(pattern)?.[0]
+      if (url) {
+        await new Promise((resolve, reject) => child.send('retain', error => error ? reject(error) : resolve()))
+        child.disconnect()
+        child.unref()
+        console.log(`[ready] ${url}\n[log]   ${log}`)
+        return
+      }
+      await delay(100, undefined, { signal: interrupted.signal })
+    }
+    throw new Error(ended ? `vstest exited before readiness (${ended}); log: ${log}` : `vstest startup timed out; log: ${log}`)
+  } catch (error) {
+    if (!ended) {
+      if (child.connected) child.disconnect()
+      await Promise.race([exit, delay(2_000, undefined, { ref: false })])
+      if (!ended) {
+        child.kill()
+        await Promise.race([exit, delay(2_000, undefined, { ref: false })])
+      }
+      if (!ended) throw new AggregateError([error, new Error('owned vstest child did not stop')], 'vstest startup and cleanup failed')
+    }
+    throw error
+  } finally {
+    process.removeListener('SIGINT', onInterrupt)
+    process.removeListener('SIGTERM', onInterrupt)
   }
 }
 
-// 清掉占用端口的旧进程（Windows netstat/taskkill）。
-const listeners = () => new Set(
-  execSync('netstat -ano', { encoding: 'utf8' }).split('\n')
-    .filter(l => l.includes(`:${PORT}`) && l.includes('LISTEN'))
-    .map(l => l.trim().split(/\s+/).pop()),
-)
-for (const pid of listeners()) {
-  console.log(`[kill] pid ${pid} on :${PORT}`)
-  // 走 cmd.exe 的 execSync：参数原样透传，必须用 /PID /F——MSYS 风格的 //PID
-  // 只在 Git Bash 下会被转成 /PID，在 node 里是字面量，taskkill 直接拒绝。
-  execSync(`taskkill /PID ${pid} /F`, { stdio: 'ignore' })
-}
-// taskkill 后 socket 释放有窗口期——轮询到 LISTENING 真消失再起新进程，否则 EADDRINUSE。
-{
-  const freeDeadline = Date.now() + 15_000
-  while (listeners().size && Date.now() < freeDeadline) {
-    execSync('node -e "setTimeout(()=>{},300)"')
+async function main() {
+  const { values, positionals } = parseArgs({
+    options: {
+      'no-build': { type: 'boolean' }, 'stop': { type: 'boolean' },
+      'agent-dir': { type: 'string' }, port: { type: 'string' }, 'timeout-ms': { type: 'string' },
+    },
+    allowPositionals: true,
+  })
+  const cfg = context(values)
+  if (values.stop) {
+    if (positionals.length) throw new Error('--stop does not take package names')
+    console.log(await stopManaged(cfg) ? '[stopped] owned vstest' : '[idle] no managed vstest')
+    return
   }
-  if (listeners().size) { console.error(`[abort] :${PORT} 15s 还没释放`); process.exit(1) }
+  readFileSync(cfg.entry, 'utf8')
+  if (!values['no-build']) {
+    const targets = positionals.length ? positionals : defaultTargets
+    for (const name of targets) {
+      if (!/^[a-z\d][a-z\d-]*$/.test(name)) throw new Error(`invalid package name: ${name}`)
+      const cwd = join(root, 'packages', name)
+      if (!JSON.parse(readFileSync(join(cwd, 'package.json'), 'utf8')).scripts?.build) throw new Error(`no build script for ${name}`)
+      console.log(`[build] ${name}`)
+      execSync('pnpm run build', { cwd, stdio: 'inherit' })
+    }
+  }
+  await stopManaged(cfg)
+  if (cfg.port !== 0) await assertFree(cfg.port)
+  await startManaged(cfg)
 }
 
-console.log('[boot] dsh --profile vstest')
-const fs = await import('node:fs')
-const logFd = fs.openSync(LOG, 'w')
-const child = spawn(
-  'node',
-  ['apps/cli/lib/bin.js', '--profile', 'vstest', '--port', String(PORT), '--no-open'],
-  { cwd: AGENT, stdio: ['ignore', logFd, logFd], detached: true },
-)
-child.unref()
-fs.closeSync(logFd)
-
-// 盯日志拿 token URL；30s 没等到就把日志尾部打出来。
-const deadline = Date.now() + 30_000
-const url = await new Promise(resolve => {
-  const timer = setInterval(() => {
-    if (!existsSync(LOG)) return
-    const m = fs.readFileSync(LOG, 'utf8').match(/http:\/\/127\.0\.0\.1:\d+\/\?token=[\w-]+/)
-    if (m || Date.now() > deadline) { clearInterval(timer); resolve(m?.[0] ?? null) }
-  }, 500)
-})
-
-if (url) {
-  console.log(`\n[ready] ${url}`)
-  console.log(`[log]   ${LOG}`)
-} else {
-  console.error(`\n[timeout] 30s 没等到服务起来，日志尾部：`)
-  console.error(fs.readFileSync(LOG, 'utf8').split('\n').slice(-15).join('\n'))
+try {
+  if (process.argv[2] === '--daemon' && process.send) await daemon(JSON.parse(process.argv[3]))
+  else await main()
+} catch (error) {
+  console.error(error.message)
   process.exit(1)
 }

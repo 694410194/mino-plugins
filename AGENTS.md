@@ -209,9 +209,12 @@ image/persona/market），**禁止 `file:` tarball 进开发档**。
   node_modules——手工 `cp lib` 部署会被静默回滚，表现为路由/功能时有时无
   （calendar `/api/day` 曾两次启动结果不同）。link: 下源改+重建 lib 即部署，
   不存在这个环节。
-- **唯一入口 `node scripts/vstest.mjs`**（在 mino-plugins 根跑）：`pnpm run build`
-  指定包（默认全部可构建包）→ taskkill 清 3081 → 轮询端口真空 → 重启 runtime →
-  打印 token URL。纯 JS 包（calendar/mail/webwatch）改源码用 `--no-build`。
+- **入口 `node scripts/vstest.mjs`**：默认构建常用插件，可点名有构建脚本的包。
+  插件以脚本所在仓为准，宿主默认为同级 `mino-agent`，可通过
+  `--agent-dir` 或 `MINO_AGENT_DIR` 指定。纯 JS 包改动用 `--no-build`。
+- 宿主绑定本机回环，默认由系统分配端口。需要固定入口时传 `--port`，停止时使用
+  与启动一致的路径和端口参数并加 `--stop`。重启、停止只请求本脚本持有的实例，
+  其他监听者占用端口时退出。启动成功后打印当前登录 URL 和独立日志路径。
 - **禁止**：手工 `cp`/`mklink` 进 `vstest/node_modules`、单独跑 `pnpm install`
   后不重打 tgz 就宣称部署完成、在 vstest 里保留 `file:` 本地包。
 - `file:` tgz 只活在 plugweb 档和发布链——那里测的就是真实安装产物（能抓
