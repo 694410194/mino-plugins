@@ -92,10 +92,16 @@ Mino 插件生态：全部走官方 `dsh.bundle` + `cordis.patch.yml` 组合，�
    含 npm 行时生成器必须带 `--registry https://registry.npmmirror.com/`。
    抽查：index 引用的每个 `icons/*` 文件必须已入库（@xmanrui/dsh-im 曾因漏交
    文件导致图标 404）；npm 条目须带 per-version `registry` 字段。
-5. 三处落位：服务器 `/var/www/mino-home/plugins/index.json`（site/ 同步 +
-   `deploy-site.sh`）、`694410194/mino-plugin-index` 仓（jsdelivr 第二源，
-   推后 `purge.jsdelivr.net` 刷缓存）、mino-deploy 仓 `site/plugins/index.json`
-   提交——三处必须同一份内容。
+5. 将同一份索引与图标提交到 mino-deploy 的 `site/plugins/`，再从该仓运行
+   `SRC_REF=<已核对的提交> bash scripts/sync.sh`。服务器使用已镜像的安装包发布目录：
+
+   ```bash
+   DEPLOY_REPO=/opt/mino/managed bash /opt/mino/managed/scripts/deploy-site.sh <安装包绝对路径> <版本> [已镜像的Mac安装包] --catalog
+   ```
+
+   `--catalog` 使用提交中的索引和图标重新生成页面，并核对本地 Git 安装源的 commit。
+   服务器 `/var/www/mino-home/plugins/index.json`、`694410194/mino-plugin-index`
+   仓和 mino-deploy 提交中的索引必须一致。第二索引仓推送后清理 jsDelivr 缓存。
 6. `mino-plugin-releases` 手动 tgz 通道（`plugins-v*` tag）：非刚性但 docs
    页挂链接；`build-site.py` 里的 tag 必须指向已存在的 release——
    **先发 release 再改脚本**，顺序不能反。
@@ -134,11 +140,10 @@ Mino 插件生态：全部走官方 `dsh.bundle` + `cordis.patch.yml` 组合，�
 
 配套红线：
 
-- **`/opt/mino/managed` 是同步副本不是真相**：跑其脚本前先 tar 同步本仓
-  （2026-11-03 事故：managed 旧脚本写 `<name>.git` 目录，索引 URL 落在
-  未更新的 `<name>` 目录上，重拆出的新仓全部白跑）。
-- **`site/plugins/index.json` 是部署态**：`deploy-site.sh` `rsync --delete`
-  整个 site/，本地旧副本会静默回滚线上索引；动 site/ 前先与线上 diff。
+- `/opt/mino/managed` 是 mino-deploy 的提交快照。运行服务器脚本前用
+  `sync.sh` 同步选定提交，`SRC_REF` 默认为 `HEAD`。上传和部署校验完整提交文件清单。
+- 常规官网发布沿用线上插件索引和图标。更新插件目录时显式传 `--catalog`，
+  对照提交快照中的索引和图标，并检查线上发布结果。
 - 推了 mino-plugins 却不打算当天走完整链，至少别让服务器跑拆分；
   跑了就必须把索引链走完。
 
@@ -224,12 +229,9 @@ image/persona/market），**禁止 `file:` tarball 进开发档**。
 
 ## 部署事实（mino-deploy）
 
-`site/` → `scripts/sync.sh`（工作站 rsync，需 DEPLOY_HOST/KEY；Windows Git
-Bash 无 rsync，用 `tar czf - . | ssh ... 'tar xzf -'` 等价执行）→
-服务器 `/opt/mino/managed` → `auto-sync-release.sh` cron（10min，
-release 指纹变化时）→ `build-site.py` 重建 → `deploy-site.sh` rsync 到
-`/var/www/mino-home` → `nginx/sites/*.conf`（`location /` 默认 404，
-每个可服务路径都需显式规则）。
+mino-deploy 的已提交源码经 `scripts/sync.sh` 上传到 `/opt/mino/managed`。
+`source-snapshot.py` 核对完整提交文件清单，部署脚本从该快照重建官网并原子发布。
+`auto-sync-release.sh` 每 10 分钟检测 release 指纹，常规发布沿用线上插件目录。
 
 **带宽方向不对称（实测 2026-11）**：工作站→服务器上行仅 ~80KB/s，
 服务器→github 却是高速（212MB clone 约 2min，auto-sync cron 直连
@@ -286,7 +288,7 @@ locale 键必须全小写（`zh-cn`，`zh-CN` 会炸）。
   **不得把上游作者塞进 author 或把 repository 指向上游仓**——壳的
   代码不是上游写的。上游取值用包内实际消费物（npm 包名/仓路径），
   不猜。
-- 部署：`site/plugins/index.json` 随 sync.sh 上服务器；`build-site.py` 不碰它。
+- `site/plugins/index.json` 及图标随提交快照同步，显式目录发布时才成为线上索引。
 
 ## 版本策略（与官方解耦，但不破坏生态兼容）
 
