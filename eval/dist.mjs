@@ -1,17 +1,12 @@
-import { execFileSync, execSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { artifactDirectories, readPackages, snapshotSource } from '../scripts/plugin-artifacts.mjs'
+import { rebuildSnapshotPackages } from './rebuild-snapshot-packages.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-
-// These distribution packages retain a build script but ship prebuilt output.
-const prebuilt = new Set([
-  'chat-import', 'damage-pulse', 'knowledge-studio', 'notes', 'open-sea',
-  'ops', 'rewind', 'safety-net', 'skill-explorer', 'skillhub', 'skin-market',
-])
 
 const git = (args, env = process.env) => execFileSync('git', args, { cwd: root, env, encoding: 'utf8' }).trim()
 const source = git(['rev-parse', 'HEAD'])
@@ -19,17 +14,7 @@ if (git(['status', '--porcelain', '--untracked-files=normal'])) throw new Error(
 execFileSync(process.execPath, [join(root, 'scripts/verify-all.mjs'), '--source-only'], { cwd: root, stdio: 'inherit' })
 
 const packages = readPackages(root)
-for (const { directory, cwd, manifest } of packages) {
-  if (!manifest.scripts?.build) continue
-  const hasSource = ['src', 'plugin-src'].some(path => existsSync(join(cwd, path)))
-  if (!hasSource && !prebuilt.has(directory)) throw new Error(`build source missing for ${directory}; identify its checked prebuilt artifact before snapshotting`)
-  if (hasSource) {
-    console.log(`Build ${directory}`)
-    execSync('pnpm run build', { cwd, stdio: 'inherit', timeout: 300_000, windowsHide: true })
-  } else {
-    console.log(`Verify prebuilt ${directory}`)
-  }
-}
+rebuildSnapshotPackages(packages)
 if (git(['diff', '--name-only', source, '--', '.', ...artifactDirectories.map(dir => `:(exclude,glob)packages/*/${dir}/**`)])) {
   throw new Error('a plugin build changed tracked source files')
 }

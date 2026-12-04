@@ -305,7 +305,7 @@ locale 键必须全小写（`zh-cn`，`zh-CN` 会炸）。
 - **vendored 无 src 包的 lib 是上游产物源**（不是构建耦合），继续跟踪。
 - **改了 src 必须同轮 `eval/dist.mjs` 重生成并 `push -f origin dist`**，
   否则服务器拆的还是旧快照=线上跑旧码。
-- 漂移自查：`node eval/verify-dist.mjs`（重建可建包+报 git 漂移）。
+- 漂移自查：在 `dist` 检出运行 `node eval/verify-dist.mjs`，重建源码包并检查产物差异。
 - 已知无法源码重建的包（vendor 时构建配置缺失，产物经 dist 照常安装）：
   browser/drawio/im/qqbot/task-board/voice——上游补 vendor 时连构建
   配置一起拿（better-sidebar 已示范）。

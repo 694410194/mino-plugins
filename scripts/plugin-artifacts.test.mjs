@@ -81,6 +81,7 @@ test('only a successful build and package can advance dist', t => {
   cpSync(new URL('.', import.meta.url), join(root, 'scripts'), { recursive: true })
   mkdirSync(join(root, 'eval'))
   cpSync(new URL('../eval/dist.mjs', import.meta.url), join(root, 'eval/dist.mjs'))
+  cpSync(new URL('../eval/rebuild-snapshot-packages.mjs', import.meta.url), join(root, 'eval/rebuild-snapshot-packages.mjs'))
   cpSync(new URL('../eval/publish-npm.mjs', import.meta.url), join(root, 'eval/publish-npm.mjs'))
   writeFileSync(join(root, '.gitignore'), 'lib/\n')
   const pkg = join(root, 'packages/example')
