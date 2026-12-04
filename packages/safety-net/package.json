@@ -59,7 +59,6 @@
     },
     "./package.json": "./package.json",
     "./deepseek-harness": {
-      "types": "./dist/deepseek-harness/index.d.ts",
       "import": "./dist/deepseek-harness/index.js",
       "default": "./dist/deepseek-harness/index.js"
     }
