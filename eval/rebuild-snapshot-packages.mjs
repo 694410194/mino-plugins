@@ -1,17 +1,18 @@
 import { execSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
+import { hasPrebuiltInput } from './restore-prebuilt-packages.mjs'
 
 // Retained upstream snapshots with build scripts whose inputs were not vendored.
 const prebuilt = new Set([
-  'browser', 'chat-import', 'damage-pulse', 'drawio', 'knowledge-studio', 'notes', 'open-sea',
-  'ops', 'rewind', 'safety-net', 'skill-explorer', 'skillhub', 'skin-market', 'task-board',
+  'chat-import', 'damage-pulse', 'knowledge-studio', 'notes', 'open-sea',
+  'ops', 'rewind', 'safety-net', 'skill-explorer', 'skillhub', 'skin-market',
 ])
 
 export function rebuildSnapshotPackages(packages) {
   for (const { directory, cwd, manifest } of packages) {
     if (!manifest.scripts?.build) continue
-    if (prebuilt.has(directory)) {
+    if (prebuilt.has(directory) || hasPrebuiltInput(directory)) {
       console.log(`Verify prebuilt ${directory}`)
       continue
     }

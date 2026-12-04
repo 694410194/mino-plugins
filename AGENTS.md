@@ -303,6 +303,9 @@ locale 键必须全小写（`zh-cn`，`zh-CN` 会炸）。
   一律不入 main（.gitignore 保留+不 force-add）；产物唯一载体 = `dist`
   快照分支，由 `eval/dist.mjs` 生成。
 - **vendored 无 src 包的 lib 是上游产物源**（不是构建耦合），继续跟踪。
+- 需要外部归档补齐的预构建产物，在 `eval/prebuilt-artifacts.json` 记录唯一来源、
+  源码树和客户端注册 ID 的派生方式。快照在临时目录还原，原始源码树变化或
+  归档完整性不匹配即失败。源码检出的旧 `lib/` 不参与这些包的装配。
 - **改了 src 必须同轮 `eval/dist.mjs` 重生成并 `push -f origin dist`**，
   否则服务器拆的还是旧快照=线上跑旧码。
 - 漂移自查：在 `dist` 检出运行 `node eval/verify-dist.mjs`，重建源码包并检查产物差异。

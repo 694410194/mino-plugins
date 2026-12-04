@@ -1,0 +1,26 @@
+{
+  "browser": {
+    "sourceTree": "3a02e81c39808f27045f440f25231b6194f742a6",
+    "revision": "4504e923980a83fdc28182cce5dce2a6e52eace2",
+    "clientSource": "src/client.js",
+    "note": "The retained host source differs from the artifact commit only in token path documentation. The package copies the current client source into lib/client.js."
+  },
+  "drawio": {
+    "sourceTree": "09d9f8a95d38f9919a030059f71924ec2ff10116",
+    "npm": "dsh-drawio@0.1.0",
+    "integrity": "sha512-HnXB/Oi8luM/koraeix6b4RJyIs3e7yQF2UlLdlkE7E4B0lmrNlAj03F1L5OsLgsjTVydF6sH6AiwMVydO+XJg==",
+    "note": "All 24 files under src matched the published npm tarball."
+  },
+  "pet": {
+    "sourceTree": "d8c259bdfe35c62864f8b05ecd8875f9e3665beb",
+    "revision": "4504e923980a83fdc28182cce5dce2a6e52eace2",
+    "previousClientId": "mino-pet",
+    "note": "The retained source tree is identical to the artifact commit. Only the registered client module ID changed."
+  },
+  "task-board": {
+    "sourceTree": "586ecc540477f98ab83c14e4462bea489a081379",
+    "npm": "@linxin666/dsh-client-ui-task-board@0.4.13",
+    "integrity": "sha512-bZl7XsQlTIIxGjnxx/TppNtAKSxG74mp6UDLeN1ut55UdZ4DN2ZH2Fh7c8ACtyi47DR4+CLOXWZ4onUK1qJ8hg==",
+    "note": "All 101 files under src matched the published npm tarball."
+  }
+}

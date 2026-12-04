@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { identityErrors, npmPack, packedEntryErrors, snapshotSource } from './plugin-artifacts.mjs'
+import { restorePrebuiltPackages } from '../eval/restore-prebuilt-packages.mjs'
 
 function scratch(t) {
   const root = mkdtempSync(join(tmpdir(), 'mino-plugin-test-'))
@@ -48,6 +49,13 @@ test('npm inventory checks conditional exports even for a package without main',
   assert.deepEqual(packedEntryErrors(manifest, npmPack(root)), [])
 })
 
+test('prebuilt restoration rejects changed source before consulting its archive', t => {
+  assert.throws(
+    () => restorePrebuiltPackages([{ directory: 'browser' }], 'changed-source', () => 'changed-tree', scratch(t)),
+    /browser source changed/,
+  )
+})
+
 test('snapshot must contain only artifacts and match its expected source', t => {
   const root = scratch(t)
   const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
@@ -82,6 +90,8 @@ test('only a successful build and package can advance dist', t => {
   mkdirSync(join(root, 'eval'))
   cpSync(new URL('../eval/dist.mjs', import.meta.url), join(root, 'eval/dist.mjs'))
   cpSync(new URL('../eval/rebuild-snapshot-packages.mjs', import.meta.url), join(root, 'eval/rebuild-snapshot-packages.mjs'))
+  cpSync(new URL('../eval/restore-prebuilt-packages.mjs', import.meta.url), join(root, 'eval/restore-prebuilt-packages.mjs'))
+  cpSync(new URL('../eval/prebuilt-artifacts.json', import.meta.url), join(root, 'eval/prebuilt-artifacts.json'))
   cpSync(new URL('../eval/publish-npm.mjs', import.meta.url), join(root, 'eval/publish-npm.mjs'))
   writeFileSync(join(root, '.gitignore'), 'lib/\n')
   const pkg = join(root, 'packages/example')

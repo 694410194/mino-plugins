@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { artifactDirectories, readPackages, snapshotSource } from '../scripts/plugin-artifacts.mjs'
 import { rebuildSnapshotPackages } from './rebuild-snapshot-packages.mjs'
+import { restorePrebuiltPackages } from './restore-prebuilt-packages.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 
@@ -25,9 +26,15 @@ const candidate = join(scratch, 'snapshot')
 const env = { ...process.env, GIT_INDEX_FILE: join(scratch, 'index') }
 try {
   git(['read-tree', source], env)
+  const restored = restorePrebuiltPackages(packages, source, git, scratch)
   for (const { directory, cwd } of packages) {
     for (const output of artifactDirectories) {
-      if (existsSync(join(cwd, output))) git(['add', '--force', '--', `packages/${directory}/${output}`], env)
+      const path = `packages/${directory}/${output}`
+      if (output === 'lib' && restored.has(directory)) {
+        git([`--work-tree=${scratch}`, 'add', '--force', '--', path], env)
+      } else if (existsSync(join(cwd, output))) {
+        git(['add', '--force', '--', path], env)
+      }
     }
   }
   const tree = git(['write-tree'], env)
