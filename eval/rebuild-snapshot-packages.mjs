@@ -4,7 +4,7 @@ import { join } from 'node:path'
 
 // Retained upstream snapshots with build scripts whose inputs were not vendored.
 const prebuilt = new Set([
-  'chat-import', 'damage-pulse', 'drawio', 'knowledge-studio', 'notes', 'open-sea',
+  'browser', 'chat-import', 'damage-pulse', 'drawio', 'knowledge-studio', 'notes', 'open-sea',
   'ops', 'rewind', 'safety-net', 'skill-explorer', 'skillhub', 'skin-market', 'task-board',
 ])
 
