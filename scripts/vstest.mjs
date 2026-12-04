@@ -58,7 +58,7 @@ function control(cfg, method, { stopping = false } = {}) {
     req.setTimeout(1_500, () => req.destroy(new Error('vstest owner control request timed out')))
     req.once('error', error => {
       if (['ENOENT', 'ECONNREFUSED'].includes(error.code)) resolve(null)
-      else if (stopping && error.code === 'ECONNRESET') resolve(204)
+      else if (stopping && ['ECONNRESET', 'EPIPE'].includes(error.code)) resolve(204)
       else reject(error)
     })
     req.end()
