@@ -211,7 +211,8 @@ image/persona/market），**禁止 `file:` tarball 进开发档**。
   不存在这个环节。
 - **入口 `node scripts/vstest.mjs`**：默认构建常用插件，可点名有构建脚本的包。
   插件以脚本所在仓为准，宿主默认为同级 `mino-agent`，可通过
-  `--agent-dir` 或 `MINO_AGENT_DIR` 指定。纯 JS 包改动用 `--no-build`。
+  `--agent-dir` 或 `MINO_AGENT_DIR` 指定。使用与当前插件检出链接一致的 `DSH_HOME`，
+  纯 JS 包改动用 `--no-build`。
 - 宿主绑定本机回环，默认由系统分配端口。需要固定入口时传 `--port`，停止时使用
   与启动一致的路径和端口参数并加 `--stop`。重启、停止只请求本脚本持有的实例，
   其他监听者占用端口时退出。启动成功后打印当前登录 URL 和独立日志路径。

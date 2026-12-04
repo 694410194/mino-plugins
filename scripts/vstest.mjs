@@ -10,6 +10,7 @@ import { dirname, join, resolve } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { parseArgs } from 'node:util'
+import { readPackages } from './plugin-artifacts.mjs'
 
 const script = fileURLToPath(import.meta.url)
 const root = realpathSync(join(dirname(script), '..'))
@@ -178,6 +179,18 @@ async function startManaged(cfg) {
   }
 }
 
+function verifyProfileLinks(cfg) {
+  const profile = join(cfg.home, 'profiles', 'vstest')
+  const dependencies = JSON.parse(readFileSync(join(profile, 'package.json'), 'utf8')).dependencies ?? {}
+  for (const { cwd, manifest } of readPackages(root)) {
+    const spec = dependencies[manifest.name]
+    if (typeof spec !== 'string' || !spec.startsWith('link:')) continue
+    if (realpathSync(resolve(profile, spec.slice('link:'.length))) !== realpathSync(cwd)) {
+      throw new Error(`vstest profile ${manifest.name} links to another checkout; use the DSH_HOME configured for ${root}`)
+    }
+  }
+}
+
 async function main() {
   const { values, positionals } = parseArgs({
     options: {
@@ -193,6 +206,7 @@ async function main() {
     return
   }
   readFileSync(cfg.entry, 'utf8')
+  verifyProfileLinks(cfg)
   if (!values['no-build']) {
     const targets = positionals.length ? positionals : defaultTargets
     for (const name of targets) {

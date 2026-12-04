@@ -18,6 +18,9 @@ function fixture(t) {
   const lib = join(agent, 'apps/cli/lib')
   mkdirSync(lib, { recursive: true })
   writeFileSync(join(agent, 'package.json'), '{"type":"module"}')
+  const profile = join(root, 'home/profiles/vstest')
+  mkdirSync(profile, { recursive: true })
+  writeFileSync(join(profile, 'package.json'), '{}')
   writeFileSync(join(lib, 'bin.js'), `
     import { createServer } from 'node:http'
     import { once } from 'node:events'
@@ -39,7 +42,7 @@ function fixture(t) {
     await run(['--stop'])
     rmSync(root, { recursive: true, force: true })
   })
-  return { run, agent }
+  return { run, agent, profile }
 }
 
 const readyUrl = stdout => stdout.match(/\[ready\] (http:\/\/[^\s]+)/)?.[1]
@@ -94,4 +97,15 @@ test('cleans up early exits and startup timeouts', async t => {
   } finally {
     await run(['--stop', '--port', String(port)])
   }
+})
+
+test('rejects a profile linked to another checkout before replacing the owner', async t => {
+  const { run, agent, profile } = fixture(t)
+  const first = readyUrl((await run(['--no-build'])).stdout)
+  const before = await read(first)
+  writeFileSync(join(profile, 'package.json'), JSON.stringify({
+    dependencies: { 'mino-brief': `link:${agent}` },
+  }))
+  await assert.rejects(run(['--no-build']), { stderr: /mino-brief links to another checkout/ })
+  assert.equal((await read(first)).pid, before.pid)
 })
