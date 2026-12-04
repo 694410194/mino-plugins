@@ -4,6 +4,8 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+packageExtensionsChecksum: sha256-vSfHcoYvkriRnlFcdMgS0FrR5SvXLWfmcQH101bPdM8=
+
 importers:
 
   .: {}
@@ -220,7 +222,7 @@ importers:
         version: 0.2.2-alpha.2(@deepseek-ai/cordis@4.0.5)
       '@deepseek-ai/dsh-client-ui-conversation':
         specifier: 0.2.2-alpha.2
-        version: 0.2.2-alpha.2(@deepseek-ai/cordis@4.0.5)
+        version: 0.2.2-alpha.2(@deepseek-ai/cordis@4.0.5)(@deepseek-ai/dsh-api-session-controller@0.2.2-alpha.2(34dc43d1f57b90730ed6194054c92e60))
       '@deepseek-ai/dsh-client-ui-plugin-manager':
         specifier: 0.2.2-alpha.2
         version: 0.2.2-alpha.2(@deepseek-ai/cordis@4.0.5)
@@ -1449,6 +1451,7 @@ packages:
     resolution: {integrity: sha512-EbQDWf1ASJ3cBlU1s+kb+Uk7vv5J+9U6EjA5/t87pEUbd/sZZmGeo5UjGa8vO52a9R1GQxLQrsuG+VsrqnWgfw==}
     peerDependencies:
       '@deepseek-ai/cordis': ~4.0.6-alpha.1
+      '@deepseek-ai/dsh-api-session-controller': 0.2.2-alpha.2
 
   '@deepseek-ai/dsh-client-ui-cordis@0.2.1-rc.5':
     resolution: {integrity: sha512-3SJVbVPqTsuyeR1Huq+eqz+3YVg+MMfBK6jOblL92vXQGmDlLsJTNivrlSjjDMTVgM+bjojQANp194glAZfBKw==}
@@ -8772,9 +8775,10 @@ snapshots:
       '@deepseek-ai/cordis': 4.0.5(@deepseek-ai/cordis-plugin-include@1.0.10)(@deepseek-ai/cordis-plugin-loader@1.0.6)
       '@deepseek-ai/schemastery': 3.18.5
 
-  '@deepseek-ai/dsh-client-ui-conversation@0.2.2-alpha.2(@deepseek-ai/cordis@4.0.5)':
+  '@deepseek-ai/dsh-client-ui-conversation@0.2.2-alpha.2(@deepseek-ai/cordis@4.0.5)(@deepseek-ai/dsh-api-session-controller@0.2.2-alpha.2(34dc43d1f57b90730ed6194054c92e60))':
     dependencies:
       '@deepseek-ai/cordis': 4.0.5(@deepseek-ai/cordis-plugin-include@1.0.11-alpha.1)(@deepseek-ai/cordis-plugin-loader@1.0.7-alpha.1)
+      '@deepseek-ai/dsh-api-session-controller': 0.2.2-alpha.2(34dc43d1f57b90730ed6194054c92e60)
       '@deepseek-ai/schemastery': 3.18.6-alpha.1
 
   '@deepseek-ai/dsh-client-ui-cordis@0.2.1-rc.5(@deepseek-ai/cordis@4.0.5)':

@@ -66,6 +66,12 @@ packages:
   - "!packages/voice-mode"
   - "!packages/bot"
   - "!packages/proactive"
+# The published conversation declarations import this SDK from their own
+# package, where upstream lists it only as a dev dependency.
+packageExtensions:
+  '@deepseek-ai/dsh-client-ui-conversation@0.2.2-alpha.2':
+    peerDependencies:
+      '@deepseek-ai/dsh-api-session-controller': 0.2.2-alpha.2
 allowBuilds:
   '@deepseek-ai/dsh-subprocess-local': false
   '@google/genai': false
