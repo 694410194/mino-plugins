@@ -1,2 +1,4 @@
-patch:
-  - id: mino-connector-notion
+- insert:
+    - id: mino-connector-notion
+      name: 'mino-connector-notion'
+      config: {}

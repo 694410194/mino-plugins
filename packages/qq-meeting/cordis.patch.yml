@@ -1,2 +1,4 @@
-patch:
-  - id: mino-connector-qqmeeting
+- insert:
+    - id: mino-connector-qqmeeting
+      name: 'mino-connector-qqmeeting'
+      config: {}
