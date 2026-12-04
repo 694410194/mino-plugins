@@ -2,39 +2,41 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dist]
   pull_request:
 
 jobs:
   verify:
+    if: github.ref != 'refs/heads/dist'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: node --test scripts/plugin-artifacts.test.mjs
+      - run: node scripts/verify-all.mjs --source-only
+
+  verify-dist:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dist'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
         with:
-          version: 11.28.5
-      # main carries no build outputs by design — the shippable artifact plane
-      # is the dist snapshot branch; verify tarballs against it.
-      - name: Restore build outputs from dist snapshot
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Verify dist source
         run: |
-          git fetch origin dist:dist
-          for d in packages/*/; do
-            for sub in lib dist; do
-              if git ls-tree dist "${d}${sub}" --name-only | grep -q .; then
-                git checkout dist -- "${d}${sub}" || true
-              fi
-            done
-          done
+          git fetch --no-tags --depth=1 origin refs/heads/main
+          node scripts/check-dist-source.mjs "${{ github.sha }}" FETCH_HEAD
       - run: node scripts/verify-all.mjs
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: plugin-tarballs
           path: dist/*.tgz
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7

@@ -1,18 +1,19 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, rmSync, mkdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { identityErrors, npmPack, packedEntryErrors } from './plugin-artifacts.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const packagesDir = join(root, 'packages');
 const failures = [];
 const args = process.argv.slice(2);
-let skipInstall = false;
+let sourceOnly = false;
 let out = 'dist';
 
 for (let i = 0; i < args.length; i++) {
-  if (args[i] === '--skip-install') {
-    skipInstall = true;
+  if (args[i] === '--source-only') {
+    sourceOnly = true;
   } else if (args[i] === '--out' && args[i + 1]) {
     out = args[++i];
   } else {
@@ -26,37 +27,6 @@ const recordFailure = message => {
   failures.push(message);
   console.error(`FAIL ${message}`);
 };
-
-function toolArgs(command, toolArgs) {
-  if (command === process.execPath) return [command, toolArgs];
-  if (process.platform !== 'win32') return [command, toolArgs];
-  const binDir = dirname(process.execPath);
-  const cli = command === 'pnpm'
-    ? join(binDir, 'node_modules', 'corepack', 'dist', 'pnpm.js')
-    : command === 'npm'
-      ? join(binDir, 'node_modules', 'npm', 'bin', 'npm-cli.js')
-      : null;
-  if (cli && existsSync(cli)) return [process.execPath, [cli, ...toolArgs]];
-  throw new Error(`Cannot locate the ${command} JavaScript CLI beside ${process.execPath}`);
-}
-
-function run(label, command, commandArgs, cwd) {
-  console.log(`RUN ${label}`);
-  try {
-    const [executable, executableArgs] = toolArgs(command, commandArgs);
-    execFileSync(executable, executableArgs, { cwd, stdio: 'inherit' });
-    return true;
-  } catch (error) {
-    recordFailure(`${label}: ${error.message}`);
-    return false;
-  }
-}
-
-if (!skipInstall) run('pnpm install --frozen-lockfile', 'pnpm', ['install', '--frozen-lockfile'], root);
-else console.log('SKIP pnpm install --frozen-lockfile');
-
-run('build dsh-image-gen', 'pnpm', ['--filter', 'dsh-image-gen', 'run', 'build'], root);
-run('check source client ids', process.execPath, [join(root, 'scripts', 'check-client-ids.cjs')], root);
 
 const packages = [];
 for (const dir of readdirSync(packagesDir).sort()) {
@@ -75,9 +45,7 @@ for (const dir of readdirSync(packagesDir).sort()) {
   }
 
   entry.pkg = pkg;
-  if (typeof pkg.name !== 'string' || !pkg.name.startsWith('mino-')) {
-    recordFailure(`${dir}: package name must start with "mino-"`);
-  }
+  for (const error of identityErrors(pkg)) recordFailure(`${dir}: ${error}`);
   if (typeof pkg.version !== 'string' || pkg.version.length === 0) {
     recordFailure(`${dir}: package version is missing`);
   }
@@ -106,77 +74,29 @@ for (const dir of readdirSync(packagesDir).sort()) {
   }
 }
 
-let outReady = false;
-try {
-  if (outDir === root) throw new Error('--out cannot be the repository root');
-  rmSync(outDir, { recursive: true, force: true });
-  mkdirSync(outDir, { recursive: true });
-  outReady = true;
-} catch (error) {
-  recordFailure(`cannot prepare output directory ${outDir}: ${error.message}`);
-}
+if (packages.length === 0) recordFailure('no plugin manifests found');
 
-if (outReady) {
+if (!sourceOnly && failures.length === 0) {
+  // Refuse to clear an arbitrary existing path supplied by --out.
+  mkdirSync(outDir);
+  const packed = new Set();
   for (const { dir, packageDir, pkg } of packages) {
-    const label = `npm pack ${pkg?.name ?? dir}`;
     try {
-      const [executable, executableArgs] = toolArgs('npm', [
-        'pack',
-        '--ignore-scripts',
-        '--pack-destination',
-        outDir,
-      ]);
-      execFileSync(executable, executableArgs, { cwd: packageDir, stdio: 'inherit' });
+      const inventory = npmPack(packageDir, { output: outDir });
+      if (packed.has(inventory.filename)) recordFailure(`${dir}: duplicate tarball ${inventory.filename}`);
+      packed.add(inventory.filename);
+      for (const error of packedEntryErrors(pkg, inventory)) recordFailure(`${dir}: ${error}`);
     } catch (error) {
-      recordFailure(`${label}: ${error.message}`);
+      recordFailure(`${dir}: npm pack failed: ${error.message}`);
     }
+  }
+  if (packed.size !== packages.length) recordFailure(`expected ${packages.length} tarballs, found ${packed.size}`);
+  try {
+    execFileSync(process.execPath, [join(root, 'scripts', 'verify-tarball-client-ids.cjs'), outDir], { stdio: 'inherit' });
+  } catch (error) {
+    recordFailure(`verify packed client ids: ${error.message}`);
   }
 }
 
-const tarballs = outReady
-  ? readdirSync(outDir).filter(name => name.endsWith('.tgz')).sort()
-  : [];
-if (tarballs.length !== packages.length) {
-  recordFailure(`expected ${packages.length} tarballs, found ${tarballs.length}`);
-}
-
-const actualTarballs = new Set(tarballs);
-for (const { dir, pkg } of packages) {
-  if (!pkg) continue;
-  if (typeof pkg.name !== 'string' || typeof pkg.version !== 'string') continue;
-  const expected = `${pkg.name}-${pkg.version}.tgz`;
-  if (!actualTarballs.has(expected)) recordFailure(`${dir}: missing tarball ${expected}`);
-}
-
-if (outReady) {
-  run('verify packed client ids', process.execPath, [
-    join(root, 'scripts', 'verify-tarball-client-ids.cjs'),
-    outDir,
-  ], root);
-
-  for (const tarball of tarballs) {
-    try {
-      const entries = execFileSync('tar', ['-tzf', tarball], {
-        cwd: outDir,
-        encoding: 'utf8',
-      }).split(/\r?\n/).filter(Boolean);
-      const names = new Set(entries);
-      const hasLicense = entries.some(name => /^package\/(LICENSE|LICENCE|COPYING)[^/]*$/i.test(name));
-      const missing = [
-        !names.has('package/package.json') && 'package/package.json',
-        !names.has('package/cordis.patch.yml') && 'package/cordis.patch.yml',
-        !hasLicense && 'package/LICENSE*/LICENCE*/COPYING*',
-      ].filter(Boolean);
-      if (missing.length) recordFailure(`${tarball}: missing ${missing.join(', ')}`);
-    } catch (error) {
-      recordFailure(`${tarball}: cannot inspect tarball: ${error.message}`);
-    }
-  }
-}
-
-console.log(`verify-all: ${packages.length} packages, ${tarballs.length} tarballs, ${failures.length} failures`);
-if (failures.length) {
-  console.error('Verification failures:');
-  for (const failure of failures) console.error(`- ${failure}`);
-  process.exitCode = 1;
-}
+console.log(`verify-all: ${packages.length} packages, ${failures.length} failures (${sourceOnly ? 'source' : 'packed'})`);
+if (failures.length) process.exitCode = 1;

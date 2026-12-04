@@ -34,7 +34,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      # publish-npm.mjs restores build outputs from the `dist` branch
+      # publish-npm.mjs checks the exact dist parent before using artifacts.
       - name: Fetch dist snapshot branch
         run: git fetch origin dist:dist
 
@@ -46,11 +46,13 @@ jobs:
       - name: Publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          PLUGIN_ONLY: ${{ inputs.only }}
+          PLUGIN_DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          ARGS=""
-          if [ -n "${{ inputs.only }}" ]; then ARGS="--only ${{ inputs.only }}"; fi
-          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
-          node eval/publish-npm.mjs $ARGS
+          args=()
+          if [ -n "$PLUGIN_ONLY" ]; then args+=(--only "$PLUGIN_ONLY"); fi
+          if [ "$PLUGIN_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          node eval/publish-npm.mjs "${args[@]}"
 
       - name: Upload result
         if: always()

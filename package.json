@@ -2,6 +2,7 @@
   "name": "mino-plugins",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@11.28.5",
   "type": "module",
   "description": "Mino 官方 DSH 插件仓：Mino 桌面端随包发行与公开发布的插件统一维护处。",
   "scripts": {

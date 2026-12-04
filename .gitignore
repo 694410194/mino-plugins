@@ -4,6 +4,7 @@ lib/
 .DS_Store
 
 # eval artifacts
+eval/.publish-result.json
 eval/Comma/
 eval/reports/*.boot
 eval/reports/*.stdout

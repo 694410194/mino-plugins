@@ -69,9 +69,11 @@ Mino 插件生态：全部走官方 `dsh.bundle` + `cordis.patch.yml` 组合，�
 插件源码到用户可装之间是六段串联，任何一段没走完就停手 = 线上断链：
 
 1. `git push origin main`（GitHub；直连 reset 时走 `127.0.0.1:7897` 代理）。
-2. **dist 快照**：`node eval/dist.mjs`（重建可建包+快照全部产物到 `dist`
-   分支）→ `git push -f origin dist`。main 有任何构建相关变更都必须
-   先过这一步，服务器分裂只吃 dist。
+2. **dist 快照**：在干净的源码提交运行 `node eval/dist.mjs`，重建源码可用的包，
+   检查声明为预构建的包，并用 npm 实际打出的包核对入口、许可证和客户端
+   注册 ID。生成器只有在这些检查通过后才更新本地 `dist`。`dist` 是源码提交
+   上的一条产物提交，父提交必须等于本次发布的源码 SHA。main 有构建相关
+   变更必须重生成，再推送 `dist`。服务器拆分消费这个已验证的产物快照。
 3. 服务器跑 `sudo bash /opt/mino/managed/scripts/build-plugin-git-repos.sh`：
    镜像 fetch GitHub → 全量重拆 `/var/www/git/<name>` 孤儿快照仓（源自
    `dist` 分支）。**重拆后全部快照 commit 失效**——索引里的旧 pin 立刻
@@ -103,8 +105,9 @@ Mino 插件生态：全部走官方 `dsh.bundle` + `cordis.patch.yml` 组合，�
   bypass token 二选一，批量发必须 bypass）。token 落 `~/.npmrc`，
   过期/换 token 后 `npm config set //registry.npmjs.org/:_authToken=`。
 - **发布脚本**：`node eval/publish-npm.mjs [--dry-run] [--only a,b]`——
-  自动发现非 `private` 包、从 `dist` 分支回补缺失产物、幂等跳过已发版本、
-  `--ignore-scripts`（产物一律取自 dist 快照而非本地重建）+ `--tag latest`
+  自动发现本仓拥有的非 `private` 包，从与当前源码 SHA 匹配的 `dist` 提交发布，
+  逐包验证 npm 打包清单所含入口，幂等跳过已发版本，使用 `--ignore-scripts`
+  和 `--tag latest`
   （prerelease 版本必需）。结果落 `eval/.publish-result.json`。
 - **新账号限流是硬墙**：npmjs 对新账号 PUT 发布有严格速率限（首轮实测
   ~10 个后连续 E429，60-240s 退避仍不解）。纪律：**限速发布，包间距
@@ -124,8 +127,8 @@ Mino 插件生态：全部走官方 `dsh.bundle` + `cordis.patch.yml` 组合，�
   逐包配 trusted publisher（workflow 已预置 `id-token: write`），
   迁 OIDC 免 token——bypass-2FA 直发 2027-01 废弃前的既定迁移路线。
 - **vendored 不可重建包**（browser/drawio/im/qqbot/task-board/voice）：
-  发布同样可行——`publish-npm.mjs` 自动从 `dist` 分支回补 `lib/` 到
-  工作区（gitignored 不污染 main），tarball 照常含产物。
+  用已验证的预构建产物生成 `dist`。npm 脚本在独立检出中读取该快照，
+  不把构建文件回填到源码工作区。
 
 配套红线：
 
@@ -325,6 +328,9 @@ locale 键必须全小写（`zh-cn`，`zh-CN` 会炸）。
 - **`export const name`** = 插件服务名，第三方包跟上游名；pet 这类
   内部标识（helper 名/日志目录/路由/settings ns）不动。
 - **去重守卫** `e.options.name === 'mino-x'` 保留旧名——升级期认老安装。
+- `node scripts/verify-all.mjs --source-only` 验证包身份、补丁入口和许可证，
+  并拦截宿主不读取的 `dsh.engines.dsh`。源码 CI 执行该检查，产物 CI
+  对独立的 `dist` 提交检查其父提交与 npm 打包内容。
 - **`mino.upstream` 字段** = 第三方包唯一判定口径：`publish-npm.mjs`
   按它排除（上游名不归我们发 npm）；排查第三方包也先查它。
 - **批量改名必须按长度降序替换且校验词边界**——`mino-im` 是

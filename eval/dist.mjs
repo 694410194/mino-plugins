@@ -1,50 +1,62 @@
-/** Generate the `dist` snapshot branch: rebuild every package that has a
- * `build` script AND `src/`/`plugin-src/`, then snapshot packages/ INCLUDING
- * gitignored build outputs (lib/dist/plugin/native-dist/client/runtime) onto
- * the `dist` branch. Source branch `main` stays artifact-free; the server
- * split consumes `dist`. Usage: node eval/dist.mjs
- */
-import { execSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { execFileSync, execSync } from 'node:child_process'
+import { existsSync, mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { artifactDirectories, readPackages, snapshotSource } from '../scripts/plugin-artifacts.mjs'
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')
-const PKGS = join(ROOT, 'packages')
-const OUT_DIRS = ['lib', 'dist', 'plugin', 'native-dist', 'client', 'runtime']
-const git = (a) => execSync(`git ${a}`, { cwd: ROOT, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] })
+const root = fileURLToPath(new URL('../', import.meta.url))
 
-const skipped = [], failed = [], built = []
-for (const name of readdirSync(PKGS)) {
-  const pj = join(PKGS, name, 'package.json')
-  if (!existsSync(pj)) continue
-  const pkg = JSON.parse(readFileSync(pj, 'utf8'))
-  if (!pkg.scripts?.build) continue
-  if (!existsSync(join(PKGS, name, 'src')) && !existsSync(join(PKGS, name, 'plugin-src'))) {
-    skipped.push(name); continue
+// These distribution packages retain a build script but ship prebuilt output.
+const prebuilt = new Set([
+  'chat-import', 'damage-pulse', 'knowledge-studio', 'notes', 'open-sea',
+  'ops', 'rewind', 'safety-net', 'skill-explorer', 'skillhub', 'skin-market',
+])
+
+const git = (args, env = process.env) => execFileSync('git', args, { cwd: root, env, encoding: 'utf8' }).trim()
+const source = git(['rev-parse', 'HEAD'])
+if (git(['status', '--porcelain', '--untracked-files=normal'])) throw new Error('use a clean source checkout to generate dist')
+execFileSync(process.execPath, [join(root, 'scripts/verify-all.mjs'), '--source-only'], { cwd: root, stdio: 'inherit' })
+
+const packages = readPackages(root)
+for (const { directory, cwd, manifest } of packages) {
+  if (!manifest.scripts?.build) continue
+  const hasSource = ['src', 'plugin-src'].some(path => existsSync(join(cwd, path)))
+  if (!hasSource && !prebuilt.has(directory)) throw new Error(`build source missing for ${directory}; identify its checked prebuilt artifact before snapshotting`)
+  if (hasSource) {
+    console.log(`Build ${directory}`)
+    execSync('pnpm run build', { cwd, stdio: 'inherit', timeout: 300_000, windowsHide: true })
+  } else {
+    console.log(`Verify prebuilt ${directory}`)
   }
-  try {
-    execSync('pnpm build', { cwd: join(PKGS, name), stdio: 'pipe', timeout: 300_000, windowsHide: true })
-    built.push(name)
-  } catch { failed.push(name) }
+}
+if (git(['diff', '--name-only', source, '--', '.', ...artifactDirectories.map(dir => `:(exclude,glob)packages/*/${dir}/**`)])) {
+  throw new Error('a plugin build changed tracked source files')
 }
 
-const base = git('rev-parse main').trim()
-git('checkout -B dist main --quiet')
+// Stage in an independent index so failed staging or packaging cannot advance dist.
+const scratch = mkdtempSync(join(tmpdir(), 'mino-plugin-snapshot-'))
+const candidate = join(scratch, 'snapshot')
+const env = { ...process.env, GIT_INDEX_FILE: join(scratch, 'index') }
 try {
-  for (const name of readdirSync(PKGS)) {
-    for (const sub of OUT_DIRS) {
-      if (existsSync(join(PKGS, name, sub))) {
-        try { git(`add -f "packages/${name}/${sub}"`) } catch { /* nothing to add */ }
-      }
+  git(['read-tree', source], env)
+  for (const { directory, cwd } of packages) {
+    for (const output of artifactDirectories) {
+      if (existsSync(join(cwd, output))) git(['add', '--force', '--', `packages/${directory}/${output}`], env)
     }
   }
-  const added = git('diff --cached --name-only').trim().split('\n').filter(Boolean)
-  git(`-c user.name="wuyangji" -c user.email="694410194@qq.com" commit -qm "dist snapshot of ${base.slice(0, 7)} (built: ${built.length}, vendored: ${skipped.length}, build-fail: ${failed.length})" --allow-empty`)
-  const sha = git('rev-parse HEAD').trim()
-  console.log(`built: ${built.length}  vendored-skip: ${skipped.length}  build-failed: ${failed.length}`)
-  if (failed.length) console.log('build failed:', failed.join(', '))
-  console.log(`dist commit ${sha.slice(0, 9)}: ${added.length} artifact files staged from ${base.slice(0, 7)}`)
+  const tree = git(['write-tree'], env)
+  const previous = git(['for-each-ref', '--format=%(objectname)', 'refs/heads/dist'])
+  const snapshot = git(['commit-tree', tree, '-p', source, '-m', `dist snapshot of ${source}`])
+  snapshotSource(snapshot, git)
+  git(['worktree', 'add', '--detach', candidate, snapshot])
+  try {
+    execFileSync(process.execPath, [join(candidate, 'scripts/verify-all.mjs'), '--out', join(scratch, 'tarballs')], { cwd: candidate, stdio: 'inherit' })
+  } finally {
+    git(['worktree', 'remove', candidate])
+  }
+  git(['update-ref', 'refs/heads/dist', snapshot, previous || '0'.repeat(source.length)])
+  console.log(`Verified dist ${snapshot} for source ${source}`)
 } finally {
-  git('checkout main --quiet')
+  rmSync(scratch, { recursive: true, force: true })
 }
-console.log('next: git push -f origin dist && server split (rev-parse dist)')
