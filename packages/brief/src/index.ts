@@ -13,7 +13,7 @@ import type {} from '@deepseek-ai/dsh-api-session-controller'
 import type { SessionController } from '@deepseek-ai/dsh-api-session-controller'
 import type {} from '@deepseek-ai/dsh-storage-domain'
 import type {} from '@deepseek-ai/dsh-workspace'
-import type {} from '@deepseek-ai/dsh-schedule'
+import type { ScheduleCatalogEntry } from '@deepseek-ai/dsh-schedule'
 import { z } from 'zod'
 import { briefDomain } from './domain.ts'
 import type { Domain } from '@deepseek-ai/dsh-storage-domain'
@@ -64,22 +64,6 @@ interface WebServerFace {
 }
 interface NodeReq { method?: string; [Symbol.asyncIterator]?: () => AsyncIterableIterator<unknown> }
 interface NodeRes { writeHead(status: number, headers?: Record<string, string>): void; end(body?: string): void }
-/** 宿主 schedule 服务（catalog/create/edit 同 mino-lore 用的结构面）。 */
-interface ScheduleFace {
-  catalog(): Promise<ScheduleEntry[]>
-  create(request: { title: string; prompt: string; timing: { kind: 'daily'; daily: { time: string; time_zone: string } }; target?: { kind: 'session'; sessionId?: string } | { kind: 'new'; create?: { agentPreset?: string } } }): Promise<ScheduleEntry>
-  edit(request: { id: string; action: 'update' | 'delete'; patch?: { active?: boolean } }): Promise<unknown>
-}
-interface ScheduleEntry {
-  id: string
-  kind: string
-  title: string
-  status: 'active' | 'paused' | 'ended'
-  /** daily 条目记录的 HH:mm:ss(.SSS) 触发时刻。 */
-  time?: string
-  scheduledAt?: string
-}
-
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }
 const MAX_PREF = 2000
 
@@ -106,7 +90,10 @@ const prefKey = (slot: string) => `pref:${slot}`
 const mergedPrompt = (spec: SlotSpec, preference: string): string =>
   spec.prompt + (preference.trim() ? `\n\n她的内容偏好：${preference.trim()}` : '')
 /** 条目记录里的 HH:mm:ss(.SSS) → 显示用 HH:mm。 */
-const displayTime = (t?: string): string => (t && /^\d{2}:\d{2}/.test(t) ? t.slice(0, 5) : '')
+function displayTime(entry?: ScheduleCatalogEntry): string | undefined {
+  const time = entry && 'time' in entry ? entry.time : undefined
+  return time && /^\d{2}:\d{2}/.test(time) ? time.slice(0, 5) : undefined
+}
 
 export async function apply(ctx: Context, config: BriefConfig): Promise<void> {
   const logger = ctx.logger('mino-brief')
@@ -193,8 +180,7 @@ export async function apply(ctx: Context, config: BriefConfig): Promise<void> {
   /** 早晚报编辑器（Today briefEditor 语义）：读 = 各槽的偏好/开关/时间；写 = 偏好与改时重建条目、开关走 edit。 */
   route('/mino-brief/api/prefs', async (req, res) => {
     const specs = slotSpecs(config)
-    const sched = schedule as ScheduleFace | undefined
-    const entries = sched ? await sched.catalog() : []
+    const entries = await schedule.catalog()
     const entryOf = (slot: string) => {
       const id = state.get(`schedule:${slot}`)?.value
       return id === undefined ? undefined : entries.find(e => e.id === id)
@@ -210,7 +196,7 @@ export async function apply(ctx: Context, config: BriefConfig): Promise<void> {
             title: spec.title,
             enabled: entry ? entry.status === 'active' : false,
             hasEntry: !!entry,
-            time: displayTime(entry?.time) || spec.time.slice(0, 5),
+            time: displayTime(entry) || spec.time.slice(0, 5),
             preference: state.get(prefKey(spec.slot))?.value ?? '',
           }
         }),
@@ -220,30 +206,30 @@ export async function apply(ctx: Context, config: BriefConfig): Promise<void> {
 
     const body = await readBody(req)
     const spec = specs.find(s => s.slot === body.slot)
-    if (!spec || !sched) return sendJson(res, 400, { ok: false, error: '没这个槽位或调度服务缺席' })
+    if (!spec) return sendJson(res, 400, { ok: false, error: '没这个槽位或调度服务缺席' })
     const idKey = `schedule:${spec.slot}`
     const entry = entryOf(spec.slot)
 
     if (typeof body.enabled === 'boolean' && entry && (entry.status === 'active') !== body.enabled) {
-      await sched.edit({ id: entry.id, action: 'update', patch: { active: body.enabled } })
+      await schedule.edit({ id: entry.id, action: 'update', patch: { active: body.enabled } })
     }
 
     const pref = typeof body.preference === 'string' ? body.preference.slice(0, MAX_PREF).trim() : undefined
     const time = typeof body.time === 'string' && TIME_RE.test(body.time) ? body.time.slice(0, 5) : undefined
     const storedPref = state.get(prefKey(spec.slot))?.value ?? ''
     const prefChanged = pref !== undefined && pref !== storedPref
-    const timeChanged = time !== undefined && time !== displayTime(entry?.time)
+    const timeChanged = time !== undefined && time !== displayTime(entry)
     if (prefChanged) await state.put(prefKey(spec.slot), { key: prefKey(spec.slot), value: pref ?? '' })
 
     // 偏好/时间变了 → 删旧建新（schedule.edit 只能拨开关，prompt/timing 不可 patch）。
     if (entry && (prefChanged || timeChanged)) {
-      await sched.edit({ id: entry.id, action: 'delete' })
+      await schedule.edit({ id: entry.id, action: 'delete' })
     }
     if ((prefChanged || timeChanged || (body.enabled === true && !entry))) {
-      const created = await sched.create({
+      const created = await schedule.create({
         title: spec.title,
         prompt: mergedPrompt(spec, pref ?? storedPref),
-        timing: { kind: 'daily', daily: { time: normalizeTime(time ?? displayTime(entry?.time) ?? spec.time), time_zone: config.timeZone } },
+        timing: { kind: 'daily', daily: { time: normalizeTime(time ?? displayTime(entry) ?? spec.time), time_zone: config.timeZone } },
         target: { kind: 'session', sessionId: SESSION_ID },
       })
       await state.put(idKey, { key: idKey, value: created.id as string })
