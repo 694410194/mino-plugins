@@ -69,10 +69,12 @@ Mino 插件生态：全部走官方 `dsh.bundle` + `cordis.patch.yml` 组合，�
 插件源码到用户可装之间是六段串联，任何一段没走完就停手 = 线上断链：
 
 1. `git push origin main`（GitHub；直连 reset 时走 `127.0.0.1:7897` 代理）。
-2. **dist 快照**：在干净的源码提交运行 `node eval/dist.mjs`，重建源码可用的包，
+2. **dist 快照**：在干净的源码提交运行 `node eval/dist.mjs`，脚本在临时源码检出
+   冻结安装依赖并重建可编译的包，
    检查声明为预构建的包，并用 npm 实际打出的包核对入口、许可证和客户端
    注册 ID。生成器只有在这些检查通过后才更新本地 `dist`。`dist` 是源码提交
-   上的一条产物提交，父提交必须等于本次发布的源码 SHA。main 有构建相关
+   上的一条产物提交，父提交必须等于本次发布的源码 SHA。该提交只能新增规定目录
+  下的产物文件，已被 Git 跟踪的源码和预构建输入必须保持原样。main 有构建相关
    变更必须重生成，再推送 `dist`。服务器拆分消费这个已验证的产物快照。
 3. 服务器跑 `sudo bash /opt/mino/managed/scripts/build-plugin-git-repos.sh`：
    镜像 fetch GitHub → 全量重拆 `/var/www/git/<name>` 孤儿快照仓（源自

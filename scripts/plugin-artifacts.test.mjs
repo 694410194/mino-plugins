@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import { execFileSync, spawnSync } from 'node:child_process'
-import { cpSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync, execSync, spawnSync } from 'node:child_process'
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -61,6 +61,10 @@ test('snapshot must contain only artifacts and match its expected source', t => 
   const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim()
   git(['init', '--quiet'])
   const commit = message => git(['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '--allow-empty', '-m', message])
+  const bridgeClient = join(root, 'packages/bridge/client')
+  mkdirSync(bridgeClient, { recursive: true })
+  writeFileSync(join(bridgeClient, 'build.mjs'), 'tracked input')
+  git(['add', '.'])
   commit('source')
   const source = git(['rev-parse', 'HEAD'])
   mkdirSync(join(root, 'packages/example/lib'), { recursive: true })
@@ -80,6 +84,13 @@ test('snapshot must contain only artifacts and match its expected source', t => 
   git(['add', '.'])
   commit('changed source')
   assert.throws(() => snapshotSource('HEAD', git), /changes source path/)
+  writeFileSync(join(bridgeClient, 'build.mjs'), 'overwritten input')
+  git(['add', '.'])
+  commit('changed existing client input')
+  assert.throws(() => snapshotSource('HEAD', git), /packages\/bridge\/client\/build\.mjs \(Git status M\)/)
+  git(['rm', '--quiet', 'packages/bridge/client/build.mjs'])
+  commit('deleted existing client input')
+  assert.throws(() => snapshotSource('HEAD', git), /packages\/bridge\/client\/build\.mjs \(Git status D\)/)
 })
 
 test('only a successful build and package can advance dist', t => {
@@ -94,8 +105,12 @@ test('only a successful build and package can advance dist', t => {
   cpSync(new URL('../eval/prebuilt-artifacts.json', import.meta.url), join(root, 'eval/prebuilt-artifacts.json'))
   cpSync(new URL('../eval/publish-npm.mjs', import.meta.url), join(root, 'eval/publish-npm.mjs'))
   writeFileSync(join(root, '.gitignore'), 'lib/\n')
+  writeFileSync(join(root, 'package.json'), JSON.stringify({ private: true, packageManager: 'pnpm@11.28.5' }))
+  execSync('pnpm install --lockfile-only --ignore-scripts', { cwd: root, stdio: 'pipe' })
   const pkg = join(root, 'packages/example')
   mkdirSync(join(pkg, 'src'), { recursive: true })
+  mkdirSync(join(pkg, 'client'), { recursive: true })
+  writeFileSync(join(pkg, 'client/build.mjs'), 'tracked input')
   writeFileSync(join(pkg, 'src/index.js'), 'fixture')
   const manifest = {
     name: 'mino-example', version: '1.0.0',
@@ -117,15 +132,29 @@ test('only a successful build and package can advance dist', t => {
 
   manifest.scripts.build = 'node src/build.js'
   writeFileSync(join(pkg, 'package.json'), JSON.stringify(manifest))
-  writeFileSync(join(pkg, 'src/build.js'), "const fs = require('node:fs'); fs.mkdirSync('lib', { recursive: true }); fs.writeFileSync('lib/main.js', 'module.exports = {}')")
+  const build = "const fs = require('node:fs'); fs.mkdirSync('lib', { recursive: true }); fs.writeFileSync('lib/main.js', 'module.exports = {}')"
+  writeFileSync(join(pkg, 'src/build.js'), `${build}; fs.writeFileSync('client/build.mjs', 'overwritten input')`)
+  git(['add', '.'])
+  git(['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'source-mutating build'])
+  const changed = spawnSync(process.execPath, [join(root, 'eval/dist.mjs')], { cwd: root, encoding: 'utf8' })
+  assert.equal(changed.status, 1)
+  assert.match(changed.stderr, /changed tracked source files: packages\/example\/client\/build\.mjs/)
+  assert.equal(git(['rev-parse', 'refs/heads/dist']), priorDist)
+
+  assert.equal(readFileSync(join(pkg, 'client/build.mjs'), 'utf8'), 'tracked input')
+  writeFileSync(join(pkg, 'src/build.js'), build)
   git(['add', '.'])
   git(['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'fixed source'])
   const source = git(['rev-parse', 'HEAD'])
+  mkdirSync(join(pkg, 'lib'))
+  writeFileSync(join(pkg, 'lib/retired.js'), 'leftover from a previous build')
   const success = spawnSync(process.execPath, [join(root, 'eval/dist.mjs')], { cwd: root, encoding: 'utf8' })
   assert.equal(success.status, 0, success.stderr)
   assert.match(success.stdout, /Verified dist/)
   assert.equal(snapshotSource('refs/heads/dist', git), source)
   assert.equal(git(['rev-parse', 'HEAD']), source)
+  assert.equal(readFileSync(join(pkg, 'lib/retired.js'), 'utf8'), 'leftover from a previous build')
+  assert.equal(git(['ls-tree', '-r', '--name-only', 'refs/heads/dist', '--', 'packages/example/lib']), 'packages/example/lib/main.js')
 
   const dryRun = spawnSync(process.execPath, [
     join(root, 'eval/publish-npm.mjs'), '--dry-run', '--only', 'example',

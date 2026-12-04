@@ -75,11 +75,12 @@ export function snapshotSource(snapshot, git) {
   const parents = git(['show', '-s', '--format=%P', snapshot]).trim().split(' ')
   if (parents.length !== 1 || !parents[0]) throw new Error('dist must be a single snapshot commit over its source')
   const [source] = parents
-  const paths = git(['diff', '--no-renames', '--name-only', '-z', source, snapshot]).split('\0').filter(Boolean)
-  for (const path of paths) {
+  const changes = git(['diff', '--no-renames', '--name-status', '-z', source, snapshot]).split('\0')
+  for (let i = 0; i < changes.length - 1; i += 2) {
+    const [status, path] = changes.slice(i, i + 2)
     const [root, directory, output, ...file] = path.split('/')
-    if (root !== 'packages' || !directory || !artifactDirectories.includes(output) || file.length === 0) {
-      throw new Error(`dist changes source path ${path}`)
+    if (status !== 'A' || root !== 'packages' || !directory || !artifactDirectories.includes(output) || file.length === 0) {
+      throw new Error(`dist changes source path ${path} (Git status ${status})`)
     }
   }
   return source
