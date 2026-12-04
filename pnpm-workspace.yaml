@@ -69,6 +69,8 @@ packages:
 allowBuilds:
   '@deepseek-ai/dsh-subprocess-local': false
   '@google/genai': false
+  '@whiskeysockets/baileys': false
+  esbuild: false
   koffi: false
   node-pty: false
   protobufjs: false
