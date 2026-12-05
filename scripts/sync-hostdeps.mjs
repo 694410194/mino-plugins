@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 export function syncHostDeps({ check = false, directory = root } = {}) {
-  const template = readFileSync(join(directory, 'templates/hostdeps.mjs'), 'utf8')
+  const template = readFileSync(join(directory, 'templates/hostdeps.mjs'), 'utf8').replaceAll('\r\n', '\n')
   const drift = []
   for (const entry of readdirSync(join(directory, 'packages'), { withFileTypes: true })) {
     if (!entry.isDirectory()) continue

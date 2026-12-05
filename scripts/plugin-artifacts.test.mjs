@@ -135,6 +135,8 @@ test('packaged host loaders have one checked source and reject drift', t => {
   assert.equal(syncHostDeps({ directory: root }).length, 2)
   assert.deepEqual(syncHostDeps({ directory: root, check: true }), [])
   assert.equal(readFileSync(join(root, 'packages', 'two', 'lib', 'hostdeps.mjs'), 'utf8'), 'export const marker = "canonical"\n')
+  writeFileSync(join(root, 'templates', 'hostdeps.mjs'), 'export const marker = "canonical"\r\n')
+  assert.deepEqual(syncHostDeps({ directory: root, check: true }), [])
 })
 
 test('host loader delegates to the real module export and never invents defineTool', t => {
