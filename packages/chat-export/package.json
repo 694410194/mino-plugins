@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-chat-export",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "聊天记录连接器：读用户自己用导出工具产出的明文聊天导出文件（微信/QQ/TG/QQ空间），建索引供检索。洛雪壳形态：本体零解密。",
   "keywords": [
     "dsh",

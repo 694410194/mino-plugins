@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-invoice",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "发票连接器：扫指定文件夹的 OFD/PDF 发票，提取抬头/金额/日期成清单。只读、本地。",
   "keywords": [
     "dsh",

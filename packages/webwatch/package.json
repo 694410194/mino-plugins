@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-webwatch",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "被动观察 v0：扫浏览器历史里的订单/行程页访问，提示可用的导入通道（复制/OCR/导出）。",
   "keywords": [
     "dsh",

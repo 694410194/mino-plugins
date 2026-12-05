@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-music",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "歌单连接器：读网易云歌单（公开列表无需凭据，私单给 cookie），整理收藏过的歌。",
   "keywords": [
     "dsh",

@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-photos",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "相册连接器：本地照片文件夹按时间/来源盘点 + immich 相册内容拉取。只读、本地。",
   "keywords": [
     "dsh",

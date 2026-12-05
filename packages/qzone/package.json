@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-qzone",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "QQ空间连接器：读用户导出的说说/日志文件入本地库检索，那年今日。",
   "keywords": [
     "dsh",

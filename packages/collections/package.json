@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-collections",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "收藏夹连接器：用户粘贴的链接清单（抖音/小红书/B站等分享文本）解析去重归类成收藏目录。",
   "keywords": [
     "dsh",

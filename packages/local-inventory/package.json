@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-local-inventory",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "本机资产盘点连接器：备份/截图/录音/凭据库/输入法词库的位置与规模清点，只读不取内容。",
   "keywords": [
     "dsh",

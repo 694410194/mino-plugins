@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-gov",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "政务连接器：12123违章/个税/社保公积金/地方通导出文本或CSV入本地库检索统计。手动导入形态。",
   "keywords": [
     "dsh",

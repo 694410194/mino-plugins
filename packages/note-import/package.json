@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-note-import",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "笔记导入连接器：印象笔记enex/有道/为知导出的html/md入库全文检索。手动导入形态。",
   "keywords": [
     "dsh",

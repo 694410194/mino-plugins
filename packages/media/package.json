@@ -1,6 +1,6 @@
 {
   "name": "mino-media",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "Mino 媒体生成插件——视频、语音合成、语音转写、音乐，经 mino-inference 服务走 Mino 账号额度。",
   "keywords": [
     "dsh",

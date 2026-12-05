@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-browser-history",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "浏览器历史连接器：只读本机 Chrome/Edge/Firefox/Brave 的浏览记录，查最近看过什么、统计常去站点，全本地处理。",
   "keywords": [
     "dsh",

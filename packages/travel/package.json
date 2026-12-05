@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-travel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "出行票据连接器：用户粘贴/导入的行程订单文本解析成结构化行程表，本地留存。",
   "keywords": [
     "dsh",

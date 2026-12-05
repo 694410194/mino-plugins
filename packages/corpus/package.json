@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-corpus",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "语料总库连接器：统一扫各连接器本地库建全文索引，跨域检索。矛层地基v0。",
   "keywords": [
     "dsh",

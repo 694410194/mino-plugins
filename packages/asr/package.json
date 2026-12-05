@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-asr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "语音转写连接器：调用本机已装的 whisper.cpp/faster-whisper 转写录音文件。可选重型，needs-setup。",
   "keywords": [
     "dsh",

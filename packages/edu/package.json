@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-edu",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "教育连接器：作业帮/华为学习等学习记录与成绩单导出文本CSV入库。手动导入形态。",
   "keywords": [
     "dsh",

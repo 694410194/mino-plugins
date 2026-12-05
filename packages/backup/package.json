@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-backup",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "手机备份连接器：读 iTunes 备份 Manifest.db 列内容清单 + 华为备份目录枚举。只读。",
   "keywords": [
     "dsh",

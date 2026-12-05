@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-vault",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "密码库连接器：读用户自己导出的 Bitwarden/KeePass CSV 入本地库检索。敏感数据不出本机。",
   "keywords": [
     "dsh",

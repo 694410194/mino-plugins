@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-company",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "企业信息连接器：天眼查/企查查页面复制文本解析成企业卡库（法人/注册资本/状态）。手动导入形态。",
   "keywords": [
     "dsh",

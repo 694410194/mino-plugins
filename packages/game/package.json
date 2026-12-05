@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-game",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "游戏数据连接器：原神祈愿记录（用户提供祈愿 URL）等用户侧游戏数据导入整理。",
   "keywords": [
     "dsh",

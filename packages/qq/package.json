@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-qq",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "QQ本地语料连接器：定位 NTQQ nt_db 数据目录，封装导出引擎（QQExporter 类）解密导库，明文入本地检索。特区解封。",
   "keywords": [
     "dsh",

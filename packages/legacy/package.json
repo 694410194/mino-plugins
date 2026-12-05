@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-legacy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "数字遗产连接器：盘点已接入的数据源生成数字资产清单文档（skill 驱动）。",
   "keywords": [
     "dsh",

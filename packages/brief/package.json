@@ -1,6 +1,6 @@
 {
   "name": "mino-brief",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "早晚便条：专用简报员会话每天定时醒来，把值得留意的事写进「小本本」页。",
   "keywords": [
     "dsh",

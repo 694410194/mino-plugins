@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-mail",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "邮件连接器：IMAP 读你自己邮箱的最近邮件/搜索/订单类邮件。凭据本机配置文件。",
   "keywords": [
     "dsh",

@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-translate",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "翻译连接器：MyMemory 免费接口 + deeplx 可选端点，文本翻译+截图OCR翻译管线。",
   "keywords": [
     "dsh",

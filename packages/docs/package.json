@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-docs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "文档全文连接器：本地文档（md/txt/html/docx/pptx/xlsx）建全文索引检索，覆盖全文检索面。",
   "keywords": [
     "dsh",

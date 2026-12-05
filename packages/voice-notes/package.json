@@ -1,6 +1,6 @@
 {
   "name": "mino-voice-notes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "「语音笔记」面板：录音→分段→本机转写→纪要→本地分享页，全官方解耦缝。",
   "keywords": [
     "dsh-plugin",

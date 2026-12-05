@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-footprints",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "足迹连接器：从行程表+手动城市清单汇总去过的城市/年份足迹图。",
   "keywords": [
     "dsh",

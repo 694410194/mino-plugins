@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-kids-album",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "孩子相册连接器：照片文件夹按月份整理出成长时间线文档。只读、本地。",
   "keywords": [
     "dsh",

@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-ocr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "截图识别连接器：调用 Windows 自带 OCR（WinRT）识别图片/截图文字，零依赖。",
   "keywords": [
     "dsh",

@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-credcheck",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "凭据自检：拿真凭据实测 cloud/mail/music 各源通不通，哪个过期哪个没配一目了然。",
   "keywords": [
     "dsh",

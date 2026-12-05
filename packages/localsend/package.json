@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-localsend",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "文件传输连接器：LocalSend HTTP API 向局域网设备发文件/收文件状态。",
   "keywords": [
     "dsh",

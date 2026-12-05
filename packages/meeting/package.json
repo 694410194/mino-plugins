@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-meeting",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "会议连接器：腾讯会议导出的纪要/字幕VTT/TXT入本地库检索。手动导入形态。",
   "keywords": [
     "dsh",

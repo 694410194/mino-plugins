@@ -1,6 +1,6 @@
 {
   "name": "mino-connector-memorial",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "纪念册连接器：聊天记录+照片+记录组合生成纪念册HTML。场景组合包。",
   "keywords": [
     "dsh",
