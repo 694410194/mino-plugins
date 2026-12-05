@@ -1,4 +1,4 @@
-/* mino-brief 早晚报编辑器——Today「编辑早晚报」模态内构：
+/* mino-brief 早晚便条编辑器——Today「编辑早晚报」模态内构：
    分段 tab + 大文本框计数 + 「+」偏好 chips + 推送设置组卡 + 取消/保存脚栏。 */
 .editor {
   display: flex;

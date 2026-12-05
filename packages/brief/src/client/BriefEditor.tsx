@@ -1,4 +1,4 @@
-/** 早晚报偏好编辑器（Today「编辑早晚报」模态内构复刻）：
+/** 早晚便条偏好编辑器（Today「编辑早晚报」模态内构复刻）：
  * 分段 tab 切早/晚 → 内容偏好（说明 + 大文本框 n/2000 计数 + 「+」快捷偏好 chips）
  * → 推送设置组卡（开启推送开关行 / 推送时间行）
  * → 脚栏「取消 / 保存更改」。一次保存提交所有改过草稿的槽位。 */
@@ -88,7 +88,7 @@ export function BriefEditor({ t }: { t?: Translate }) {
         <p className={css.hint}>{tr('editor.empty')}</p>
       ) : (
         <>
-          {/* iOS 分段：早间简报 | 晚间简报（官方模态同款一档一编辑） */}
+          {/* iOS 分段：早便条 | 晚便条（官方模态同款一档一编辑） */}
           <div className={css.seg} role="tablist">
             {slots.map((s, i) => (
               <button

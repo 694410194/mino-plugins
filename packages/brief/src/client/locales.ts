@@ -1,8 +1,8 @@
 /** mino-brief 文案键（Today briefEditor 的 zh 原文对齐；英文 sentence case）。 */
 export const zh = {
-  'editor.title': '编辑早晚报',
-  'editor.morning': '早间简报',
-  'editor.evening': '晚间简报',
+  'editor.title': '编辑早晚便条',
+  'editor.morning': '早便条',
+  'editor.evening': '晚便条',
   'editor.desc.morning': '结合你的日程、待办和近期关注，梳理今天的重要安排、需要提前准备的事，以及值得留意的新信息，帮你更从容地开始一天。',
   'editor.desc.evening': '回顾今天重要事项的进展与尚未解决的问题，结合你的工作和学习提供复盘建议与新思路，并提醒明天需要提前准备的事。',
   'editor.preferenceLabel': '内容偏好',
@@ -16,17 +16,17 @@ export const zh = {
   'editor.saving': '保存中…',
   'editor.savedAll': '已保存，从下一次起生效',
   'editor.failed': '保存失败，修改已保留',
-  'editor.loading': '正在加载早晚报设置',
-  'editor.loadFailed': '无法读取早晚报设置，请稍后重试。',
+  'editor.loading': '正在加载早晚便条设置',
+  'editor.loadFailed': '无法读取早晚便条设置，请稍后重试。',
   'editor.retry': '重试',
-  'editor.empty': '暂无可编辑的早晚报。',
+  'editor.empty': '暂无可编辑的早晚便条。',
 } as const
 export type CopyKey = keyof typeof zh
 
 export const en: Record<CopyKey, string> = {
-  'editor.title': 'Edit briefs',
-  'editor.morning': 'Morning brief',
-  'editor.evening': 'Evening brief',
+  'editor.title': 'Edit notes',
+  'editor.morning': 'Morning note',
+  'editor.evening': 'Evening note',
   'editor.daily': 'Daily',
   'editor.desc.morning': 'Pulls together your schedule, to-dos and recent focus — what matters today, what to prepare, and what’s new, so you can start the day calmly.',
   'editor.desc.evening': 'Looks back on today’s progress and open threads, offers review ideas for your work and study, and reminds you what to prepare for tomorrow.',
@@ -38,10 +38,10 @@ export const en: Record<CopyKey, string> = {
   'editor.save': 'Save changes',
   'editor.cancel': 'Cancel',
   'editor.saving': 'Saving…',
-  'editor.savedAll': 'Saved — applies from the next issue',
+  'editor.savedAll': 'Saved — applies from the next note',
   'editor.failed': 'Save failed — your edits were kept',
-  'editor.loading': 'Loading brief settings',
-  'editor.loadFailed': 'Could not load brief settings. Please try again.',
+  'editor.loading': 'Loading note settings',
+  'editor.loadFailed': 'Could not load note settings. Please try again.',
   'editor.retry': 'Retry',
-  'editor.empty': 'No briefs to edit right now.',
+  'editor.empty': 'No notes to edit right now.',
 }

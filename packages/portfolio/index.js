@@ -103,7 +103,10 @@ export function apply(ctx) {
           failed: { type: 'array', items: { type: 'string' } },
         },
       },
-      render: (_a, v) => [{ type: 'text', text: `${v.quotes.length} 只报价${v.failed.length ? `，${v.failed.length} 只未取到` : ''}` }],
+      render: (_a, v) => [{ type: 'text', text: v.quotes.length
+        ? v.quotes.map(q => `${q.name || q.code}(${q.code})：${q.price ?? q.nav ?? '-'}${q.pct != null ? `（${q.pct > 0 ? '+' : ''}${q.pct}%）` : ''}${q.time ? ` ${q.time}` : ''}`).join('；')
+          + (v.failed.length ? `；未取到：${v.failed.join('、')}` : '')
+        : `没取到报价${v.failed.length ? `：${v.failed.join('、')}` : ''}` }],
     },
     isConcurrencySafe: () => true,
     async execute(args) {

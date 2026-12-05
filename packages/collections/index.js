@@ -81,7 +81,7 @@ export function apply(ctx) {
     parameters: { source: { type: 'string', description: 'B站/抖音/小红书/微博/公众号/知乎/贴吧/其它' } },
     output: { schema: { type: 'object', additionalProperties: false, properties: {
       count: { type: 'integer' }, items: { type: 'array', items: { type: 'string' } } } },
-      render: (_a, v) => [{ type: 'text', text: `${v.count} 条收藏` }] },
+      render: (_a, v) => [{ type: 'text', text: `${v.count} 条收藏：` + v.items.slice(0, 15).map(i => `${i.title || i.url || ''}`).join('；') + (v.count > 15 ? `…还有 ${v.count - 15} 条` : '') }] },
     isConcurrencySafe: () => true,
     async execute(args) {
       if (!existsSync(MD)) return { count: 0, items: [] }

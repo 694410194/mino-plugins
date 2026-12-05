@@ -1,6 +1,6 @@
 # mino-brief
 
-早晚简报：一个专用「简报员」会话每天定时醒来，把值得她留意的事写进「小本本」页。
+早晚便条：一个专用「简报员」会话每天定时醒来，把值得她留意的事写进「小本本」页。
 
 ## 形态
 
@@ -11,7 +11,7 @@ cordis.patch.yml 插入两行
 
 启动时
 ├── sessionController.create({ sessionId: 'mino-brief', agentPreset: 'mino-brief' })
-└── schedule.create(daily) ×2（早报/晚报，target = 该固定会话）
+└── schedule.create(daily) ×2（早便条/晚便条，target = 该固定会话）
 
 到点
 └── 宿主向简报会话投递 user 消息 → 普通模型轮 → 模型自行调 lore_post

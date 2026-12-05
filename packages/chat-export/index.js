@@ -143,7 +143,7 @@ export function apply(ctx) {
     },
     output: { schema: { type: 'object', additionalProperties: false, properties: {
       hits: { type: 'array', items: { type: 'object', additionalProperties: true } }, count: { type: 'integer' } } },
-      render: (_a, v) => [{ type: 'text', text: `${v.count} 条命中` }] },
+      render: (_a, v) => [{ type: 'text', text: `${v.count} 条命中：` + v.hits.slice(0, 12).map(h => `[${h.source}]${h.sender || ''}:${(h.text || '').slice(0, 50)}`).join('；') + (v.count > 12 ? `…还有 ${v.count - 12} 条` : '') }] },
     isConcurrencySafe: () => true,
     async execute(args) {
       const dbFile = join(STORE, 'chat.db')

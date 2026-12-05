@@ -38,7 +38,7 @@ export interface FeedItem {
   source?: string
   suggestions?: Suggestion[]
   dismissed?: boolean
-  /** 生成方给的批次标签（如「早报」「晚报」）；同批卡片在 feed 里并成一组。 */
+  /** 生成方给的批次标签（如「早便条」「晚便条」）；同批卡片在 feed 里并成一组。 */
   batchId?: string
   /** 生成批次的语义类别（Today 同款：morning_brief/evening_brief/diary 等）——决定批次标题与氛围，不传就用 batchId 原文。 */
   batchKind?: string

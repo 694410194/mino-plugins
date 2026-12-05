@@ -446,7 +446,12 @@ function apply(ctx, config) {
   // ── settings-backed configuration ─────────────────────────────────────────
   // DSH 0.1.7 exposes Config directly as live profile fields.
   const onSettingsChange = () => {
-    registerSections();
+    try {
+      registerSections();
+    } catch (e) {
+      if (e?.code === 'INACTIVE_EFFECT') return
+      throw e
+    }
     void maybeMigrate();
     void publishWorkspaces();
     startWorkspaceWatch();

@@ -108,8 +108,8 @@ export const zh = {
   'feed.updating': '正在获取最新更新…',
   'feed.askAgent': '问问米洛',
   'feed.askPrompt': '请让米洛帮我了解这条更新：{title}',
-  'batch.title.morning': '早间简报',
-  'batch.title.evening': '晚间简报',
+  'batch.title.morning': '早便条',
+  'batch.title.evening': '晚便条',
   'batch.title.diary': '日记',
   'batch.title.healthBrief': '健康报告',
   'batch.title.firstHealth': '首次健康分析报告',
@@ -127,7 +127,7 @@ export const zh = {
   'schedule.startingSoon': '即将开始',
   'customize.edit': '自定义',
   'customize.done': '完成',
-  'customize.empty': '没有可自定义的内容——装了早晚报之类的生成方插件后，它们的偏好会出现在这里。',
+  'customize.empty': '没有可自定义的内容——装了早晚便条之类的生成方插件后，它们的偏好会出现在这里。',
   'watch.add': '添加组件',
   'watch.addPlaceholder': '想一直盯着点什么？比如追踪一只股票、盯住开销…',
   'watch.addSend': '创建',
@@ -185,11 +185,11 @@ export const zh = {
   'events.now': '进行中',
   'events.endsIn': '{count} 分钟后结束',
 
-  // Latest brief（候简报行）
-  'brief.waiting': '你的简报已在这里等候，随时可以查看。',
-  'brief.fetch': '获取我的最新简报',
-  'brief.fetching': '正在获取你的最新简报…',
-  'brief.fetchPrompt': '现在生成我的最新简报，并用 lore_post 投到小本本页（batchKind 用对应的 morning_brief / evening_brief）。',
+  // Latest brief（候便条行）
+  'brief.waiting': '你的便条已在这里等候，随时可以查看。',
+  'brief.fetch': '获取我的最新便条',
+  'brief.fetching': '正在获取你的最新便条…',
+  'brief.fetchPrompt': '现在生成我的最新便条，并用 lore_post 投到小本本页（batchKind 用对应的 morning_brief / evening_brief）。',
 
   // Live widget 生成态
   'watch.creating': '正在为你生成{topic}…',
@@ -387,8 +387,8 @@ export const en: Record<keyof typeof zh, string> = {
   'feed.updating': 'Getting the latest updates…',
   'feed.askAgent': 'Ask Mino',
   'feed.askPrompt': 'Please have Mino help me understand this update: {title}',
-  'batch.title.morning': 'Morning brief',
-  'batch.title.evening': 'Evening brief',
+  'batch.title.morning': 'Morning note',
+  'batch.title.evening': 'Evening note',
   'batch.title.diary': 'Diary',
   'batch.title.healthBrief': 'Health report',
   'batch.title.firstHealth': 'First health report',
@@ -465,10 +465,10 @@ export const en: Record<keyof typeof zh, string> = {
   'events.endsIn': 'ends in {count}m',
 
   // Latest brief
-  'brief.waiting': 'Your brief is waiting here — take a look whenever you’re ready.',
-  'brief.fetch': 'Get my latest brief',
-  'brief.fetching': 'Getting your latest brief…',
-  'brief.fetchPrompt': 'Generate my latest brief now and post it to the Lore page via lore_post (use the matching morning_brief / evening_brief batchKind).',
+  'brief.waiting': 'Your note is waiting here — take a look whenever you’re ready.',
+  'brief.fetch': 'Get my latest note',
+  'brief.fetching': 'Getting your latest note…',
+  'brief.fetchPrompt': 'Generate my latest note now and post it to the Lore page via lore_post (use the matching morning_brief / evening_brief batchKind).',
 
   // Live widget creating state
   'watch.creating': 'Creating {topic} for you…',

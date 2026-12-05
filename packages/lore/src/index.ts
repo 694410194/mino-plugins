@@ -282,12 +282,12 @@ function makeTools(ctx: Context): Record<string, unknown>[] {
           },
           batch: {
             type: 'string',
-            description: '可选。批次标签（≤24字）——同一批产出的卡片传同一个标签（如「早报」「晚报」），feed 里会并成一组。散件别传。',
+            description: '可选。批次标签（≤24字）——同一批产出的卡片传同一个标签（如「早便条」「晚便条」），feed 里会并成一组。散件别传。',
           },
           batchKind: {
             type: 'string',
             enum: ['morning_brief', 'evening_brief', 'diary', 'health_brief', 'first_health_report', 'weekly_health_report', 'welcome', 'feature_intro'],
-            description: '可选。这一批的语义类别——早报用 morning_brief、晚报用 evening_brief、日记用 diary。传了 feed 批次头会显示对应的正式标题，不是简报类批次别传。',
+            description: '可选。这一批的语义类别——早便条用 morning_brief、晚便条用 evening_brief、日记用 diary。传了 feed 批次头会显示对应的正式标题，不是简报类批次别传。',
           },
           card: {
             type: 'object',

@@ -104,7 +104,7 @@ export function apply(ctx) {
     },
     output: {
       schema: { type: 'object', additionalProperties: true },
-      render: (_a, v) => [{ type: 'text', text: `会议 ${v?.count ?? 0} 场` }],
+      render: (_a, v) => [{ type: 'text', text: `会议 ${v?.count ?? 0} 场：` + (v?.items || []).slice(0, 15).map(i => `${i.subject || ''}（${i.start || ''}）`).join('；') }],
     },
     isConcurrencySafe: () => true,
     async execute(args) {

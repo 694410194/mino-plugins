@@ -1,4 +1,4 @@
-/** mino-brief 客户端半：早晚报偏好编辑器，注册进 mino-lore 的「自定义」座位。 */
+/** mino-brief 客户端半：早晚便条偏好编辑器，注册进 mino-lore 的「自定义」座位。 */
 import type { Context } from '@deepseek-ai/cordis'
 import { BriefEditor } from './BriefEditor.tsx'
 import { en, zh, type CopyKey } from './locales.ts'

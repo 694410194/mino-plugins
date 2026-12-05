@@ -111,7 +111,7 @@ export interface CalEvent {
   allDay: boolean
 }
 
-/** mino-brief /api/prefs 的槽位行（早晚报插件自己的公开面）。 */
+/** mino-brief /api/prefs 的槽位行（早晚便条插件自己的公开面）。 */
 export interface BriefSlot {
   slot: 'morning' | 'evening' | string
   title: string

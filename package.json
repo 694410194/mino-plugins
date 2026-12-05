@@ -7,9 +7,15 @@
   "description": "Mino 官方 DSH 插件仓：Mino 桌面端随包发行与公开发布的插件统一维护处。",
   "scripts": {
     "build": "pnpm -r run build",
-    "test": "pnpm -r run test",
+    "test": "pnpm run test:quality && pnpm -r run test",
+    "test:quality": "node --test scripts/plugin-artifacts.test.mjs scripts/vstest.test.mjs",
+    "test:clients": "pnpm --filter mino-brief --filter mino-connectors --filter mino-lore --filter mino-voice-notes run typecheck && pnpm --filter mino-brief --filter mino-connectors --filter mino-lore --filter mino-voice-notes run build",
     "typecheck": "pnpm -r run typecheck",
     "pack:all": "pnpm -r exec pnpm pack --pack-destination ../../release",
-    "verify": "node scripts/verify-all.mjs"
+    "verify": "pnpm run test:quality && pnpm run test:clients && node scripts/verify-all.mjs"
+  },
+  "devDependencies": {
+    "lightningcss": "1.32.0",
+    "tsdown": "0.22.14"
   }
 }

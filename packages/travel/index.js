@@ -74,7 +74,7 @@ export function apply(ctx) {
     parameters: { year: { type: 'string', description: '可选：只看某年，如 2026' } },
     output: { schema: { type: 'object', additionalProperties: false, properties: {
       trips: { type: 'array', items: { type: 'object', additionalProperties: true } }, count: { type: 'integer' } } },
-      render: (_a, v) => [{ type: 'text', text: `${v.count} 条行程` }] },
+      render: (_a, v) => [{ type: 'text', text: `${v.count} 条行程：` + v.trips.slice(0, 15).map(t => `${t.date} ${t.from}→${t.to} ${t.trainOrFlight || ''}`).join('；') + (v.count > 15 ? `…还有 ${v.count - 15} 条` : '') }] },
     isConcurrencySafe: () => true,
     async execute(args) {
       if (!existsSync(CSV)) return { trips: [], count: 0 }

@@ -107,7 +107,11 @@ export function apply(ctx) {
           count: { type: 'integer' },
         },
       },
-      render: (_a, v) => [{ type: 'text', text: `找到 ${v.count} 个匹配文件（${v.engine}）` }],
+      render: (_a, v) => [{ type: 'text', text: v.count
+        ? `找到 ${v.count} 个匹配文件（${v.engine}）：\n` + v.files.slice(0, 20)
+            .map(f => `${f.path}${f.mtime ? `（${f.mtime}）` : ''}`).join('\n')
+          + (v.count > 20 ? `\n…还有 ${v.count - 20} 个` : '')
+        : `没找到匹配文件（${v.engine}）` }],
     },
     isConcurrencySafe: () => true,
     async execute(args) {

@@ -3,9 +3,11 @@ import { existsSync, readdirSync, readFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { identityErrors, npmPack, packedEntryErrors } from './plugin-artifacts.mjs';
+import { syncHostDeps } from './sync-hostdeps.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const packagesDir = join(root, 'packages');
+syncHostDeps({ check: true });
 const failures = [];
 const args = process.argv.slice(2);
 let sourceOnly = false;

@@ -212,7 +212,7 @@ export function apply(ctx) {
     parameters: { limit: { type: 'integer', description: '最近多少封（默认 15）' } },
     output: { schema: { type: 'object', additionalProperties: false, properties: {
       total: { type: 'integer' }, mails: { type: 'array', items: { type: 'object', additionalProperties: true } } } },
-      render: (_a, v) => [{ type: 'text', text: `邮箱共 ${v.total} 封，列出最近 ${v.mails.length} 封` }] },
+      render: (_a, v) => [{ type: 'text', text: `邮箱共 ${v.total} 封，最近 ${v.mails.length} 封：` + v.mails.slice(0, 15).map(m => `${m.date} ${m.from} ${m.subject}`).join('；') }] },
     isConcurrencySafe: () => false,
     async execute(args) {
       const cfg = await mailCfg(ctx)
@@ -234,7 +234,7 @@ export function apply(ctx) {
     },
     output: { schema: { type: 'object', additionalProperties: false, properties: {
       count: { type: 'integer' }, mails: { type: 'array', items: { type: 'object', additionalProperties: true } } } },
-      render: (_a, v) => [{ type: 'text', text: `命中 ${v.count} 封` }] },
+      render: (_a, v) => [{ type: 'text', text: `命中 ${v.count} 封：` + v.mails.slice(0, 15).map(m => `${m.date} ${m.subject}`).join('；') }] },
     isConcurrencySafe: () => false,
     async execute(args) {
       const cfg = await mailCfg(ctx)

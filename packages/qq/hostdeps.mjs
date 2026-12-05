@@ -1,74 +1,39 @@
-/**
- * hostdeps.mjs —— 从宿主那棵树里取 `defineTool`（拿不到就退到自己的依赖，再不行用本地等价实现）。
- * 桌面版 profile `autoInstallPeers: false`
- * 时裸 import `@deepseek-ai/dsh-tools` 会让整条插件不激活，所以优先从宿主树解析。
- * 本包只需要 defineTool 一个件。
- */
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { join, dirname } from 'node:path'
-import { homedir } from 'node:os'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+// Canonical host API loader. Generate packaged copies with scripts/sync-hostdeps.mjs.
+import { createRequire } from 'node:module'
+import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
-const SELF_MODULES = join(dirname(fileURLToPath(import.meta.url)), 'node_modules', '@deepseek-ai')
+function resolverOrigins(name) {
+  const origins = []
+  // An explicit development host and the current Electron installation own these APIs.
+  if (process.env.DSH_HOST_MODULES) origins.push(join(process.env.DSH_HOST_MODULES, name, 'package.json'))
+  if (process.resourcesPath) origins.push(join(process.resourcesPath, 'app.asar', 'dsh', 'node_modules', '@deepseek-ai', name, 'package.json'))
+  if (process.argv[1]) origins.push(resolve(process.argv[1]))
+  origins.push(import.meta.url)
+  return [...new Set(origins)]
+}
 
-function candidateRoots() {
-  const out = []
-  const push = (p) => { if (p && !out.includes(p)) out.push(p) }
-  push(process.env.DSH_HOST_MODULES)
-  const appdata = process.env.APPDATA
-  if (appdata) {
-    const npm = join(appdata, 'npm', 'node_modules')
-    push(join(npm, '@deepseek-ai'))
+async function loadLibrary(name, notes) {
+  const failures = []
+  for (const origin of resolverOrigins(name)) {
     try {
-      for (const n of readdirSync(join(npm, '@deepseek-ai'))) {
-        push(join(npm, '@deepseek-ai', n, 'node_modules', '@deepseek-ai'))
-      }
-    } catch { /* 没有就算了 */ }
+      const entry = createRequire(origin).resolve(`@deepseek-ai/${name}`)
+      const module = await import(pathToFileURL(entry).href)
+      notes.push(`${name}: ${entry}`)
+      return module
+    } catch (error) { failures.push(error) }
   }
-  try {
-    const dshHome = process.env.DSH_HOME || join(homedir(), '.dsh')
-    for (const p of readdirSync(join(dshHome, 'profiles'))) {
-      push(join(dshHome, 'profiles', p, 'node_modules', '@deepseek-ai'))
-    }
-  } catch { /* 没有就算了 */ }
-  push(SELF_MODULES)
-  return out
-}
-
-function entryUrlFor(root, name) {
-  try {
-    const dir = join(root, name)
-    const pkgFile = join(dir, 'package.json')
-    if (!existsSync(pkgFile)) return null
-    const pkg = JSON.parse(readFileSync(pkgFile, 'utf8'))
-    const dot = pkg.exports?.['.']
-    const rel = typeof dot === 'string' ? dot : (dot?.import || dot?.default || pkg.module || pkg.main)
-    if (!rel) return null
-    const file = join(dir, String(rel).replace(/^\.\//, ''))
-    return existsSync(file) ? pathToFileURL(file).href : null
-  } catch { return null }
-}
-
-function localDefineTool(options) {
-  return options
+  throw new AggregateError(failures, `Host API @deepseek-ai/${name} is unavailable`)
 }
 
 export async function loadHostDeps() {
   const notes = []
-  const log = (m) => notes.push(m)
-  let defineTool = null
-  let dtMod = null
-  for (const root of candidateRoots()) {
-    if (root === SELF_MODULES) continue
-    const url = entryUrlFor(root, 'dsh-tools')
-    if (!url) continue
-    try { dtMod = await import(url); log(`dsh-tools：宿主树取到（${url}）`); break }
-    catch { /* try next root */ }
-  }
-  if (!dtMod) {
-    try { dtMod = await import('@deepseek-ai/dsh-tools'); log('dsh-tools：用自己依赖里那份') }
-    catch (e) { log(`dsh-tools 拿不到（${e?.code || ''}）—— 用本地等价实现顶上`); dtMod = null }
-  }
-  defineTool = dtMod?.defineTool || ((options) => localDefineTool(options))
-  return { defineTool, notes }
+  const tools = await loadLibrary('dsh-tools', notes)
+  if (typeof tools.defineTool !== 'function') throw new Error('Required host API @deepseek-ai/dsh-tools.defineTool is unavailable')
+  let z = null
+  try {
+    const schema = await loadLibrary('schemastery', notes)
+    z = schema.default ?? schema
+  } catch (error) { notes.push(error.message) }
+  return { z, defineTool: tools.defineTool, notes }
 }

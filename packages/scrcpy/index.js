@@ -98,7 +98,7 @@ export function apply(ctx) {
     async execute(args) {
       const bin = await adb()
       if (!bin) throw new Error('phone_pull: ' + HINT)
-      const argv = ['-s', args.serial].filter(Boolean).concat(['pull', String(args.remote), String(args.local)])
+      const argv = (args.serial ? ['-s', String(args.serial)] : []).concat(['pull', String(args.remote), String(args.local)])
       try {
         const { stdout, stderr } = await execFileP(bin, argv, { timeout: 600000, windowsHide: true, maxBuffer: 2 * 1024 * 1024 })
         return { log: (stdout + stderr).trim() }

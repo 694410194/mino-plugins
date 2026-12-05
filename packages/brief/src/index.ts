@@ -1,5 +1,5 @@
 /**
- * mino-brief 宿主半：早晚简报流水线。
+ * mino-brief 宿主半：早晚便条流水线。
  *
  * 形态 = 固定 preset 会话 + 宿主 schedule 定时唤醒：
  *   schedule.create(daily) → 到点向 `mino-brief` 会话投递 user 消息
@@ -28,22 +28,22 @@ export const Config = z.object({
   workspaceRoot: z.string().optional(),
   /** IANA zone the daily entries fire in. */
   timeZone: z.string().default('Asia/Shanghai'),
-  /** Morning brief entry; `HH:mm` or `HH:mm:ss` local. */
+  /** Morning note entry; `HH:mm` or `HH:mm:ss` local. */
   morning: z.object({
     enabled: z.boolean().default(true),
     time: z.string().regex(TIME_RE).default('08:00'),
     prompt: z.string().default(
-      '生成今日早报：面向今天这一天——今天的日程线索、昨晚以来值得留意的变化、未完成事项的跟进提醒。' +
-      '产出用 lore_post 投到小本本页：batch=今日早报，batchKind=morning_brief。',
+      '生成今日早便条：面向今天这一天——今天的日程线索、昨晚以来值得留意的变化、未完成事项的跟进提醒。' +
+      '产出用 lore_post 投到小本本页：batch=早便条，batchKind=morning_brief。',
     ),
   }).prefault({}),
-  /** Evening brief entry. */
+  /** Evening note entry. */
   evening: z.object({
     enabled: z.boolean().default(true),
     time: z.string().regex(TIME_RE).default('21:00'),
     prompt: z.string().default(
-      '生成今日晚报：回顾这一天——今天完成和发生的事、明天要接续的线索。' +
-      '产出用 lore_post 投到小本本页：batch=今日晚报，batchKind=evening_brief。',
+      '生成今日晚便条：回顾这一天——今天完成和发生的事、明天要接续的线索。' +
+      '产出用 lore_post 投到小本本页：batch=晚便条，batchKind=evening_brief。',
     ),
   }).prefault({}),
 }).prefault({})
@@ -54,7 +54,7 @@ type SessionIdT = Awaited<ReturnType<SessionController['list']>>['items'][number
 
 const SESSION_ID = 'mino-brief' as SessionIdT
 const PRESET_ID = 'mino-brief'
-const SESSION_TITLE = '简报'
+const SESSION_TITLE = '早晚便条'
 const TITLE_KEY = 'title'
 
 interface SlotSpec { slot: 'morning' | 'evening'; title: string; time: string; prompt: string; enabled: boolean }
@@ -177,7 +177,7 @@ export async function apply(ctx: Context, config: BriefConfig): Promise<void> {
     logger.info('brief schedule created: %s at %s %s', spec.title, spec.time, config.timeZone)
   }
 
-  /** 早晚报编辑器（Today briefEditor 语义）：读 = 各槽的偏好/开关/时间；写 = 偏好与改时重建条目、开关走 edit。 */
+  /** 早晚便条编辑器（Today briefEditor 语义）：读 = 各槽的偏好/开关/时间；写 = 偏好与改时重建条目、开关走 edit。 */
   route('/mino-brief/api/prefs', async (req, res) => {
     const specs = slotSpecs(config)
     const entries = await schedule.catalog()
@@ -242,8 +242,8 @@ export async function apply(ctx: Context, config: BriefConfig): Promise<void> {
 
 function slotSpecs(config: BriefConfig): SlotSpec[] {
   return [
-    { slot: 'morning', title: 'Mino 早报', ...config.morning },
-    { slot: 'evening', title: 'Mino 晚报', ...config.evening },
+    { slot: 'morning', title: 'Mino 早便条', ...config.morning },
+    { slot: 'evening', title: 'Mino 晚便条', ...config.evening },
   ]
 }
 

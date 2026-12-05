@@ -73,7 +73,7 @@ export function apply(ctx) {
     },
     output: {
       schema: { type: 'object', additionalProperties: true },
-      render: (_a, v) => [{ type: 'text', text: `命中 ${v?.count ?? 0} 条` }],
+      render: (_a, v) => [{ type: 'text', text: `命中 ${v?.count ?? 0} 条：` + (v?.items || []).slice(0, 15).map(i => `${i.title || i.id}（${i.url || ''}）`).join('；') }],
     },
     isConcurrencySafe: () => true,
     async execute(args) {

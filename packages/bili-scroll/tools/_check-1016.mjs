@@ -1,3 +1,4 @@
+import { syncHostDeps } from '../../../scripts/sync-hostdeps.mjs'
 // 改动校验：语法之外还要验"符号来源"和"改动真的落盘了"
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -79,8 +80,8 @@ const hostdeps = readFileSync(P + 'lib/hostdeps.mjs', 'utf8')
 const pkg = JSON.parse(readFileSync(P + 'package.json', 'utf8'))
 ok(!/^import .*from '@deepseek-ai\//m.test(idx), 'index.js 顶部还在裸 import @deepseek-ai/*（桌面版会整条不激活）')
 ok(idx.includes("from './lib/hostdeps.mjs'"), 'index.js 没 import hostdeps')
-ok(hostdeps.includes('candidateRoots'), 'hostdeps 里没有候选根探测')
-ok(hostdeps.includes('localDefineTool'), 'hostdeps 里没有本地 defineTool 兜底')
+syncHostDeps({ check: true })
+ok(hostdeps.includes('createRequire') && !hostdeps.includes('localDefineTool'), '宿主 API 必须复用 Node 解析与正式实现')
 ok(!!pkg.dependencies?.['@deepseek-ai/schemastery'], 'package.json 的 dependencies 里没有 schemastery')
 ok(idx.includes('export const Config = !z ? undefined : z.object('), 'Config 没有做"拿不到 schemastery 就降级"的保护')
 

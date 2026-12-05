@@ -185,7 +185,7 @@ export function apply(ctx) {
           count: { type: 'integer' },
         },
       },
-      render: (_a, v) => [{ type: 'text', text: `${v.browser} 最近 ${v.count} 条浏览记录` }],
+      render: (_a, v) => [{ type: 'text', text: `${v.browser} 最近 ${v.count} 条浏览记录：` + v.visits.slice(0, 20).map(x => `${x.time} ${x.title || x.url}`).join('；') + (v.count > 20 ? `…还有 ${v.count - 20} 条` : '') }],
     },
     isConcurrencySafe: () => true,
     async execute(args) {
@@ -224,7 +224,7 @@ export function apply(ctx) {
           sites: { type: 'array', items: { type: 'object', additionalProperties: true } },
         },
       },
-      render: (_a, v) => [{ type: 'text', text: `${v.browser} 近 ${v.days} 天常去站点 TOP${v.sites.length}` }],
+      render: (_a, v) => [{ type: 'text', text: `${v.browser} 近 ${v.days} 天常去站点 TOP${v.sites.length}：` + v.sites.slice(0, 20).map(x => `${x.host || x.url}（${x.count ?? x.c ?? ''}次）`).join('；') }],
     },
     isConcurrencySafe: () => true,
     async execute(args) {

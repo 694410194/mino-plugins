@@ -348,3 +348,10 @@ locale 键必须全小写（`zh-cn`，`zh-CN` 会炸）。
   `mino-image` 前缀、`mino-voice` 是 `mino-voice-input` 前缀、
   `mino-skill-humanizer` 是 `-zh` 前缀，裸替换啃出过
   `@xmanrui/dsh-image`/`academic-humanizer-zh` 畸形名（已修）。
+
+## 共享宿主 API 适配（2026-12-05）
+
+- 两处及以上共享逻辑维护同一来源。独立分发包需要本地副本时，由 `templates/hostdeps.mjs` 和 `scripts/sync-hostdeps.mjs` 派生并校验，禁止逐包修补。工具声明与参数校验直接复用真实 `@deepseek-ai/dsh-tools.defineTool`，缺依赖明确失败，不自写协议替代实现。
+- 宿主解析复用 Node `createRequire` 的包导出规则；来源限显式宿主配置、当前 Electron 安装、当前程序入口和插件自身。不得遍历其他用户档案或全局安装来碰运气取 SDK；打包布局变更须用真实安装包复验。
+- 连接器 HTTP 的请求与响应类型复用 Node，JSON 流读取复用 raw-body 的字节上限和错误；Host 路由要求现有认证、声明方法，前后端共享同一契约。注册与在途检查按实例所有权处理，旧实例的卸载或回执不能覆盖新实例。
+- 客户端构建的项目适配统一在 `scripts/client-plugin-config.ts`，直接复用 tsdown 与 Lightning CSS；包配置只传自己的稳定 ID 与配置 URL。`pnpm run test:clients` 在本地与 CI 同跑四个消费者的类型检查和实际构建，不能用“没有匹配项目”的退出成功代替构建通过。
