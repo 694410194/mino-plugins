@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parseMarketIndex } from 'file:///D:/Projects/mino/mino-agent/packages/util/plugin-market-index/lib/index.js'
+import { parseMarketIndex } from '@deepseek-ai/dsh-plugin-market-index'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const args = process.argv.slice(2)

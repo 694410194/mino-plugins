@@ -19,6 +19,7 @@ jobs:
       - run: node scripts/sync-hostdeps.mjs --check
       - run: pnpm run test:quality
       - run: pnpm run test:clients
+      - run: pnpm run verify:catalog
       - run: node scripts/verify-all.mjs --source-only
 
   verify-dist:

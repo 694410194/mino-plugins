@@ -9,12 +9,14 @@
     "build": "pnpm -r run build",
     "test": "pnpm run test:quality && pnpm -r run test",
     "test:quality": "node --test scripts/plugin-artifacts.test.mjs scripts/vstest.test.mjs",
+    "verify:catalog": "node eval/enrich-index.mjs eval/index.json --check",
     "test:clients": "pnpm --filter mino-brief --filter mino-connectors --filter mino-lore --filter mino-voice-notes run typecheck && pnpm --filter mino-brief --filter mino-connectors --filter mino-lore --filter mino-voice-notes run build",
     "typecheck": "pnpm -r run typecheck",
     "pack:all": "pnpm -r exec pnpm pack --pack-destination ../../release",
-    "verify": "pnpm run test:quality && pnpm run test:clients && node scripts/verify-all.mjs"
+    "verify": "pnpm run test:quality && pnpm run test:clients && pnpm run verify:catalog && node scripts/verify-all.mjs"
   },
   "devDependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.2.3-alpha.3",
     "lightningcss": "1.32.0",
     "tsdown": "0.22.14"
   }
